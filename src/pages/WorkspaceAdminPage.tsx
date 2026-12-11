@@ -58,38 +58,38 @@ export function ProfilePage({
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-stone-900 dark:text-[#F5F5F4]">
+        <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
           Profile
         </h1>
-        <p className="mt-1 text-sm text-stone-500 dark:text-[#A19B95]">
+        <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
           Manage your account details
         </p>
       </div>
 
-      <div className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-6 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#EFEAE3] dark:border-[#262321]">
+      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#E8DCD8] dark:border-[#493740]">
           <div className="flex items-center gap-4 sm:gap-5">
             {avatarUrl ? (
               <img
                 src={avatarUrl}
                 alt={profileName}
-                className="h-16 w-16 rounded-full object-cover border border-[#DDD4C8] dark:border-[#3B3432]"
+                className="h-16 w-16 rounded-full object-cover border border-[#E8DCD8] dark:border-[#493740]"
               />
             ) : (
-              <div className="h-16 w-16 rounded-full bg-[#EFE9E1] dark:bg-[#2A2524] border border-[#DDD4C8] dark:border-[#3B3432] flex items-center justify-center font-display text-xl font-semibold text-[#6B1D2F] dark:text-[#D9B679]">
+              <div className="h-16 w-16 rounded-full bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center font-display text-xl font-semibold text-[#9A5C6B] dark:text-[#D49AA8]">
                 {initials}
               </div>
             )}
             <div>
-              <h2 className="text-lg font-display font-semibold text-[#191716] dark:text-[#F4F1EE]">
+              <h2 className="text-lg font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                 {profileName}
               </h2>
-              <p className="text-sm text-[#6B6661] dark:text-[#A19B95]">{profileEmail}</p>
+              <p className="text-sm text-[#806E70] dark:text-[#C2AEB5]">{profileEmail}</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A] hover:bg-[#EFEAE3] dark:hover:bg-[#262321] transition-colors">
+            <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] hover:bg-[#E8D1D1]/70 dark:hover:bg-[#49323C] transition-colors">
               <ImageIcon className="h-3.5 w-3.5" />
               <span>Change</span>
               <input
@@ -103,7 +103,7 @@ export function ProfilePage({
               <button
                 type="button"
                 onClick={() => setAvatarUrl(null)}
-                className="px-2.5 py-1.5 rounded-lg text-xs text-[#6B6661] hover:text-[#B91C1C]"
+                className="px-2.5 py-1.5 rounded-lg text-xs text-[#806E70] hover:text-[#A64F59]"
               >
                 Reset
               </button>
@@ -111,10 +111,10 @@ export function ProfilePage({
           </div>
         </div>
 
-        <form onSubmit={handleSave} className="space-y-2 pb-6 border-b border-[#EFEAE3] dark:border-[#262321]">
+        <form onSubmit={handleSave} className="space-y-2 pb-6 border-b border-[#E8DCD8] dark:border-[#493740]">
           <label
             htmlFor="profile-name-input"
-            className="block text-xs font-semibold text-[#5E5852] dark:text-[#A19B95]"
+            className="block text-xs font-semibold text-[#806E70] dark:text-[#C2AEB5]"
           >
             Name
           </label>
@@ -124,12 +124,12 @@ export function ProfilePage({
               type="text"
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
-              className="flex-1 min-w-0 px-3.5 py-2 text-sm rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+              className="flex-1 min-w-0 px-3.5 py-2 text-sm rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
             />
             <button
               type="submit"
               disabled={nameInput.trim() === profileName || !nameInput.trim()}
-              className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-medium bg-[#6B1D2F] hover:bg-[#571625] text-white disabled:opacity-45 transition-opacity"
+              className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] disabled:opacity-45 transition-opacity"
             >
               {savedNotice ? 'Saved' : 'Save'}
             </button>
@@ -138,28 +138,28 @@ export function ProfilePage({
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 text-sm">
           <div>
-            <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#746D66] dark:text-[#8E8780]">
+            <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#806E70] dark:text-[#C2AEB5]">
               Email
             </dt>
-            <dd className="mt-1 font-medium text-[#191716] dark:text-[#F4F1EE]">{profileEmail}</dd>
+            <dd className="mt-1 font-medium text-[#403536] dark:text-[#F4EDEF]">{profileEmail}</dd>
           </div>
           <div>
-            <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#746D66] dark:text-[#8E8780]">
+            <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#806E70] dark:text-[#C2AEB5]">
               Role
             </dt>
-            <dd className="mt-1 font-medium text-[#191716] dark:text-[#F4F1EE]">Administrator</dd>
+            <dd className="mt-1 font-medium text-[#403536] dark:text-[#F4EDEF]">Administrator</dd>
           </div>
           <div>
-            <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#746D66] dark:text-[#8E8780]">
+            <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#806E70] dark:text-[#C2AEB5]">
               Status
             </dt>
-            <dd className="mt-1 font-medium text-[#157347] dark:text-[#6EE7B7]">Active</dd>
+            <dd className="mt-1 font-medium text-[#527B60] dark:text-[#91C49D]">Active</dd>
           </div>
           <div>
-            <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#746D66] dark:text-[#8E8780]">
+            <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#806E70] dark:text-[#C2AEB5]">
               Joined
             </dt>
-            <dd className="mt-1 text-[#5E5852] dark:text-[#A19B95]">21 hours ago</dd>
+            <dd className="mt-1 text-[#806E70] dark:text-[#C2AEB5]">21 hours ago</dd>
           </div>
         </dl>
       </div>
@@ -195,26 +195,26 @@ function TagManagerCard({
   };
 
   return (
-    <div className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-5 space-y-3.5">
+    <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 space-y-3.5">
       <div>
-        <h3 className="text-sm font-display font-semibold text-stone-900 dark:text-[#F5F5F4]">
+        <h3 className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
           {title}
         </h3>
-        <p className="text-xs text-stone-500 dark:text-[#A19B95] mt-0.5">{description}</p>
+        <p className="text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">{description}</p>
       </div>
 
       <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">
         {items.map((item) => (
           <span
             key={item}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-[#FAF9F6] dark:bg-[#1D1B1A] border border-stone-200 dark:border-[#322E2B] text-stone-900 dark:text-[#F5F5F4]"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF]"
           >
             <span>{item}</span>
             <button
               type="button"
               onClick={() => onRemove(item)}
               aria-label={`Remove ${item}`}
-              className="text-stone-400 hover:text-[#B91C1C]"
+              className="text-[#806E70] hover:text-[#A64F59]"
             >
               <X className="h-3 w-3" />
             </button>
@@ -228,11 +228,11 @@ function TagManagerCard({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder={placeholder}
-          className="flex-1 min-w-0 px-3 py-2 sm:py-1.5 text-xs rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A]"
+          className="flex-1 min-w-0 px-3 py-2 sm:py-1.5 text-xs rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
         />
         <button
           type="submit"
-          className="min-h-[40px] sm:min-h-0 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514] hover:bg-stone-50 dark:hover:bg-[#23201E] shrink-0"
+          className="min-h-[40px] sm:min-h-0 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] shrink-0"
         >
           {addLabel}
         </button>
@@ -287,15 +287,15 @@ export function SalonSetupPage({
     <div className="space-y-7">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-stone-900 dark:text-[#F5F5F4]">
+          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
             Salon Setup
           </h1>
-          <p className="mt-1 text-sm text-stone-500 dark:text-[#A19B95]">
+          <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
             Business rules live here, not in the code. Changes apply immediately.
           </p>
         </div>
         {savedToast && (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#157347] dark:text-[#6EE7B7]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#527B60] dark:text-[#91C49D]">
             <Check className="h-3.5 w-3.5" />
             <span>{savedToast}</span>
           </span>
@@ -304,7 +304,7 @@ export function SalonSetupPage({
 
       {/* Business Group */}
       <section className="space-y-3">
-        <h2 className="text-sm font-display font-semibold text-stone-600 dark:text-[#A19B95]">
+        <h2 className="text-sm font-display font-semibold text-[#806E70] dark:text-[#C2AEB5]">
           Business
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -315,16 +315,16 @@ export function SalonSetupPage({
               onUpdateConfig({ businessName: bizName.trim() }, 'Updated business name');
               flashSaved('Business name saved');
             }}
-            className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-5 space-y-3"
+            className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 space-y-3"
           >
             <div>
               <h3 className="text-sm font-display font-semibold">Business</h3>
-              <p className="text-xs text-[#6B6661] dark:text-[#A19B95]">
+              <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                 Shown on invoices and in messages to clients.
               </p>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#5E5852] mb-1">
+              <label className="block text-xs font-medium text-[#806E70] mb-1">
                 Business name
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -332,11 +332,11 @@ export function SalonSetupPage({
                   type="text"
                   value={bizName}
                   onChange={(e) => setBizName(e.target.value)}
-                  className="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A]"
+                  className="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 />
                 <button
                   type="submit"
-                  className="min-h-[40px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-medium bg-[#6B1D2F] hover:bg-[#571625] text-white shrink-0"
+                  className="min-h-[40px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] shrink-0"
                 >
                   Save
                 </button>
@@ -392,15 +392,15 @@ export function SalonSetupPage({
             }
           />
 
-          <div className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-5 space-y-3">
+          <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 space-y-3">
             <div>
               <h3 className="text-sm font-display font-semibold">Reporting year</h3>
-              <p className="text-xs text-[#6B6661] dark:text-[#A19B95]">
+              <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                 How &ldquo;yearly&rdquo; is counted in reports and top clients.
               </p>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#5E5852] mb-1">Year runs</label>
+              <label className="block text-xs font-medium text-[#806E70] mb-1">Year runs</label>
               <select
                 value={config.reportingYear}
                 onChange={(e) => {
@@ -412,7 +412,7 @@ export function SalonSetupPage({
                   );
                   flashSaved('Reporting year updated');
                 }}
-                className="w-full px-3 py-2 text-sm rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A]"
+                className="w-full px-3 py-2 text-sm rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
               >
                 <option value="Financial year (April – March)">Financial year (April – March)</option>
                 <option value="Calendar year (January – December)">
@@ -426,7 +426,7 @@ export function SalonSetupPage({
 
       {/* Billing Group */}
       <section className="space-y-3">
-        <h2 className="text-sm font-display font-semibold text-[#5E5852] dark:text-[#A19B95]">
+        <h2 className="text-sm font-display font-semibold text-[#806E70] dark:text-[#C2AEB5]">
           Billing
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
@@ -445,11 +445,11 @@ export function SalonSetupPage({
               );
               flashSaved('Billing rules saved');
             }}
-            className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-5 space-y-3.5 text-sm"
+            className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 space-y-3.5 text-sm"
           >
             <div>
               <h3 className="text-sm font-display font-semibold">Invoice &amp; tax rules</h3>
-              <p className="text-xs text-[#6B6661] dark:text-[#A19B95]">
+              <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                 What appears on bills and invoices, and how they are numbered.
               </p>
             </div>
@@ -464,30 +464,30 @@ export function SalonSetupPage({
             </label>
 
             <div>
-              <label className="block text-xs font-medium text-[#5E5852] mb-1">GSTIN</label>
+              <label className="block text-xs font-medium text-[#806E70] mb-1">GSTIN</label>
               <input
                 type="text"
                 value={gstin}
                 onChange={(e) => setGstin(e.target.value)}
                 placeholder="27ABCDE1234F1Z5"
-                className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A] font-mono-tabular"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5E5852] mb-1">
+              <label className="block text-xs font-medium text-[#806E70] mb-1">
                 Address on invoices
               </label>
               <textarea
                 rows={2}
                 value={invAddr}
                 onChange={(e) => setInvAddr(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A]"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5E5852] mb-1">
+              <label className="block text-xs font-medium text-[#806E70] mb-1">
                 Bill number format
               </label>
               <input
@@ -495,16 +495,16 @@ export function SalonSetupPage({
                 placeholder="TGR/{FY}/{SEQ:4}"
                 value={billFmt}
                 onChange={(e) => setBillFmt(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A] font-mono-tabular"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular"
               />
-              <p className="mt-1 text-[11px] text-[#746D66] dark:text-[#8E8780]">
+              <p className="mt-1 text-[11px] text-[#806E70] dark:text-[#C2AEB5]">
                 First bill this year: <span className="font-mono-tabular">{billPreview}</span> ·
                 {' {FY}'} = financial year, {'{SEQ:4}'} = 0001
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5E5852] mb-1">
+              <label className="block text-xs font-medium text-[#806E70] mb-1">
                 Largest discount staff can give without a manager (%)
               </label>
               <input
@@ -513,13 +513,13 @@ export function SalonSetupPage({
                 max={100}
                 value={maxDisc}
                 onChange={(e) => setMaxDisc(e.target.value)}
-                className="w-full sm:w-32 px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A] font-mono-tabular"
+                className="w-full sm:w-32 px-3 py-2 text-xs rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-medium bg-[#6B1D2F] hover:bg-[#571625] text-white"
+              className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-4 py-2 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
             >
               Save billing details
             </button>
@@ -553,7 +553,7 @@ export function SalonSetupPage({
 
       {/* Inventory & Booking Groups */}
       <section className="space-y-3">
-        <h2 className="text-sm font-display font-semibold text-[#5E5852] dark:text-[#A19B95]">
+        <h2 className="text-sm font-display font-semibold text-[#806E70] dark:text-[#C2AEB5]">
           Inventory &amp; Booking
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
@@ -620,18 +620,18 @@ export function SalonSetupPage({
               );
               flashSaved('Booking rules saved');
             }}
-            className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-5 space-y-4 text-xs"
+            className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 space-y-4 text-xs"
           >
             <div>
               <h3 className="text-sm font-display font-semibold">Booking</h3>
-              <p className="text-[#6B6661] dark:text-[#A19B95]">
+              <p className="text-[#806E70] dark:text-[#C2AEB5]">
                 How appointment times are offered when booking.
               </p>
             </div>
 
             <div>
-              <label className="block font-medium text-[#5E5852] mb-1.5">Slot step</label>
-              <div className="inline-flex p-1 rounded-lg bg-[#EFEAE3] dark:bg-[#221F1D]">
+              <label className="block font-medium text-[#806E70] mb-1.5">Slot step</label>
+              <div className="inline-flex p-1 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32]">
                 {([15, 30] as const).map((step) => (
                   <button
                     key={step}
@@ -639,8 +639,8 @@ export function SalonSetupPage({
                     onClick={() => setSlotStep(step)}
                     className={`px-3 py-1 rounded-md font-medium ${
                       slotStep === step
-                        ? 'bg-white dark:bg-[#171514] text-[#191716] dark:text-[#F4F1EE]'
-                        : 'text-[#6B6661]'
+                        ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF]'
+                        : 'text-[#806E70]'
                     }`}
                   >
                     {step} minutes
@@ -651,7 +651,7 @@ export function SalonSetupPage({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block font-medium text-[#5E5852] mb-1">
+                <label className="block font-medium text-[#806E70] mb-1">
                   Book up to (days ahead)
                 </label>
                 <input
@@ -659,11 +659,11 @@ export function SalonSetupPage({
                   min={1}
                   value={bookDays}
                   onChange={(e) => setBookDays(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A] font-mono-tabular"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular"
                 />
               </div>
               <div>
-                <label className="block font-medium text-[#5E5852] mb-1">
+                <label className="block font-medium text-[#806E70] mb-1">
                   Minimum notice (min)
                 </label>
                 <input
@@ -671,11 +671,11 @@ export function SalonSetupPage({
                   min={0}
                   value={minNotice}
                   onChange={(e) => setMinNotice(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A] font-mono-tabular"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular"
                 />
               </div>
               <div>
-                <label className="block font-medium text-[#5E5852] mb-1">
+                <label className="block font-medium text-[#806E70] mb-1">
                   Hold website requests (min)
                 </label>
                 <input
@@ -683,7 +683,7 @@ export function SalonSetupPage({
                   min={5}
                   value={holdReq}
                   onChange={(e) => setHoldReq(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A] font-mono-tabular"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular"
                 />
               </div>
             </div>
@@ -699,7 +699,7 @@ export function SalonSetupPage({
 
             <button
               type="submit"
-              className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-4 py-2 rounded-lg font-medium bg-[#6B1D2F] hover:bg-[#571625] text-white"
+              className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-4 py-2 rounded-lg font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
             >
               Save booking rules
             </button>
@@ -782,15 +782,15 @@ export function WebsitePage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-[28px] font-display font-semibold tracking-tight text-[#191716] dark:text-[#F4F1EE]">
+          <h1 className="text-2xl sm:text-[28px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
             Website
           </h1>
-          <p className="mt-1 text-sm text-[#6B6661] dark:text-[#A19B95]">
+          <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
             Everything your public website shows. Changes appear on the site after it&apos;s published.
           </p>
         </div>
         {savedFlag && (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#157347] dark:text-[#6EE7B7]">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#527B60] dark:text-[#91C49D]">
             <Check className="h-3.5 w-3.5" />
             <span>{savedFlag}</span>
           </span>
@@ -801,7 +801,7 @@ export function WebsitePage({
         {/* Vertical Section Sidebar */}
         <nav
           aria-label="Website sections"
-          className="rounded-xl bg-white dark:bg-[#171514] border border-[#E6E0D8] dark:border-[#262321] p-2 flex lg:flex-col gap-1 overflow-x-auto"
+          className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-2 flex lg:flex-col gap-1 overflow-x-auto"
         >
           {WEBSITE_SECTIONS.map((sec) => (
             <button
@@ -810,8 +810,8 @@ export function WebsitePage({
               onClick={() => setSection(sec)}
               className={`px-3 py-2 rounded-lg text-left text-xs font-medium transition-colors whitespace-nowrap ${
                 section === sec
-                  ? 'bg-[#F3ECEE] text-[#6B1D2F] dark:bg-[#2E1A20] dark:text-[#D9B679]'
-                  : 'text-[#5E5852] hover:bg-[#FAF8F6] dark:text-[#A19B95] dark:hover:bg-[#1D1B1A]'
+                  ? 'bg-[#E8D1D1] text-[#9A5C6B] dark:bg-[#49323C] dark:text-[#D49AA8]'
+                  : 'text-[#806E70] hover:bg-[#F4E9E7] dark:text-[#C2AEB5] dark:hover:bg-[#382B32]'
               }`}
             >
               {sec}
@@ -820,12 +820,12 @@ export function WebsitePage({
         </nav>
 
         {/* Active Section Editor */}
-        <div className="rounded-xl bg-white dark:bg-[#171514] border border-[#E6E0D8] dark:border-[#262321] p-6 space-y-5">
+        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-6 space-y-5">
           {section === 'Hero' && (
             <>
               <div>
                 <h2 className="text-base font-display font-semibold">Hero</h2>
-                <p className="text-xs text-[#6B6661] dark:text-[#A19B95]">
+                <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                   The first thing visitors see on the home page.
                 </p>
               </div>
@@ -834,8 +834,8 @@ export function WebsitePage({
                 <div className="space-y-3.5 text-xs">
                   <div>
                     <div className="flex justify-between mb-1">
-                      <label className="font-medium text-[#5E5852]">Eyebrow</label>
-                      <span className="font-mono-tabular text-[#8E8780]">
+                      <label className="font-medium text-[#806E70]">Eyebrow</label>
+                      <span className="font-mono-tabular text-[#806E70]">
                         {draft.hero.eyebrow.length}/40
                       </span>
                     </div>
@@ -846,14 +846,14 @@ export function WebsitePage({
                       onChange={(e) =>
                         setDraft({ ...draft, hero: { ...draft.hero, eyebrow: e.target.value } })
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between mb-1">
-                      <label className="font-medium text-[#5E5852]">Headline line 1</label>
-                      <span className="font-mono-tabular text-[#8E8780]">
+                      <label className="font-medium text-[#806E70]">Headline line 1</label>
+                      <span className="font-mono-tabular text-[#806E70]">
                         {draft.hero.headlineLine1.length}/30
                       </span>
                     </div>
@@ -867,14 +867,14 @@ export function WebsitePage({
                           hero: { ...draft.hero, headlineLine1: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between mb-1">
-                      <label className="font-medium text-[#5E5852]">Headline line 2 (italic)</label>
-                      <span className="font-mono-tabular text-[#8E8780]">
+                      <label className="font-medium text-[#806E70]">Headline line 2 (italic)</label>
+                      <span className="font-mono-tabular text-[#806E70]">
                         {draft.hero.headlineLine2Italic.length}/40
                       </span>
                     </div>
@@ -888,14 +888,14 @@ export function WebsitePage({
                           hero: { ...draft.hero, headlineLine2Italic: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between mb-1">
-                      <label className="font-medium text-[#5E5852]">Subtitle</label>
-                      <span className="font-mono-tabular text-[#8E8780]">
+                      <label className="font-medium text-[#806E70]">Subtitle</label>
+                      <span className="font-mono-tabular text-[#806E70]">
                         {draft.hero.subtitle.length}/160
                       </span>
                     </div>
@@ -906,14 +906,14 @@ export function WebsitePage({
                       onChange={(e) =>
                         setDraft({ ...draft, hero: { ...draft.hero, subtitle: e.target.value } })
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between mb-1">
-                      <label className="font-medium text-[#5E5852]">Button text</label>
-                      <span className="font-mono-tabular text-[#8E8780]">
+                      <label className="font-medium text-[#806E70]">Button text</label>
+                      <span className="font-mono-tabular text-[#806E70]">
                         {draft.hero.buttonText.length}/24
                       </span>
                     </div>
@@ -927,29 +927,29 @@ export function WebsitePage({
                           hero: { ...draft.hero, buttonText: e.target.value },
                         })
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                     />
                   </div>
                 </div>
 
                 {/* Live Editorial Hero Preview Card */}
-                <div className="rounded-xl bg-[#FAF4EC] dark:bg-[#211B18] border border-[#E6DACB] dark:border-[#382F29] p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                <div className="rounded-xl bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
                   <div className="space-y-2.5">
-                    <div className="text-[10px] tracking-[0.16em] text-[#8A6D46] font-medium">
+                    <div className="text-[10px] tracking-[0.16em] text-[#9A5C6B] font-medium">
                       {draft.hero.eyebrow}
                     </div>
-                    <div className="font-serif-brand text-2xl leading-tight text-[#4E1623] dark:text-[#F2DEC0]">
+                    <div className="font-serif-brand text-2xl leading-tight text-[#403536] dark:text-[#F4EDEF]">
                       <div>{draft.hero.headlineLine1}</div>
                       <div className="italic">{draft.hero.headlineLine2Italic}</div>
                     </div>
-                    <p className="text-xs text-[#6E5C54] dark:text-[#C4B7AF]">
+                    <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                       {draft.hero.subtitle}
                     </p>
                     <div className="pt-1 flex items-center gap-3 text-xs">
-                      <span className="px-3 py-1.5 rounded-md bg-[#6B1D2F] text-white font-medium">
+                      <span className="px-3 py-1.5 rounded-md bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] font-medium">
                         {draft.hero.buttonText}
                       </span>
-                      <span className="text-[#6B1D2F] dark:text-[#D9B679] font-medium">
+                      <span className="text-[#9A5C6B] dark:text-[#D49AA8] font-medium">
                         Price list →
                       </span>
                     </div>
@@ -982,7 +982,7 @@ export function WebsitePage({
               <button
                 type="button"
                 onClick={() => saveSection('Hero')}
-                className="px-4 py-2 rounded-lg text-xs font-medium bg-[#6B1D2F] hover:bg-[#571625] text-white"
+                className="px-4 py-2 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Save
               </button>
@@ -993,7 +993,7 @@ export function WebsitePage({
             <div className="space-y-4 text-xs">
               <div>
                 <h2 className="text-base font-display font-semibold">About</h2>
-                <p className="text-[#6B6661] dark:text-[#A19B95]">
+                <p className="text-[#806E70] dark:text-[#C2AEB5]">
                   Your story, shown on the home page.
                 </p>
               </div>
@@ -1009,8 +1009,8 @@ export function WebsitePage({
               </label>
               <div>
                 <div className="flex justify-between mb-1">
-                  <label className="font-medium text-[#5E5852]">About heading</label>
-                  <span className="font-mono-tabular text-[#8E8780]">
+                  <label className="font-medium text-[#806E70]">About heading</label>
+                  <span className="font-mono-tabular text-[#806E70]">
                     {draft.about.heading.length}/60
                   </span>
                 </div>
@@ -1021,13 +1021,13 @@ export function WebsitePage({
                   onChange={(e) =>
                     setDraft({ ...draft, about: { ...draft.about, heading: e.target.value } })
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 />
               </div>
               <div>
                 <div className="flex justify-between mb-1">
-                  <label className="font-medium text-[#5E5852]">About story</label>
-                  <span className="font-mono-tabular text-[#8E8780]">
+                  <label className="font-medium text-[#806E70]">About story</label>
+                  <span className="font-mono-tabular text-[#806E70]">
                     {draft.about.story.length}/1200
                   </span>
                 </div>
@@ -1038,13 +1038,13 @@ export function WebsitePage({
                   onChange={(e) =>
                     setDraft({ ...draft, about: { ...draft.about, story: e.target.value } })
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => saveSection('About')}
-                className="px-4 py-2 rounded-lg font-medium bg-[#6B1D2F] text-white"
+                className="px-4 py-2 rounded-lg font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Save
               </button>
@@ -1056,11 +1056,11 @@ export function WebsitePage({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-base font-display font-semibold">Gallery</h2>
-                  <p className="text-[#6B6661] dark:text-[#A19B95]">
+                  <p className="text-[#806E70] dark:text-[#C2AEB5]">
                     Photos of your work, in the order shown on the site (up to 60).
                   </p>
                 </div>
-                <span className="font-mono-tabular text-[#6B6661]">
+                <span className="font-mono-tabular text-[#806E70]">
                   {draft.gallery.items.length}/60
                 </span>
               </div>
@@ -1083,17 +1083,17 @@ export function WebsitePage({
                 {draft.gallery.items.map((item, idx) => (
                   <div
                     key={item.id}
-                    className="p-3 rounded-lg border border-[#E6E0D8] dark:border-[#2B2725] bg-[#FAF8F6] dark:bg-[#1D1B1A] flex items-center gap-3"
+                    className="p-3 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] flex items-center gap-3"
                   >
                     {item.imageUrl ? (
                       <img
                         src={item.imageUrl}
                         alt={item.title}
-                        className="h-12 w-12 rounded-lg object-cover border border-[#DDD5CB] dark:border-[#342F2D] shrink-0"
+                        className="h-12 w-12 rounded-lg object-cover border border-[#E8DCD8] dark:border-[#493740] shrink-0"
                       />
                     ) : (
                       <div
-                        className={`h-12 w-12 rounded-lg bg-gradient-to-br ${item.accentTone} shrink-0 flex items-center justify-center text-[#5E5852]`}
+                        className={`h-12 w-12 rounded-lg bg-gradient-to-br ${item.accentTone} shrink-0 flex items-center justify-center text-[#806E70]`}
                       >
                         <ImageIcon className="h-4 w-4" />
                       </div>
@@ -1103,7 +1103,7 @@ export function WebsitePage({
                         {idx + 1}. {item.title}
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[#746D66]">Done by:</span>
+                        <span className="text-[#806E70]">Done by:</span>
                         <select
                           value={item.doneBy}
                           onChange={(e) =>
@@ -1117,7 +1117,7 @@ export function WebsitePage({
                               },
                             })
                           }
-                          className="px-2 py-0.5 rounded border border-[#DDD5CB] dark:border-[#342F2D] bg-white dark:bg-[#171514]"
+                          className="px-2 py-0.5 rounded border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
                         >
                           <option value="not set">not set</option>
                           {staff.map((st) => (
@@ -1139,7 +1139,7 @@ export function WebsitePage({
                           },
                         })
                       }
-                      className="p-1 text-[#8E8780] hover:text-[#B91C1C]"
+                      className="p-1 text-[#806E70] hover:text-[#A64F59]"
                       aria-label={`Remove ${item.title}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -1148,13 +1148,13 @@ export function WebsitePage({
                 ))}
               </div>
 
-              <div className="p-4 rounded-xl border border-dashed border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A] space-y-3">
-                <div className="text-xs font-medium text-[#5E5852] dark:text-[#A19B95]">
+              <div className="p-4 rounded-xl border border-dashed border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] space-y-3">
+                <div className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
                   Add new gallery photo from PC
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-[#DDD5CB] dark:border-[#342F2D] bg-white dark:bg-[#171514] hover:bg-[#FAF8F6]">
-                    <ImageIcon className="h-4 w-4 text-[#6B1D2F] dark:text-[#D9B679]" />
+                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] hover:bg-[#F4E9E7]">
+                    <ImageIcon className="h-4 w-4 text-[#9A5C6B] dark:text-[#D49AA8]" />
                     <span>{newGalleryFileName ? 'Change photo' : 'Choose photo from PC...'}</span>
                     <input
                       type="file"
@@ -1168,9 +1168,9 @@ export function WebsitePage({
                       <img
                         src={newGalleryImage}
                         alt="Preview"
-                        className="h-10 w-10 rounded-lg object-cover border border-[#DDD5CB]"
+                        className="h-10 w-10 rounded-lg object-cover border border-[#E8DCD8]"
                       />
-                      <span className="text-[11px] text-[#746D66] truncate max-w-[140px]">
+                      <span className="text-[11px] text-[#806E70] truncate max-w-[140px]">
                         {newGalleryFileName}
                       </span>
                       <button
@@ -1179,7 +1179,7 @@ export function WebsitePage({
                           setNewGalleryImage(null);
                           setNewGalleryFileName('');
                         }}
-                        className="text-xs text-[#B91C1C]"
+                        className="text-xs text-[#A64F59]"
                       >
                         Remove
                       </button>
@@ -1193,7 +1193,7 @@ export function WebsitePage({
                     value={newGalleryTitle}
                     onChange={(e) => setNewGalleryTitle(e.target.value)}
                     placeholder="Photo caption (e.g. Balayage highlights)"
-                    className="flex-1 min-w-[220px] px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-white dark:bg-[#171514] text-xs"
+                    className="flex-1 min-w-[220px] px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-xs"
                   />
                   <button
                     type="button"
@@ -1220,7 +1220,7 @@ export function WebsitePage({
                       setNewGalleryFileName('');
                     }}
                     disabled={draft.gallery.items.length >= 60}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#6B1D2F] hover:bg-[#571625] text-white disabled:opacity-45"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] disabled:opacity-45"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add photo ({draft.gallery.items.length}/60)</span>
@@ -1231,7 +1231,7 @@ export function WebsitePage({
               <button
                 type="button"
                 onClick={() => saveSection('Gallery')}
-                className="px-4 py-2 rounded-lg font-medium bg-[#6B1D2F] text-white"
+                className="px-4 py-2 rounded-lg font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Save
               </button>
@@ -1243,11 +1243,11 @@ export function WebsitePage({
               <div className="flex justify-between">
                 <div>
                   <h2 className="text-base font-display font-semibold">Brands</h2>
-                  <p className="text-[#6B6661] dark:text-[#A19B95]">
+                  <p className="text-[#806E70] dark:text-[#C2AEB5]">
                     Product brands you use, shown as a row of logos on the home page.
                   </p>
                 </div>
-                <span className="font-mono-tabular text-[#6B6661]">
+                <span className="font-mono-tabular text-[#806E70]">
                   {draft.brands.items.length}/30
                 </span>
               </div>
@@ -1267,7 +1267,7 @@ export function WebsitePage({
               </label>
 
               {draft.brands.items.length === 0 ? (
-                <p className="p-4 rounded-lg bg-[#FAF8F6] dark:bg-[#1D1B1A] text-[#6B6661]">
+                <p className="p-4 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] text-[#806E70]">
                   No brands yet (hidden on home page while empty). Add the brands you use in the salon.
                 </p>
               ) : (
@@ -1275,7 +1275,7 @@ export function WebsitePage({
                   {draft.brands.items.map((b) => (
                     <span
                       key={b.id}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#FAF8F6] dark:bg-[#1D1B1A] border border-[#DDD5CB]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8]"
                     >
                       {b.name}
                     </span>
@@ -1289,7 +1289,7 @@ export function WebsitePage({
                   value={newBrand}
                   onChange={(e) => setNewBrand(e.target.value)}
                   placeholder="Brand name (e.g. L'Oréal Professionnel)"
-                  className="px-3 py-1.5 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                  className="px-3 py-1.5 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 />
                 <button
                   type="button"
@@ -1307,7 +1307,7 @@ export function WebsitePage({
                     });
                     setNewBrand('');
                   }}
-                  className="px-3 py-1.5 rounded-lg border border-[#DDD5CB]"
+                  className="px-3 py-1.5 rounded-lg border border-[#E8DCD8]"
                 >
                   Add brand
                 </button>
@@ -1315,7 +1315,7 @@ export function WebsitePage({
               <button
                 type="button"
                 onClick={() => saveSection('Brands')}
-                className="px-4 py-2 rounded-lg font-medium bg-[#6B1D2F] text-white"
+                className="px-4 py-2 rounded-lg font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Save
               </button>
@@ -1327,17 +1327,17 @@ export function WebsitePage({
               <div className="flex justify-between">
                 <div>
                   <h2 className="text-base font-display font-semibold">Testimonials</h2>
-                  <p className="text-[#6B6661] dark:text-[#A19B95]">
+                  <p className="text-[#806E70] dark:text-[#C2AEB5]">
                     Only add real reviews you have permission to share.
                   </p>
                 </div>
-                <span className="font-mono-tabular text-[#6B6661]">
+                <span className="font-mono-tabular text-[#806E70]">
                   {draft.testimonials.items.length}/30
                 </span>
               </div>
 
               {draft.testimonials.items.length === 0 ? (
-                <p className="p-4 rounded-lg bg-[#FAF8F6] dark:bg-[#1D1B1A] text-[#6B6661]">
+                <p className="p-4 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] text-[#806E70]">
                   No testimonials yet (hidden on home page while empty).
                 </p>
               ) : (
@@ -1345,10 +1345,10 @@ export function WebsitePage({
                   {draft.testimonials.items.map((t) => (
                     <div
                       key={t.id}
-                      className="p-3 rounded-lg bg-[#FAF8F6] dark:bg-[#1D1B1A] border border-[#E6E0D8]"
+                      className="p-3 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8]"
                     >
                       <div className="font-semibold">{t.customerName}</div>
-                      <p className="text-[#5E5852] mt-0.5">&ldquo;{t.quote}&rdquo;</p>
+                      <p className="text-[#806E70] mt-0.5">&ldquo;{t.quote}&rdquo;</p>
                     </div>
                   ))}
                 </div>
@@ -1360,14 +1360,14 @@ export function WebsitePage({
                   value={newTestName}
                   onChange={(e) => setNewTestName(e.target.value)}
                   placeholder="Customer name"
-                  className="px-3 py-1.5 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                  className="px-3 py-1.5 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 />
                 <input
                   type="text"
                   value={newTestQuote}
                   onChange={(e) => setNewTestQuote(e.target.value)}
                   placeholder="Short review quote"
-                  className="px-3 py-1.5 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                  className="px-3 py-1.5 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 />
               </div>
               <div className="flex gap-2">
@@ -1393,14 +1393,14 @@ export function WebsitePage({
                     setNewTestName('');
                     setNewTestQuote('');
                   }}
-                  className="px-3 py-2 rounded-lg border border-[#DDD5CB]"
+                  className="px-3 py-2 rounded-lg border border-[#E8DCD8]"
                 >
                   Add testimonial
                 </button>
                 <button
                   type="button"
                   onClick={() => saveSection('Testimonials')}
-                  className="px-4 py-2 rounded-lg font-medium bg-[#6B1D2F] text-white"
+                  className="px-4 py-2 rounded-lg font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
                 >
                   Save
                 </button>
@@ -1412,12 +1412,12 @@ export function WebsitePage({
             <div className="space-y-3.5 text-xs">
               <div>
                 <h2 className="text-base font-display font-semibold">Contact</h2>
-                <p className="text-[#6B6661] dark:text-[#A19B95]">
+                <p className="text-[#806E70] dark:text-[#C2AEB5]">
                   Shown in the footer, on the Contact page and in Google results.
                 </p>
               </div>
               <div>
-                <label className="block font-medium text-[#5E5852] mb-1">
+                <label className="block font-medium text-[#806E70] mb-1">
                   Address ({draft.contact.address.length}/300)
                 </label>
                 <textarea
@@ -1427,12 +1427,12 @@ export function WebsitePage({
                   onChange={(e) =>
                     setDraft({ ...draft, contact: { ...draft.contact, address: e.target.value } })
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-[#5E5852] mb-1">Phone (+91)</label>
+                  <label className="block font-medium text-[#806E70] mb-1">Phone (+91)</label>
                   <input
                     type="tel"
                     maxLength={10}
@@ -1440,11 +1440,11 @@ export function WebsitePage({
                     onChange={(e) =>
                       setDraft({ ...draft, contact: { ...draft.contact, phone: e.target.value } })
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A] font-mono-tabular"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular"
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-[#5E5852] mb-1">WhatsApp (+91)</label>
+                  <label className="block font-medium text-[#806E70] mb-1">WhatsApp (+91)</label>
                   <input
                     type="tel"
                     maxLength={10}
@@ -1455,13 +1455,13 @@ export function WebsitePage({
                         contact: { ...draft.contact, whatsapp: e.target.value },
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A] font-mono-tabular"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-[#5E5852] mb-1">Maps link</label>
+                  <label className="block font-medium text-[#806E70] mb-1">Maps link</label>
                   <input
                     type="url"
                     value={draft.contact.mapsLink}
@@ -1471,11 +1471,11 @@ export function WebsitePage({
                         contact: { ...draft.contact, mapsLink: e.target.value },
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-[#5E5852] mb-1">Instagram link</label>
+                  <label className="block font-medium text-[#806E70] mb-1">Instagram link</label>
                   <input
                     type="url"
                     value={draft.contact.instagramLink}
@@ -1485,14 +1485,14 @@ export function WebsitePage({
                         contact: { ...draft.contact, instagramLink: e.target.value },
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                   />
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => saveSection('Contact')}
-                className="px-4 py-2 rounded-lg font-medium bg-[#6B1D2F] text-white"
+                className="px-4 py-2 rounded-lg font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Save
               </button>
@@ -1503,7 +1503,7 @@ export function WebsitePage({
             <div className="space-y-4 text-xs">
               <div>
                 <h2 className="text-base font-display font-semibold">Opening hours</h2>
-                <p className="text-[#6B6661] dark:text-[#A19B95]">
+                <p className="text-[#806E70] dark:text-[#C2AEB5]">
                   Shown on the Contact page and in Google results.
                 </p>
               </div>
@@ -1520,7 +1520,7 @@ export function WebsitePage({
                         copy[idx] = { ...d, open: e.target.value };
                         setDraft({ ...draft, openingHours: { ...draft.openingHours, days: copy } });
                       }}
-                      className="px-2 py-1 rounded border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A] disabled:opacity-45"
+                      className="px-2 py-1 rounded border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] disabled:opacity-45"
                     />
                     <span>to</span>
                     <input
@@ -1532,7 +1532,7 @@ export function WebsitePage({
                         copy[idx] = { ...d, close: e.target.value };
                         setDraft({ ...draft, openingHours: { ...draft.openingHours, days: copy } });
                       }}
-                      className="px-2 py-1 rounded border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A] disabled:opacity-45"
+                      className="px-2 py-1 rounded border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] disabled:opacity-45"
                     />
                     <label className="inline-flex items-center gap-1.5 ml-2">
                       <input
@@ -1557,7 +1557,7 @@ export function WebsitePage({
                   type="date"
                   value={newClosedDate}
                   onChange={(e) => setNewClosedDate(e.target.value)}
-                  className="px-2.5 py-1.5 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D]"
+                  className="px-2.5 py-1.5 rounded-lg border border-[#E8DCD8] dark:border-[#493740]"
                 />
                 <button
                   type="button"
@@ -1572,7 +1572,7 @@ export function WebsitePage({
                     });
                     setNewClosedDate('');
                   }}
-                  className="px-3 py-1.5 rounded-lg border border-[#DDD5CB]"
+                  className="px-3 py-1.5 rounded-lg border border-[#E8DCD8]"
                 >
                   Add closed date
                 </button>
@@ -1580,7 +1580,7 @@ export function WebsitePage({
               <button
                 type="button"
                 onClick={() => saveSection('Opening hours')}
-                className="px-4 py-2 rounded-lg font-medium bg-[#6B1D2F] text-white"
+                className="px-4 py-2 rounded-lg font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Save
               </button>
@@ -1591,7 +1591,7 @@ export function WebsitePage({
             <div className="space-y-3.5 text-xs">
               <div>
                 <h2 className="text-base font-display font-semibold">Announcement</h2>
-                <p className="text-[#6B6661] dark:text-[#A19B95]">
+                <p className="text-[#806E70] dark:text-[#C2AEB5]">
                   A short line across the top of every page. Disappears after end date.
                 </p>
               </div>
@@ -1609,7 +1609,7 @@ export function WebsitePage({
                 <span>Show the announcement</span>
               </label>
               <div>
-                <label className="block font-medium text-[#5E5852] mb-1">
+                <label className="block font-medium text-[#806E70] mb-1">
                   Announcement ({draft.announcement.text.length}/100)
                 </label>
                 <input
@@ -1622,12 +1622,12 @@ export function WebsitePage({
                       announcement: { ...draft.announcement, text: e.target.value },
                     })
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-[#5E5852] mb-1">
+                  <label className="block font-medium text-[#806E70] mb-1">
                     Announcement link
                   </label>
                   <input
@@ -1639,11 +1639,11 @@ export function WebsitePage({
                         announcement: { ...draft.announcement, link: e.target.value },
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-[#5E5852] mb-1">
+                  <label className="block font-medium text-[#806E70] mb-1">
                     End date (optional)
                   </label>
                   <input
@@ -1655,14 +1655,14 @@ export function WebsitePage({
                         announcement: { ...draft.announcement, endDate: e.target.value },
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                    className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                   />
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => saveSection('Announcement')}
-                className="px-4 py-2 rounded-lg font-medium bg-[#6B1D2F] text-white"
+                className="px-4 py-2 rounded-lg font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Save
               </button>
@@ -1673,7 +1673,7 @@ export function WebsitePage({
             <div className="space-y-5 text-xs">
               <div>
                 <h2 className="text-base font-display font-semibold">SEO</h2>
-                <p className="text-[#6B6661] dark:text-[#A19B95]">
+                <p className="text-[#806E70] dark:text-[#C2AEB5]">
                   How each page appears in Google. Live SERP preview updates as you type.
                 </p>
               </div>
@@ -1689,7 +1689,7 @@ export function WebsitePage({
               ).map(([label, tKey, dKey, url]) => (
                 <div
                   key={tKey}
-                  className="p-4 rounded-xl border border-[#E6E0D8] dark:border-[#2B2725] grid grid-cols-1 lg:grid-cols-2 gap-4"
+                  className="p-4 rounded-xl border border-[#E8DCD8] dark:border-[#493740] grid grid-cols-1 lg:grid-cols-2 gap-4"
                 >
                   <div className="space-y-2">
                     <div className="font-semibold text-sm">{label}</div>
@@ -1700,7 +1700,7 @@ export function WebsitePage({
                       onChange={(e) =>
                         setDraft({ ...draft, seo: { ...draft.seo, [tKey]: e.target.value } })
                       }
-                      className="w-full px-2.5 py-1.5 rounded border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                      className="w-full px-2.5 py-1.5 rounded border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                     />
                     <textarea
                       rows={2}
@@ -1709,15 +1709,15 @@ export function WebsitePage({
                       onChange={(e) =>
                         setDraft({ ...draft, seo: { ...draft.seo, [dKey]: e.target.value } })
                       }
-                      className="w-full px-2.5 py-1.5 rounded border border-[#DDD5CB] dark:border-[#342F2D] bg-[#FAF8F6] dark:bg-[#1D1B1A]"
+                      className="w-full px-2.5 py-1.5 rounded border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                     />
                   </div>
-                  <div className="p-3 rounded-lg bg-[#FAF8F6] dark:bg-[#1D1B1A] space-y-1">
-                    <div className="text-[11px] text-[#5E5852]">{url}</div>
-                    <div className="text-sm font-medium text-[#1D4ED8] dark:text-[#93C5FD]">
+                  <div className="p-3 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] space-y-1">
+                    <div className="text-[11px] text-[#806E70]">{url}</div>
+                    <div className="text-sm font-medium text-[#54758C] dark:text-[#94BBD4]">
                       {draft.seo[tKey]}
                     </div>
-                    <div className="text-xs text-[#6B6661] dark:text-[#A19B95]">
+                    <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                       {draft.seo[dKey]}
                     </div>
                   </div>
@@ -1726,7 +1726,7 @@ export function WebsitePage({
               <button
                 type="button"
                 onClick={() => saveSection('SEO')}
-                className="px-4 py-2 rounded-lg font-medium bg-[#6B1D2F] text-white"
+                className="px-4 py-2 rounded-lg font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Save
               </button>
@@ -1737,11 +1737,11 @@ export function WebsitePage({
             <div className="space-y-4 text-xs">
               <div>
                 <h2 className="text-base font-display font-semibold">Home page sections</h2>
-                <p className="text-[#6B6661] dark:text-[#A19B95]">
+                <p className="text-[#806E70] dark:text-[#C2AEB5]">
                   Switch sections of the home page on or off. An empty section is hidden anyway.
                 </p>
               </div>
-              <div className="divide-y divide-[#EFEAE3] dark:divide-[#262321] border border-[#E6E0D8] dark:border-[#262321] rounded-lg">
+              <div className="divide-y divide-[#E8DCD8] dark:divide-[#493740] border border-[#E8DCD8] dark:border-[#493740] rounded-lg">
                 {(
                   [
                     ['services', 'Services', 'Service category cards linking to the services page.'],
@@ -1759,7 +1759,7 @@ export function WebsitePage({
                   >
                     <div>
                       <div className="font-medium text-sm">{title}</div>
-                      <div className="text-[#6B6661] dark:text-[#A19B95]">{desc}</div>
+                      <div className="text-[#806E70] dark:text-[#C2AEB5]">{desc}</div>
                     </div>
                     <input
                       type="checkbox"
@@ -1778,7 +1778,7 @@ export function WebsitePage({
                 <button
                   type="button"
                   onClick={() => onNavigate('staff')}
-                  className="inline-flex items-center gap-1 text-[#6B1D2F] dark:text-[#D9B679] hover:underline"
+                  className="inline-flex items-center gap-1 text-[#9A5C6B] dark:text-[#D49AA8] hover:underline"
                 >
                   <span>Staff — tick &ldquo;Show on website&rdquo;, add a photo and bio</span>
                   <ExternalLink className="h-3 w-3" />
@@ -1786,7 +1786,7 @@ export function WebsitePage({
                 <button
                   type="button"
                   onClick={() => onNavigate('services')}
-                  className="inline-flex items-center gap-1 text-[#6B1D2F] dark:text-[#D9B679] hover:underline"
+                  className="inline-flex items-center gap-1 text-[#9A5C6B] dark:text-[#D49AA8] hover:underline"
                 >
                   <span>Services — add photos</span>
                   <ExternalLink className="h-3 w-3" />
@@ -1795,7 +1795,7 @@ export function WebsitePage({
               <button
                 type="button"
                 onClick={() => saveSection('Sections')}
-                className="px-4 py-2 rounded-lg font-medium bg-[#6B1D2F] text-white"
+                className="px-4 py-2 rounded-lg font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Save
               </button>

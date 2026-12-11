@@ -34,39 +34,39 @@ function getRoleBadgeStyle(roleName: string): { label: string; classes: string; 
     return {
       label: 'Admin',
       classes:
-        'bg-[#6B1D2F]/10 text-[#6B1D2F] border-[#6B1D2F]/25 dark:bg-[#D9B679]/15 dark:text-[#D9B679] dark:border-[#D9B679]/30',
-      dot: 'bg-[#6B1D2F] dark:bg-[#D9B679]',
+        'bg-[#9A5C6B]/10 text-[#9A5C6B] border-[#9A5C6B]/25 dark:bg-[#D49AA8]/15 dark:text-[#D49AA8] dark:border-[#D49AA8]/30',
+      dot: 'bg-[#9A5C6B] dark:bg-[#D49AA8]',
     };
   }
   if (lower.includes('manager')) {
     return {
       label: 'Manager',
       classes:
-        'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60',
-      dot: 'bg-amber-500',
+        'bg-[#FCF6EC] text-[#A16B32] border-[#EAD4B8] dark:bg-[#362A20] dark:text-[#E3B36F] dark:border-[#564331]',
+      dot: 'bg-[#FCF6EC]0',
     };
   }
   if (lower.includes('reception')) {
     return {
       label: 'Receptionist',
       classes:
-        'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/60',
-      dot: 'bg-sky-500',
+        'bg-[#EFF5F8] text-[#54758C] border-[#C8DAE6] dark:bg-[#212E37] dark:text-[#94BBD4] dark:border-[#354A59]',
+      dot: 'bg-[#EFF5F8]0',
     };
   }
   if (lower.includes('staff') || lower.includes('stylist')) {
     return {
       label: 'Stylist',
       classes:
-        'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60',
-      dot: 'bg-emerald-500',
+        'bg-[#EDF4EF] text-[#527B60] border-[#C6DCCD] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]',
+      dot: 'bg-[#EDF4EF]0',
     };
   }
   return {
     label: roleName,
     classes:
-      'bg-stone-100 text-stone-700 border-stone-200 dark:bg-[#24211F] dark:text-[#D5CEC7] dark:border-[#342F2D]',
-    dot: 'bg-stone-500',
+      'bg-[#F4E9E7] text-[#403536] border-[#E8DCD8] dark:bg-[#382B32] dark:text-[#F4EDEF] dark:border-[#493740]',
+    dot: 'bg-[#FAF5F3]0',
   };
 }
 
@@ -142,17 +142,17 @@ export function UsersPage({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-stone-900 dark:text-[#F5F5F4]">
+            <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
               Users
             </h1>
             <span
               title="Every workspace login maps to a role bundle defined in Roles."
-              className="text-stone-400 hover:text-stone-600 dark:text-[#8E8780] cursor-help"
+              className="text-[#806E70] hover:text-[#806E70] dark:text-[#C2AEB5] cursor-help"
             >
               <Info className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-1 text-sm text-stone-500 dark:text-[#A19B95]">
+          <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
             The people in your workspace, their permission bundles, and live account status.
           </p>
         </div>
@@ -163,8 +163,8 @@ export function UsersPage({
             onClick={() => setShowAuditCols((v) => !v)}
             className={`min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors ${
               showAuditCols
-                ? 'border-[#6B1D2F]/30 bg-[#6B1D2F]/5 text-[#6B1D2F] dark:border-[#D9B679]/40 dark:bg-[#D9B679]/10 dark:text-[#D9B679]'
-                : 'border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514] text-stone-700 dark:text-[#B8B1AA] hover:bg-stone-50 dark:hover:bg-[#1D1B1A]'
+                ? 'border-[#9A5C6B]/30 bg-[#9A5C6B]/5 text-[#9A5C6B] dark:border-[#D49AA8]/40 dark:bg-[#D49AA8]/10 dark:text-[#D49AA8]'
+                : 'border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#C2AEB5] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]'
             }`}
           >
             <Columns3 className="h-3.5 w-3.5" />
@@ -174,7 +174,7 @@ export function UsersPage({
           <button
             type="button"
             onClick={() => setInviteOpen(true)}
-            className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#6B1D2F] hover:bg-[#571625] text-white whitespace-nowrap shadow-xs transition-colors"
+            className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] whitespace-nowrap shadow-xs transition-colors"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>Invite User</span>
@@ -184,55 +184,55 @@ export function UsersPage({
 
       {/* Quick Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-5 flex items-center justify-between">
+        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 flex items-center justify-between">
           <div>
-            <div className="text-xs font-medium text-stone-500 dark:text-[#A19B95]">
+            <div className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
               Total Accounts
             </div>
-            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-stone-900 dark:text-[#F5F5F4]">
+            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-[#403536] dark:text-[#F4EDEF]">
               {users.length}
             </div>
           </div>
-          <div className="h-10 w-10 rounded-lg bg-stone-100 dark:bg-[#23201E] flex items-center justify-center text-stone-600 dark:text-[#D5CEC7]">
+          <div className="h-10 w-10 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] flex items-center justify-center text-[#806E70] dark:text-[#F4EDEF]">
             <UsersIcon className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-5 flex items-center justify-between">
+        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 flex items-center justify-between">
           <div>
-            <div className="text-xs font-medium text-stone-500 dark:text-[#A19B95]">
+            <div className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
               Active Logins
             </div>
-            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
+            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-[#527B60] dark:text-[#91C49D]">
               {activeCount}
             </div>
           </div>
-          <div className="h-10 w-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+          <div className="h-10 w-10 rounded-lg bg-[#EDF4EF] dark:bg-[#223228] flex items-center justify-center text-[#527B60] dark:text-[#91C49D]">
             <CheckCircle2 className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-5 flex items-center justify-between">
+        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 flex items-center justify-between">
           <div>
-            <div className="text-xs font-medium text-stone-500 dark:text-[#A19B95]">
+            <div className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
               Administrators
             </div>
-            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-[#6B1D2F] dark:text-[#D9B679]">
+            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-[#9A5C6B] dark:text-[#D49AA8]">
               {adminCount}
             </div>
           </div>
-          <div className="h-10 w-10 rounded-lg bg-[#6B1D2F]/10 dark:bg-[#D9B679]/15 flex items-center justify-center text-[#6B1D2F] dark:text-[#D9B679]">
+          <div className="h-10 w-10 rounded-lg bg-[#9A5C6B]/10 dark:bg-[#D49AA8]/15 flex items-center justify-center text-[#9A5C6B] dark:text-[#D49AA8]">
             <ShieldCheck className="h-5 w-5" />
           </div>
         </div>
       </div>
 
       {/* Directory Table */}
-      <div className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] overflow-hidden">
+      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] overflow-hidden">
         <div className="max-h-[560px] overflow-y-auto overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#FAF9F6] dark:bg-[#1D1B1A] border-b border-stone-200 dark:border-[#2B2725] text-xs font-semibold text-stone-600 dark:text-[#A19B95]">
+              <tr className="bg-[#F4E9E7] dark:bg-[#382B32] border-b border-[#E8DCD8] dark:border-[#493740] text-xs font-semibold text-[#806E70] dark:text-[#C2AEB5]">
                 <th className="py-3 px-4 w-14 whitespace-nowrap">Action</th>
                 <th className="py-3 px-4 whitespace-nowrap">User</th>
                 <th className="py-3 px-4 whitespace-nowrap">Email</th>
@@ -247,7 +247,7 @@ export function UsersPage({
                   </>
                 )}
               </tr>
-              <tr className="bg-[#FDFCFA] dark:bg-[#181615] border-b border-stone-200/80 dark:border-[#262321]">
+              <tr className="bg-[#FAF5F3] dark:bg-[#2D2429] border-b border-[#E8DCD8] dark:border-[#493740]">
                 <th className="py-2 px-4" />
                 <th className="py-2 px-4">
                   <input
@@ -259,7 +259,7 @@ export function UsersPage({
                     }}
                     placeholder="Filter name..."
                     aria-label="Filter by name"
-                    className="w-40 px-2.5 py-1 text-xs font-normal rounded-md border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514] focus:outline-none focus:border-[#6B1D2F]"
+                    className="w-40 px-2.5 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#9A5C6B]"
                   />
                 </th>
                 <th className="py-2 px-4">
@@ -272,7 +272,7 @@ export function UsersPage({
                     }}
                     placeholder="Filter email..."
                     aria-label="Filter by email"
-                    className="w-44 px-2.5 py-1 text-xs font-normal rounded-md border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514] focus:outline-none focus:border-[#6B1D2F]"
+                    className="w-44 px-2.5 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#9A5C6B]"
                   />
                 </th>
                 <th className="py-2 px-4">
@@ -285,7 +285,7 @@ export function UsersPage({
                     }}
                     placeholder="Role..."
                     aria-label="Filter by role"
-                    className="w-28 px-2.5 py-1 text-xs font-normal rounded-md border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514] focus:outline-none focus:border-[#6B1D2F]"
+                    className="w-28 px-2.5 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#9A5C6B]"
                   />
                 </th>
                 <th className="py-2 px-4">
@@ -296,7 +296,7 @@ export function UsersPage({
                       setPage(1);
                     }}
                     aria-label="Filter by status"
-                    className="px-2.5 py-1 text-xs font-normal rounded-md border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514] focus:outline-none focus:border-[#6B1D2F]"
+                    className="px-2.5 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#9A5C6B]"
                   >
                     <option value="All">All</option>
                     <option value="Active">Active</option>
@@ -306,17 +306,17 @@ export function UsersPage({
                 {showAuditCols && <th colSpan={4} />}
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100 dark:divide-[#262321]">
+            <tbody className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
               {paginatedUsers.length === 0 ? (
                 <tr>
                   <td
                     colSpan={showAuditCols ? 9 : 5}
                     className="py-12 px-6 text-center"
                   >
-                    <p className="text-sm font-medium text-stone-900 dark:text-[#F5F5F4]">
+                    <p className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
                       No user accounts match the current filters
                     </p>
-                    <p className="mt-1 text-xs text-stone-500 dark:text-[#A19B95]">
+                    <p className="mt-1 text-xs text-[#806E70] dark:text-[#C2AEB5]">
                       Reset column filters or invite a new workspace member.
                     </p>
                     <div className="mt-3 flex items-center justify-center gap-2">
@@ -329,14 +329,14 @@ export function UsersPage({
                           setStatusFilter('All');
                           setPage(1);
                         }}
-                        className="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#1D1B1A]"
+                        className="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                       >
                         Reset filters
                       </button>
                       <button
                         type="button"
                         onClick={() => setInviteOpen(true)}
-                        className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#6B1D2F] text-white"
+                        className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
                       >
                         + Invite User
                       </button>
@@ -351,13 +351,13 @@ export function UsersPage({
                     <tr
                       key={u.id}
                       onClick={() => onViewUserDetails(u.id)}
-                      className="cursor-pointer hover:bg-[#FAF9F6] dark:hover:bg-[#1D1B1A] transition-colors"
+                      className="cursor-pointer hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] transition-colors"
                     >
                       <td className="py-3 px-4" onClick={(e) => e.stopPropagation()}>
                         <button
                           type="button"
                           onClick={() => setEditingUser(u)}
-                          className="p-1.5 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-stone-100 dark:text-[#A19B95] dark:hover:bg-[#2A2624]"
+                          className="p-1.5 rounded-lg text-[#806E70] hover:text-[#403536] hover:bg-[#F4E9E7] dark:text-[#C2AEB5] dark:hover:bg-[#382B32]"
                           aria-label={`Manage ${u.name}`}
                         >
                           <MoreHorizontal className="h-4 w-4" />
@@ -365,26 +365,26 @@ export function UsersPage({
                       </td>
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-3">
-                          <span className="h-8 w-8 rounded-full bg-stone-100 dark:bg-[#262220] border border-stone-200 dark:border-[#342F2D] flex items-center justify-center text-xs font-semibold text-stone-700 dark:text-[#E7E2DC] shrink-0">
+                          <span className="h-8 w-8 rounded-full bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center text-xs font-semibold text-[#403536] dark:text-[#F4EDEF] shrink-0">
                             {getUserInitials(u.name)}
                           </span>
                           <div className="min-w-0">
                             <button
                               type="button"
                               onClick={() => onViewUserDetails(u.id)}
-                              className="font-medium text-stone-900 dark:text-[#F4F1EE] text-left hover:text-[#6B1D2F] dark:hover:text-[#D9B679] hover:underline truncate block"
+                              className="font-medium text-[#403536] dark:text-[#F4EDEF] text-left hover:text-[#9A5C6B] dark:hover:text-[#D49AA8] hover:underline truncate block"
                             >
                               {u.name}
                             </button>
                             {u.linkedStaffName && (
-                              <span className="text-[11px] text-stone-400 dark:text-[#8E8780]">
+                              <span className="text-[11px] text-[#806E70] dark:text-[#C2AEB5]">
                                 Linked staff profile
                               </span>
                             )}
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-xs text-stone-600 dark:text-[#A19B95]">
+                      <td className="py-3 px-4 text-xs text-[#806E70] dark:text-[#C2AEB5]">
                         {u.email}
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
@@ -409,8 +409,8 @@ export function UsersPage({
                             }
                             className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-150 ${
                               isActive
-                                ? 'bg-emerald-600 dark:bg-emerald-500'
-                                : 'bg-stone-300 dark:bg-[#3A3532]'
+                                ? 'bg-[#527B60] dark:bg-[#91C49D] dark:bg-[#EDF4EF]0'
+                                : 'bg-[#D9C6C2] dark:bg-[#493740]'
                             }`}
                           >
                             <span
@@ -422,8 +422,8 @@ export function UsersPage({
                           <span
                             className={`text-xs font-medium ${
                               isActive
-                                ? 'text-emerald-700 dark:text-emerald-400'
-                                : 'text-stone-500 dark:text-[#A8A29E]'
+                                ? 'text-[#527B60] dark:text-[#91C49D]'
+                                : 'text-[#806E70] dark:text-[#C2AEB5]'
                             }`}
                           >
                             {u.status}
@@ -432,14 +432,14 @@ export function UsersPage({
                       </td>
                       {showAuditCols && (
                         <>
-                          <td className="py-3 px-4 font-mono-tabular text-xs text-stone-500">
+                          <td className="py-3 px-4 font-mono-tabular text-xs text-[#806E70]">
                             {u.createdAt}
                           </td>
-                          <td className="py-3 px-4 font-mono-tabular text-xs text-stone-500">
+                          <td className="py-3 px-4 font-mono-tabular text-xs text-[#806E70]">
                             {u.updatedAt}
                           </td>
-                          <td className="py-3 px-4 text-xs text-stone-500">{u.createdBy}</td>
-                          <td className="py-3 px-4 text-xs text-stone-500">{u.updatedBy}</td>
+                          <td className="py-3 px-4 text-xs text-[#806E70]">{u.createdBy}</td>
+                          <td className="py-3 px-4 text-xs text-[#806E70]">{u.updatedBy}</td>
                         </>
                       )}
                     </tr>
@@ -449,7 +449,7 @@ export function UsersPage({
             </tbody>
           </table>
         </div>
-        <div className="px-4 py-3 border-t border-stone-200 dark:border-[#262321] bg-[#FAF9F6] dark:bg-[#1D1B1A] flex flex-wrap items-center justify-between gap-3 text-xs text-stone-600 dark:text-[#A19B95]">
+        <div className="px-4 py-3 border-t border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-3 text-xs text-[#806E70] dark:text-[#C2AEB5]">
           <div className="tabular-nums">
             Showing {filtered.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}–
             {Math.min(currentPage * pageSize, filtered.length)} of {filtered.length}
@@ -463,7 +463,7 @@ export function UsersPage({
                   setPageSize(Number(e.target.value));
                   setPage(1);
                 }}
-                className="px-2 py-1 rounded-md border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514] tabular-nums"
+                className="px-2 py-1 rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] tabular-nums"
               >
                 <option value={10}>10</option>
                 <option value={25}>25</option>
@@ -476,7 +476,7 @@ export function UsersPage({
                   type="button"
                   disabled={currentPage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="p-1 rounded border border-stone-200 dark:border-[#342F2D] disabled:opacity-40"
+                  className="p-1 rounded border border-[#E8DCD8] dark:border-[#493740] disabled:opacity-40"
                   aria-label="Previous page"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
@@ -488,7 +488,7 @@ export function UsersPage({
                   type="button"
                   disabled={currentPage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="p-1 rounded border border-stone-200 dark:border-[#342F2D] disabled:opacity-40"
+                  className="p-1 rounded border border-[#E8DCD8] dark:border-[#493740] disabled:opacity-40"
                   aria-label="Next page"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -504,23 +504,23 @@ export function UsersPage({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#211B1E]/60 backdrop-blur-xs"
         >
           <form
             onSubmit={handleInviteSubmit}
-            className="w-[95vw] sm:w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#2C2826] p-4 sm:p-6 space-y-4 shadow-xl"
+            className="w-[95vw] sm:w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4 shadow-xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-display font-semibold text-stone-900 dark:text-[#F4F1EE]">
+              <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                 Invite User
               </h2>
               <button type="button" onClick={() => setInviteOpen(false)} aria-label="Close">
-                <X className="h-4 w-4 text-stone-500" />
+                <X className="h-4 w-4 text-[#806E70]" />
               </button>
             </div>
             <div className="space-y-3 text-sm">
               <div>
-                <label className="block text-xs font-medium text-stone-600 dark:text-[#A19B95] mb-1">
+                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
                   Full name *
                 </label>
                 <input
@@ -528,11 +528,11 @@ export function UsersPage({
                   required
                   value={invName}
                   onChange={(e) => setInvName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-stone-600 dark:text-[#A19B95] mb-1">
+                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
                   Email *
                 </label>
                 <input
@@ -540,17 +540,17 @@ export function UsersPage({
                   required
                   value={invEmail}
                   onChange={(e) => setInvEmail(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-stone-600 dark:text-[#A19B95] mb-1">
+                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
                   Role
                 </label>
                 <select
                   value={invRole}
                   onChange={(e) => setInvRole(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 >
                   {roles.map((r) => (
                     <option key={r.id} value={r.name}>
@@ -564,13 +564,13 @@ export function UsersPage({
               <button
                 type="button"
                 onClick={() => setInviteOpen(false)}
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg border border-stone-200 dark:border-[#342F2D]"
+                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#6B1D2F] hover:bg-[#571625] text-white"
+                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Send invite
               </button>
@@ -584,20 +584,20 @@ export function UsersPage({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#211B1E]/60 backdrop-blur-xs"
         >
-          <div className="w-[95vw] sm:w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#2C2826] p-4 sm:p-6 space-y-4 shadow-xl">
+          <div className="w-[95vw] sm:w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-display font-semibold text-stone-900 dark:text-[#F4F1EE]">
+              <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                 {editingUser.name}
               </h2>
               <button type="button" onClick={() => setEditingUser(null)} aria-label="Close">
-                <X className="h-4 w-4 text-stone-500" />
+                <X className="h-4 w-4 text-[#806E70]" />
               </button>
             </div>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block font-medium text-stone-600 dark:text-[#A19B95] mb-1">
+                <label className="block font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
                   Assigned role
                 </label>
                 <select
@@ -606,7 +606,7 @@ export function UsersPage({
                     onUpdateUser(editingUser.id, { role: e.target.value });
                     setEditingUser({ ...editingUser, role: e.target.value });
                   }}
-                  className="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                 >
                   {roles.map((r) => (
                     <option key={r.id} value={r.name}>
@@ -617,7 +617,7 @@ export function UsersPage({
               </div>
 
               <div>
-                <label className="block font-medium text-stone-600 dark:text-[#A19B95] mb-1">
+                <label className="block font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
                   Account status
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -631,8 +631,8 @@ export function UsersPage({
                       }}
                       className={`py-2 rounded-lg border font-medium transition-colors ${
                         editingUser.status === st
-                          ? 'bg-[#6B1D2F] text-white border-[#6B1D2F]'
-                          : 'border-stone-200 dark:border-[#342F2D] hover:bg-stone-50 dark:hover:bg-[#1D1B1A]'
+                          ? 'bg-[#9A5C6B] text-white border-[#9A5C6B] dark:bg-[#D49AA8] dark:text-[#211B1E] dark:border-[#D49AA8]'
+                          : 'border-[#E8DCD8] dark:border-[#493740] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]'
                       }`}
                     >
                       {st}
@@ -648,14 +648,14 @@ export function UsersPage({
                   onViewUserDetails(editingUser.id);
                   setEditingUser(null);
                 }}
-                className="min-h-[42px] sm:min-h-0 px-3 py-2 text-xs font-medium rounded-lg border border-stone-200 dark:border-[#342F2D] hover:bg-stone-50 dark:hover:bg-[#1D1B1A]"
+                className="min-h-[42px] sm:min-h-0 px-3 py-2 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
               >
                 Open Details
               </button>
               <button
                 type="button"
                 onClick={() => setEditingUser(null)}
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#6B1D2F] text-white"
+                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Done
               </button>
@@ -721,12 +721,12 @@ export function UserDetailPage({
           <button
             type="button"
             onClick={onBack}
-            className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514] hover:bg-stone-50 dark:hover:bg-[#23201E]"
+            className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Users</span>
           </button>
-          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-stone-900 dark:text-[#F5F5F4]">
+          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
             {user.name}
           </h1>
         </div>
@@ -736,7 +736,7 @@ export function UserDetailPage({
             aria-label="Change assigned role"
             value={user.role}
             onChange={(e) => onUpdateUser(user.id, { role: e.target.value })}
-            className="min-h-[40px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514]"
+            className="min-h-[40px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
           >
             {roles.map((r) => (
               <option key={r.id} value={r.name}>
@@ -752,7 +752,7 @@ export function UserDetailPage({
                 status: user.status === 'Active' ? 'Inactive' : 'Active',
               })
             }
-            className="min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514] hover:bg-stone-50 dark:hover:bg-[#1D1B1A]"
+            className="min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
           >
             {user.status === 'Active' ? 'Deactivate' : 'Activate'}
           </button>
@@ -760,22 +760,22 @@ export function UserDetailPage({
       </div>
 
       {/* Primary Identity & Role Card */}
-      <div className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-6 space-y-6">
-        <div className="flex flex-wrap items-center gap-4 pb-5 border-b border-stone-100 dark:border-[#262321]">
-          <div className="h-14 w-14 rounded-full bg-stone-100 dark:bg-[#2A2524] border border-stone-200 dark:border-[#342F2D] flex items-center justify-center font-display text-lg font-semibold text-stone-900 dark:text-[#F4F1EE]">
+      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-6">
+        <div className="flex flex-wrap items-center gap-4 pb-5 border-b border-[#E8DCD8] dark:border-[#493740]">
+          <div className="h-14 w-14 rounded-full bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center font-display text-lg font-semibold text-[#403536] dark:text-[#F4EDEF]">
             {initials}
           </div>
           <div>
-            <h2 className="text-lg font-display font-semibold text-stone-900 dark:text-[#F4F1EE]">
+            <h2 className="text-lg font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
               {user.name}
             </h2>
-            <p className="text-sm text-stone-500 dark:text-[#A19B95]">{user.email}</p>
+            <p className="text-sm text-[#806E70] dark:text-[#C2AEB5]">{user.email}</p>
           </div>
         </div>
 
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
           <div>
-            <dt className="text-xs font-medium text-stone-500 dark:text-[#8E8780]">Role</dt>
+            <dt className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">Role</dt>
             <dd className="mt-1.5">
               <span
                 className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-full border ${roleBadge.classes}`}
@@ -786,13 +786,13 @@ export function UserDetailPage({
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-stone-500 dark:text-[#8E8780]">Status</dt>
+            <dt className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">Status</dt>
             <dd className="mt-1.5">
               <span
                 className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase rounded-full border ${
                   user.status === 'Active'
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60'
-                    : 'bg-stone-100 text-stone-600 border-stone-200 dark:bg-[#24211F] dark:text-[#A8A29E] dark:border-[#342F2D]'
+                    ? 'bg-[#EDF4EF] text-[#527B60] border-[#C6DCCD] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]'
+                    : 'bg-[#F4E9E7] text-[#806E70] border-[#E8DCD8] dark:bg-[#382B32] dark:text-[#C2AEB5] dark:border-[#493740]'
                 }`}
               >
                 {user.status.toUpperCase()}
@@ -800,9 +800,9 @@ export function UserDetailPage({
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-stone-500 dark:text-[#8E8780]">Joined</dt>
-            <dd className="mt-1.5 text-stone-900 dark:text-[#F4F1EE] flex items-center gap-1.5 tabular-nums">
-              <Calendar className="h-3.5 w-3.5 text-stone-400" />
+            <dt className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">Joined</dt>
+            <dd className="mt-1.5 text-[#403536] dark:text-[#F4EDEF] flex items-center gap-1.5 tabular-nums">
+              <Calendar className="h-3.5 w-3.5 text-[#806E70]" />
               <span>{joinedValue}</span>
             </dd>
           </div>
@@ -811,81 +811,81 @@ export function UserDetailPage({
 
       {/* Contextual Linked Staff + Audit Activity Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <section className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-6 space-y-4">
+        <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-sm font-display font-semibold text-stone-900 dark:text-[#F5F5F4]">
-              <UserSquare2 className="h-4 w-4 text-[#6B1D2F] dark:text-[#D9B679]" />
+            <div className="flex items-center gap-2 text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+              <UserSquare2 className="h-4 w-4 text-[#9A5C6B] dark:text-[#D49AA8]" />
               <span>Linked Staff Profile</span>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('staff')}
-              className="text-xs font-medium text-[#6B1D2F] dark:text-[#D9B679] hover:underline"
+              className="text-xs font-medium text-[#9A5C6B] dark:text-[#D49AA8] hover:underline"
             >
               Manage in Staff
             </button>
           </div>
 
           {linkedStaff ? (
-            <div className="rounded-lg bg-[#FAF9F6] dark:bg-[#1D1B1A] border border-stone-200 dark:border-[#2B2725] p-4 space-y-2.5 text-xs">
+            <div className="rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] p-4 space-y-2.5 text-xs">
               <div className="flex flex-wrap justify-between gap-2">
-                <span className="text-stone-500 dark:text-[#A19B95]">Specialization</span>
-                <span className="font-medium text-stone-900 dark:text-[#F5F5F4]">
+                <span className="text-[#806E70] dark:text-[#C2AEB5]">Specialization</span>
+                <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">
                   {linkedStaff.roleTitle}
                 </span>
               </div>
               <div className="flex flex-wrap justify-between gap-2">
-                <span className="text-stone-500 dark:text-[#A19B95]">Shift hours</span>
+                <span className="text-[#806E70] dark:text-[#C2AEB5]">Shift hours</span>
                 <span className="tabular-nums">
                   {linkedStaff.hours} · {linkedStaff.offDay}
                 </span>
               </div>
               <div className="flex flex-wrap justify-between gap-2">
-                <span className="text-stone-500 dark:text-[#A19B95]">Incentive split</span>
+                <span className="text-[#806E70] dark:text-[#C2AEB5]">Incentive split</span>
                 <span className="font-mono-tabular">
                   {linkedStaff.serviceIncentivePct}% services · {linkedStaff.productIncentivePct}% products
                 </span>
               </div>
             </div>
           ) : (
-            <div className="rounded-lg bg-[#FAF9F6] dark:bg-[#1D1B1A] border border-dashed border-stone-300 dark:border-[#342F2D] p-4 text-xs text-stone-500 dark:text-[#A19B95]">
+            <div className="rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-dashed border-[#D9C6C2] dark:border-[#493740] p-4 text-xs text-[#806E70] dark:text-[#C2AEB5]">
               Administrative or reception login — not assigned as a bookable salon stylist profile.
             </div>
           )}
         </section>
 
-        <section className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-6 space-y-4">
+        <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-display font-semibold text-stone-900 dark:text-[#F4F1EE]">
-              <Activity className="h-4 w-4 text-[#6B1D2F] dark:text-[#D9B679]" />
+            <div className="flex items-center gap-2 text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+              <Activity className="h-4 w-4 text-[#9A5C6B] dark:text-[#D49AA8]" />
               <span>Recent Audit Activity</span>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('audit')}
-              className="text-xs font-medium text-[#6B1D2F] dark:text-[#D9B679] hover:underline"
+              className="text-xs font-medium text-[#9A5C6B] dark:text-[#D49AA8] hover:underline"
             >
               Full Audit Log
             </button>
           </div>
 
           {userLogs.length === 0 ? (
-            <div className="rounded-lg bg-[#FAF9F6] dark:bg-[#1D1B1A] border border-dashed border-stone-300 dark:border-[#342F2D] p-4 text-xs text-stone-500 dark:text-[#A19B95]">
+            <div className="rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-dashed border-[#D9C6C2] dark:border-[#493740] p-4 text-xs text-[#806E70] dark:text-[#C2AEB5]">
               No state-changing audit events recorded for {user.name} yet.
             </div>
           ) : (
-            <ul className="divide-y divide-stone-100 dark:divide-[#262321] text-xs">
+            <ul className="divide-y divide-[#E8DCD8] dark:divide-[#493740] text-xs">
               {userLogs.slice(0, 4).map((log) => (
                 <li key={log.id} className="py-2.5 flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="font-medium text-stone-900 dark:text-[#F4F1EE]">
+                    <div className="font-medium text-[#403536] dark:text-[#F4EDEF]">
                       {log.action}
                     </div>
-                    <div className="text-stone-500 dark:text-[#A19B95] truncate">
+                    <div className="text-[#806E70] dark:text-[#C2AEB5] truncate">
                       {log.summary || `${log.targetType}: ${log.target}`}
                     </div>
                   </div>
-                  <span className="font-mono-tabular text-[11px] text-stone-400 shrink-0">
+                  <span className="font-mono-tabular text-[11px] text-[#806E70] shrink-0">
                     {log.time}
                   </span>
                 </li>
@@ -954,7 +954,7 @@ export function RolesPage({
       description: rDesc.trim() || 'Custom permission bundle.',
       membersCount: 0,
       permissionsCount: rPerms.length,
-      colorHex: '#6B1D2F',
+      colorHex: '#9A5C6B',
       permissions: rPerms,
     });
     setNewRoleOpen(false);
@@ -978,10 +978,10 @@ export function RolesPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-stone-900 dark:text-[#F5F5F4]">
+          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
             Roles &amp; Permissions
           </h1>
-          <p className="mt-1 text-sm text-stone-500 dark:text-[#A19B95]">
+          <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
             Roles are editable permission bundles controlling access across desk, operations, and admin modules.
           </p>
         </div>
@@ -989,7 +989,7 @@ export function RolesPage({
         <button
           type="button"
           onClick={() => setNewRoleOpen(true)}
-          className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#6B1D2F] hover:bg-[#571625] text-white self-start whitespace-nowrap shadow-xs transition-colors"
+          className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] self-start whitespace-nowrap shadow-xs transition-colors"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>New Role</span>
@@ -1005,18 +1005,18 @@ export function RolesPage({
             <div
               key={role.id}
               onClick={() => setSelectedRole(role)}
-              className="group cursor-pointer rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-stone-300 dark:hover:border-[#3A3532] transition-colors"
+              className="group cursor-pointer rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#D9C6C2] dark:hover:border-[#5E4853] transition-colors"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
-                      className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0 border border-stone-200 dark:border-[#2E2A27] bg-[#FAF9F6] dark:bg-[#1D1B1A]"
+                      className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0 border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
                     >
                       <Shield className="h-4 w-4" style={{ color: role.colorHex }} />
                     </span>
                     <div className="min-w-0">
-                      <h2 className="text-sm font-display font-semibold text-stone-900 dark:text-[#F4F1EE] truncate">
+                      <h2 className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF] truncate">
                         {role.name}
                       </h2>
                       <span
@@ -1028,32 +1028,32 @@ export function RolesPage({
                     </div>
                   </div>
                   {role.isSystem && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded-md border border-stone-200 dark:border-[#342F2D] text-stone-500 dark:text-[#A19B95] shrink-0">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded-md border border-[#E8DCD8] dark:border-[#493740] text-[#806E70] dark:text-[#C2AEB5] shrink-0">
                       <Lock className="h-3 w-3" />
                       <span>System</span>
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs leading-relaxed text-stone-500 dark:text-[#A19B95]">
+                <p className="text-xs leading-relaxed text-[#806E70] dark:text-[#C2AEB5]">
                   {role.description}
                 </p>
               </div>
 
-              <div className="space-y-3 pt-3 border-t border-stone-100 dark:border-[#262321]">
+              <div className="space-y-3 pt-3 border-t border-[#E8DCD8] dark:border-[#493740]">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-stone-500 dark:text-[#A19B95]">
-                    <strong className="font-mono-tabular font-semibold text-stone-900 dark:text-[#F4F1EE]">
+                  <span className="text-[#806E70] dark:text-[#C2AEB5]">
+                    <strong className="font-mono-tabular font-semibold text-[#403536] dark:text-[#F4EDEF]">
                       {liveMembers}
                     </strong>{' '}
                     {liveMembers === 1 ? 'member' : 'members'}
                   </span>
-                  <span className="font-mono-tabular font-semibold text-[#6B1D2F] dark:text-[#D9B679]">
+                  <span className="font-mono-tabular font-semibold text-[#9A5C6B] dark:text-[#D49AA8]">
                     {role.permissionsCount} permissions
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] font-medium text-[#6B1D2F] dark:text-[#D9B679] opacity-80 group-hover:opacity-100">
+                <div className="flex items-center justify-between text-[11px] font-medium text-[#9A5C6B] dark:text-[#D49AA8] opacity-80 group-hover:opacity-100">
                   <span>{role.isSystem ? 'View system bundle' : 'Edit permissions'}</span>
                   <span>→</span>
                 </div>
@@ -1064,13 +1064,13 @@ export function RolesPage({
       </div>
 
       {/* Role & Capability Matrix Table */}
-      <div className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] overflow-hidden">
-        <div className="px-4 sm:px-5 py-4 border-b border-stone-200 dark:border-[#262321] bg-[#FAF9F6] dark:bg-[#1D1B1A] flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] overflow-hidden">
+        <div className="px-4 sm:px-5 py-4 border-b border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-display font-semibold text-stone-900 dark:text-[#F4F1EE]">
+            <h2 className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
               Permission Matrix
             </h2>
-            <p className="text-xs text-stone-500 dark:text-[#A19B95]">
+            <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
               Click any capability cell for custom roles to toggle access, or click a role row to inspect all {ALL_PERMISSION_OPTIONS.length} keys.
             </p>
           </div>
@@ -1078,7 +1078,7 @@ export function RolesPage({
         <div className="max-h-[560px] overflow-y-auto overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#FAF9F6] dark:bg-[#1D1B1A] border-b border-stone-200 dark:border-[#2B2725] text-xs font-semibold text-stone-600 dark:text-[#A19B95]">
+              <tr className="bg-[#F4E9E7] dark:bg-[#382B32] border-b border-[#E8DCD8] dark:border-[#493740] text-xs font-semibold text-[#806E70] dark:text-[#C2AEB5]">
                 <th className="py-3 px-4 whitespace-nowrap">Role</th>
                 <th className="py-3 px-4 whitespace-nowrap">Description</th>
                 {MATRIX_CORE_MODULES.map((mod) => (
@@ -1090,7 +1090,7 @@ export function RolesPage({
                 <th className="py-3 px-4 text-right whitespace-nowrap">Total Perms</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100 dark:divide-[#262321]">
+            <tbody className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
               {roles.map((role) => {
                 const liveMembers = users.filter((u) => u.role === role.name).length;
                 const badge = getRoleBadgeStyle(role.name);
@@ -1098,12 +1098,12 @@ export function RolesPage({
                   <tr
                     key={role.id}
                     onClick={() => setSelectedRole(role)}
-                    className="cursor-pointer hover:bg-[#FAF9F6] dark:hover:bg-[#1D1B1A] transition-colors"
+                    className="cursor-pointer hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] transition-colors"
                   >
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <Shield className="h-4 w-4 shrink-0" style={{ color: role.colorHex }} />
-                        <span className="font-medium text-stone-900 dark:text-[#F4F1EE]">
+                        <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">
                           {role.name}
                         </span>
                         <span
@@ -1112,14 +1112,14 @@ export function RolesPage({
                           {badge.label}
                         </span>
                         {role.isSystem && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border border-stone-200 dark:border-[#342F2D] text-stone-500">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border border-[#E8DCD8] dark:border-[#493740] text-[#806E70]">
                             <Lock className="h-2.5 w-2.5" />
                             <span>System</span>
                           </span>
                         )}
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-stone-500 dark:text-[#A19B95] min-w-[200px] max-w-[260px]">
+                    <td className="py-3.5 px-4 text-xs text-[#806E70] dark:text-[#C2AEB5] min-w-[200px] max-w-[260px]">
                       {role.description}
                     </td>
                     {MATRIX_CORE_MODULES.map((mod) => {
@@ -1143,9 +1143,9 @@ export function RolesPage({
                             }
                             className={`inline-flex h-6 w-6 items-center justify-center rounded-md border text-xs transition-colors ${
                               granted
-                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60'
-                                : 'bg-stone-50 text-stone-300 border-stone-200 dark:bg-[#1D1B1A] dark:text-[#4A4540] dark:border-[#2C2826]'
-                            } ${role.isSystem ? 'cursor-default' : 'hover:border-[#6B1D2F]'}`}
+                                ? 'bg-[#EDF4EF] text-[#527B60] border-[#C6DCCD] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]'
+                                : 'bg-[#FAF5F3] text-[#C99A9B]/60 border-[#E8DCD8] dark:bg-[#382B32] dark:text-[#806E70] dark:border-[#493740]'
+                            } ${role.isSystem ? 'cursor-default' : 'hover:border-[#9A5C6B]'}`}
                           >
                             {granted ? '✓' : '—'}
                           </button>
@@ -1155,7 +1155,7 @@ export function RolesPage({
                     <td className="py-3.5 px-4 text-right font-mono-tabular font-medium">
                       {liveMembers}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono-tabular font-semibold text-[#6B1D2F] dark:text-[#D9B679]">
+                    <td className="py-3.5 px-4 text-right font-mono-tabular font-semibold text-[#9A5C6B] dark:text-[#D49AA8]">
                       {role.permissionsCount}
                     </td>
                   </tr>
@@ -1171,30 +1171,30 @@ export function RolesPage({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#211B1E]/60 backdrop-blur-xs"
         >
-          <div className="w-[95vw] sm:w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#2C2826] p-4 sm:p-6 space-y-4 shadow-xl">
+          <div className="w-[95vw] sm:w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-display font-semibold text-stone-900 dark:text-[#F4F1EE]">
+                <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                   {selectedRole.name} ({selectedRole.permissionsCount} permissions)
                 </h2>
-                <p className="text-xs text-stone-500 dark:text-[#A19B95]">
+                <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                   {selectedRole.description}
                 </p>
               </div>
               <button type="button" onClick={() => setSelectedRole(null)} aria-label="Close">
-                <X className="h-4 w-4 text-stone-500" />
+                <X className="h-4 w-4 text-[#806E70]" />
               </button>
             </div>
 
             {selectedRole.isSystem ? (
-              <div className="p-4 rounded-lg bg-[#FAF9F6] dark:bg-[#1D1B1A] border border-stone-200 dark:border-[#2B2725] text-xs space-y-1.5">
-                <div className="font-semibold flex items-center gap-1.5 text-stone-900 dark:text-[#F4F1EE]">
+              <div className="p-4 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-xs space-y-1.5">
+                <div className="font-semibold flex items-center gap-1.5 text-[#403536] dark:text-[#F4EDEF]">
                   <Lock className="h-3.5 w-3.5" />
                   <span>System role is immutable</span>
                 </div>
-                <p className="text-stone-500 dark:text-[#A19B95]">
+                <p className="text-[#806E70] dark:text-[#C2AEB5]">
                   Administrator includes all 46 permissions including Salon Setup, Users, and Roles.
                 </p>
               </div>
@@ -1205,7 +1205,7 @@ export function RolesPage({
                   return (
                     <label
                       key={perm}
-                      className="flex items-center gap-2 p-2 rounded-lg border border-stone-200 dark:border-[#2B2725] text-xs cursor-pointer hover:bg-[#FAF9F6] dark:hover:bg-[#1D1B1A]"
+                      className="flex items-center gap-2 p-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] text-xs cursor-pointer hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                     >
                       <input
                         type="checkbox"
@@ -1236,7 +1236,7 @@ export function RolesPage({
               <button
                 type="button"
                 onClick={() => setSelectedRole(null)}
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#6B1D2F] text-white"
+                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Close
               </button>
@@ -1250,18 +1250,18 @@ export function RolesPage({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#211B1E]/60 backdrop-blur-xs"
         >
           <form
             onSubmit={handleCreate}
-            className="w-[95vw] sm:w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#2C2826] p-4 sm:p-6 space-y-4 shadow-xl"
+            className="w-[95vw] sm:w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4 shadow-xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-display font-semibold text-stone-900 dark:text-[#F4F1EE]">
+              <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                 New Role
               </h2>
               <button type="button" onClick={() => setNewRoleOpen(false)} aria-label="Close">
-                <X className="h-4 w-4 text-stone-500" />
+                <X className="h-4 w-4 text-[#806E70]" />
               </button>
             </div>
             <div className="space-y-3 text-sm">
@@ -1271,20 +1271,20 @@ export function RolesPage({
                 placeholder="Role name (e.g. Senior Reception)"
                 value={rName}
                 onChange={(e) => setRName(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
               />
               <input
                 type="text"
                 placeholder="Short description"
                 value={rDesc}
                 onChange={(e) => setRDesc(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A]"
+                className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto p-1 text-xs">
                 {ALL_PERMISSION_OPTIONS.map((perm) => (
                   <label
                     key={perm}
-                    className="flex items-center gap-2 p-1.5 rounded-lg border border-stone-200 dark:border-[#2B2725] cursor-pointer"
+                    className="flex items-center gap-2 p-1.5 rounded-lg border border-[#E8DCD8] dark:border-[#493740] cursor-pointer"
                   >
                     <input
                       type="checkbox"
@@ -1304,13 +1304,13 @@ export function RolesPage({
               <button
                 type="button"
                 onClick={() => setNewRoleOpen(false)}
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg border border-stone-200 dark:border-[#342F2D]"
+                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#6B1D2F] text-white"
+                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Create role
               </button>
@@ -1388,10 +1388,10 @@ export function AuditLogPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-stone-900 dark:text-[#F5F5F4]">
+          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
             Audit Log
           </h1>
-          <p className="mt-1 text-sm text-stone-500 dark:text-[#A19B95]">
+          <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
             Every state-changing action across the system, captured immutably.
           </p>
         </div>
@@ -1399,18 +1399,18 @@ export function AuditLogPage({
         <button
           type="button"
           onClick={handleExport}
-          className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#342F2D] text-stone-900 dark:text-[#F5F5F4] hover:bg-stone-50 dark:hover:bg-[#1D1B1A] self-start"
+          className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] self-start"
         >
           <Download className="h-3.5 w-3.5" />
           <span>Export</span>
         </button>
       </div>
 
-      <div className="rounded-xl bg-white dark:bg-[#171514] border border-stone-200 dark:border-[#292524] overflow-hidden">
+      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] overflow-hidden">
         <div className="max-h-[560px] overflow-y-auto overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#FAF9F6] dark:bg-[#1D1B1A] border-b border-stone-200 dark:border-[#2B2725] text-xs font-semibold text-stone-600 dark:text-[#A19B95]">
+              <tr className="bg-[#F4E9E7] dark:bg-[#382B32] border-b border-[#E8DCD8] dark:border-[#493740] text-xs font-semibold text-[#806E70] dark:text-[#C2AEB5]">
                 <th className="py-3 px-3.5 whitespace-nowrap">Time</th>
                 <th className="py-3 px-3.5 whitespace-nowrap">Action</th>
                 <th className="py-3 px-3.5 whitespace-nowrap">Category</th>
@@ -1420,7 +1420,7 @@ export function AuditLogPage({
                 <th className="py-3 px-3.5 whitespace-nowrap">Result</th>
                 <th className="py-3 px-3.5 whitespace-nowrap">Summary</th>
               </tr>
-              <tr className="bg-[#FDFCFA] dark:bg-[#181615] border-b border-stone-200/80 dark:border-[#262321]">
+              <tr className="bg-[#FAF5F3] dark:bg-[#2D2429] border-b border-[#E8DCD8] dark:border-[#493740]">
                 <th className="py-2 px-3.5">
                   <input
                     type="text"
@@ -1431,7 +1431,7 @@ export function AuditLogPage({
                     }}
                     placeholder="Dec 10..."
                     aria-label="Filter by date text"
-                    className="w-28 px-2 py-1 text-xs font-normal rounded-md border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514]"
+                    className="w-28 px-2 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
                   />
                 </th>
                 <th className="py-2 px-3.5">
@@ -1442,7 +1442,7 @@ export function AuditLogPage({
                       setPage(1);
                     }}
                     aria-label="Filter by action"
-                    className="px-2 py-1 text-xs font-normal rounded-md border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514]"
+                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
                   >
                     <option value="All">All</option>
                     {uniqueActions.map((a) => (
@@ -1460,7 +1460,7 @@ export function AuditLogPage({
                       setPage(1);
                     }}
                     aria-label="Filter by category"
-                    className="px-2 py-1 text-xs font-normal rounded-md border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514]"
+                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
                   >
                     <option value="All">All</option>
                     <option value="login">login</option>
@@ -1478,7 +1478,7 @@ export function AuditLogPage({
                       setPage(1);
                     }}
                     aria-label="Filter by actor"
-                    className="px-2 py-1 text-xs font-normal rounded-md border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514] max-w-[140px]"
+                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] max-w-[140px]"
                   >
                     <option value="All">All</option>
                     {uniqueActors.map((a) => (
@@ -1496,7 +1496,7 @@ export function AuditLogPage({
                       setPage(1);
                     }}
                     aria-label="Filter by target type"
-                    className="px-2 py-1 text-xs font-normal rounded-md border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514]"
+                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
                   >
                     <option value="All">All</option>
                     {uniqueTargetTypes.map((t) => (
@@ -1509,14 +1509,14 @@ export function AuditLogPage({
                 <th colSpan={3} />
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100 dark:divide-[#262321]">
+            <tbody className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
               {paginated.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-12 px-6 text-center">
-                    <p className="text-sm font-medium text-stone-900 dark:text-[#F5F5F4]">
+                    <p className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
                       No audit entries match your filters
                     </p>
-                    <p className="mt-1 text-xs text-stone-500 dark:text-[#A19B95]">
+                    <p className="mt-1 text-xs text-[#806E70] dark:text-[#C2AEB5]">
                       Clear the filters to inspect all recorded workspace events.
                     </p>
                     <button
@@ -1529,7 +1529,7 @@ export function AuditLogPage({
                         setTargetTypeFilter('All');
                         setPage(1);
                       }}
-                      className="mt-3 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#1D1B1A]"
+                      className="mt-3 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                     >
                       Reset filters
                     </button>
@@ -1537,19 +1537,19 @@ export function AuditLogPage({
                 </tr>
               ) : (
                 paginated.map((entry) => (
-                <tr key={entry.id} className="hover:bg-[#FAF9F6] dark:hover:bg-[#1D1B1A]">
-                  <td className="py-2.5 px-3.5 font-mono-tabular text-xs text-stone-500 dark:text-[#A19B95] whitespace-nowrap">
+                <tr key={entry.id} className="hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]">
+                  <td className="py-2.5 px-3.5 font-mono-tabular text-xs text-[#806E70] dark:text-[#C2AEB5] whitespace-nowrap">
                     {entry.time}
                   </td>
-                  <td className="py-2.5 px-3.5 font-medium text-stone-900 dark:text-[#F4F1EE] whitespace-nowrap">
+                  <td className="py-2.5 px-3.5 font-medium text-[#403536] dark:text-[#F4EDEF] whitespace-nowrap">
                     {entry.action}
                   </td>
                   <td className="py-2.5 px-3.5">
-                    <span className="px-2 py-0.5 text-[11px] font-medium rounded-md border border-stone-200 dark:border-[#342F2D] bg-[#FAF9F6] dark:bg-[#1D1B1A] text-stone-700 dark:text-[#D5CEC7]">
+                    <span className="px-2 py-0.5 text-[11px] font-medium rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] text-[#403536] dark:text-[#F4EDEF]">
                       {entry.category}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3.5 text-xs text-stone-700 dark:text-[#D5CEC7] max-w-[180px] truncate">
+                  <td className="py-2.5 px-3.5 text-xs text-[#403536] dark:text-[#F4EDEF] max-w-[180px] truncate">
                     {(() => {
                       const matched = users.find(
                         (u) =>
@@ -1562,7 +1562,7 @@ export function AuditLogPage({
                           <button
                             type="button"
                             onClick={() => onViewUserDetails(matched.id)}
-                            className="text-[#6B1D2F] dark:text-[#D9B679] hover:underline font-medium"
+                            className="text-[#9A5C6B] dark:text-[#D49AA8] hover:underline font-medium"
                           >
                             {entry.actor}
                           </button>
@@ -1572,21 +1572,21 @@ export function AuditLogPage({
                     })()}
                   </td>
                   <td className="py-2.5 px-3.5 text-xs whitespace-nowrap">{entry.targetType}</td>
-                  <td className="py-2.5 px-3.5 text-xs text-stone-500 dark:text-[#A19B95] max-w-[200px] truncate">
+                  <td className="py-2.5 px-3.5 text-xs text-[#806E70] dark:text-[#C2AEB5] max-w-[200px] truncate">
                     {entry.target}
                   </td>
                   <td className="py-2.5 px-3.5">
                     <span
                       className={`text-xs font-medium ${
                         entry.result === 'success'
-                          ? 'text-emerald-700 dark:text-emerald-400'
-                          : 'text-red-700 dark:text-red-400'
+                          ? 'text-[#527B60] dark:text-[#91C49D]'
+                          : 'text-[#A64F59] dark:text-[#E59AA2]'
                       }`}
                     >
                       {entry.result}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3.5 text-xs text-stone-500 dark:text-[#A19B95] max-w-[260px] truncate">
+                  <td className="py-2.5 px-3.5 text-xs text-[#806E70] dark:text-[#C2AEB5] max-w-[260px] truncate">
                     {entry.summary || '—'}
                   </td>
                 </tr>
@@ -1596,7 +1596,7 @@ export function AuditLogPage({
           </table>
         </div>
 
-        <div className="px-4 py-3 border-t border-stone-200 dark:border-[#262321] bg-[#FAF9F6] dark:bg-[#1D1B1A] flex flex-wrap items-center justify-between gap-3 text-xs text-stone-600 dark:text-[#A19B95]">
+        <div className="px-4 py-3 border-t border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-3 text-xs text-[#806E70] dark:text-[#C2AEB5]">
           <div className="tabular-nums">
             Showing {filtered.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}–
             {Math.min(currentPage * pageSize, filtered.length)} of {filtered.length}
@@ -1610,7 +1610,7 @@ export function AuditLogPage({
                   setPageSize(Number(e.target.value));
                   setPage(1);
                 }}
-                className="px-2 py-1 rounded-md border border-stone-200 dark:border-[#342F2D] bg-white dark:bg-[#171514] tabular-nums"
+                className="px-2 py-1 rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] tabular-nums"
               >
                 <option value={10}>10</option>
                 <option value={25}>25</option>
@@ -1623,7 +1623,7 @@ export function AuditLogPage({
                   type="button"
                   disabled={currentPage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="p-1 rounded border border-stone-200 dark:border-[#342F2D] disabled:opacity-40"
+                  className="p-1 rounded border border-[#E8DCD8] dark:border-[#493740] disabled:opacity-40"
                   aria-label="Previous audit page"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
@@ -1637,7 +1637,7 @@ export function AuditLogPage({
                   type="button"
                   disabled={currentPage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="p-1 rounded border border-stone-200 dark:border-[#342F2D] disabled:opacity-40"
+                  className="p-1 rounded border border-[#E8DCD8] dark:border-[#493740] disabled:opacity-40"
                   aria-label="Next audit page"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />

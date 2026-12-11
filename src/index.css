@@ -3,53 +3,103 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-serif: "Cormorant Garamond", Georgia, serif;
     --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-    /* High-Contrast Luxury Palette — Warm Silk-Alabaster & Deep Espresso */
-    --surface-canvas: #F6F4EF;
+    /* Dusty Rose Elegance — Light Mode */
+    --surface-canvas: #FAF5F3;
+    --surface-sidebar: #F0E5E2;
     --surface-card: #FFFFFF;
-    --surface-subtle: #F2EFE8;
-    --surface-hover: #FAF7F1;
-    --border-subtle: #E8E2D9;
-    --border-strong: #D9CFC1;
+    --surface-secondary: #F4E9E7;
+    --surface-subtle: #F4E9E7;
+    --surface-hover: #F4E9E7;
+    --surface-selected: #E8D1D1;
+
+    --border-subtle: #E8DCD8;
+    --border-strong: #D9C6C2;
     --shadow-card:
-      0 1px 2px rgba(22, 19, 17, 0.035),
-      0 8px 24px rgba(22, 19, 17, 0.045);
+      0 1px 2px rgba(64, 53, 54, 0.04),
+      0 8px 24px rgba(64, 53, 54, 0.055);
 
-    --text-primary: #191614;
-    --text-secondary: #575049;
-    --text-muted: #7C736A;
+    --text-primary: #403536;
+    --text-secondary: #806E70;
+    --text-muted: #806E70;
 
-    --accent-primary: #B88234;
-    --accent-primary-hover: #9E6D27;
-    --accent-gold: #D4A359;
-    --accent-soft: #FBF4E8;
-    --accent-ring: rgba(212, 163, 89, 0.28);
+    --accent-primary: #C99A9B;
+    --accent-secondary: #B98291;
+    --btn-primary: #9A5C6B;
+    --btn-primary-hover: #854C5B;
+    --btn-primary-text: #FFFFFF;
+    --accent-soft: #E8D1D1;
+    --accent-ring: rgba(154, 92, 107, 0.28);
+
+    /* Semantic Status — Light Mode */
+    --status-success: #527B60;
+    --status-success-bg: #EDF4EF;
+    --status-success-border: #C6DCCD;
+
+    --status-warning: #A16B32;
+    --status-warning-bg: #FCF6EC;
+    --status-warning-border: #EAD4B8;
+
+    --status-error: #A64F59;
+    --status-error-bg: #FBF1F2;
+    --status-error-border: #E8C5C9;
+
+    --status-info: #54758C;
+    --status-info-bg: #EFF5F8;
+    --status-info-border: #C8DAE6;
   }
 
   .dark {
-    --surface-canvas: #100E0D;
-    --surface-card: #171412;
-    --surface-subtle: #1E1A17;
-    --surface-hover: #25201D;
-    --border-subtle: #2B2521;
-    --border-strong: #3D342E;
+    color-scheme: dark;
+
+    /* Dusty Rose Elegance — Dark Mode (Deep Plum & Charcoal) */
+    --surface-canvas: #211B1E;
+    --surface-sidebar: #292126;
+    --surface-card: #2D2429;
+    --surface-secondary: #382B32;
+    --surface-subtle: #382B32;
+    --surface-hover: #382B32;
+    --surface-selected: #49323C;
+
+    --border-subtle: #493740;
+    --border-strong: #5E4853;
     --shadow-card:
-      0 1px 2px rgba(0, 0, 0, 0.3),
-      0 10px 26px rgba(0, 0, 0, 0.22);
+      0 1px 3px rgba(15, 10, 13, 0.35),
+      0 10px 26px rgba(15, 10, 13, 0.26);
 
-    --text-primary: #F6F2EC;
-    --text-secondary: #B4AAA0;
-    --text-muted: #8E847B;
+    --text-primary: #F4EDEF;
+    --text-secondary: #C2AEB5;
+    --text-muted: #C2AEB5;
 
-    --accent-primary: #D4A359;
-    --accent-primary-hover: #E2B771;
-    --accent-gold: #D4A359;
-    --accent-soft: #2A2116;
-    --accent-ring: rgba(212, 163, 89, 0.3);
+    --accent-primary: #D49AA8;
+    --accent-secondary: #B98291;
+    --btn-primary: #D49AA8;
+    --btn-primary-hover: #C28695;
+    --btn-primary-text: #211B1E;
+    --accent-soft: #49323C;
+    --accent-ring: rgba(212, 154, 168, 0.32);
+
+    /* Semantic Status — Dark Mode */
+    --status-success: #91C49D;
+    --status-success-bg: #223228;
+    --status-success-border: #36503F;
+
+    --status-warning: #E3B36F;
+    --status-warning-bg: #362A20;
+    --status-warning-border: #564331;
+
+    --status-error: #E59AA2;
+    --status-error-bg: #3B2329;
+    --status-error-border: #5E3841;
+
+    --status-info: #94BBD4;
+    --status-info-bg: #212E37;
+    --status-info-border: #354A59;
   }
 
   html {
@@ -60,9 +110,20 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.015em;
+  }
+
+  /* Subtle themed scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
   }
 }
 
@@ -119,8 +180,14 @@
   transform: translateY(-2px);
   border-color: var(--border-strong);
   box-shadow:
-    0 4px 10px rgba(22, 19, 17, 0.05),
-    0 16px 32px rgba(22, 19, 17, 0.07);
+    0 4px 10px rgba(64, 53, 54, 0.06),
+    0 16px 32px rgba(64, 53, 54, 0.08);
+}
+
+.dark .portal-card-interactive:hover {
+  box-shadow:
+    0 4px 12px rgba(15, 10, 13, 0.4),
+    0 16px 32px rgba(15, 10, 13, 0.3);
 }
 
 .portal-subsurface {
@@ -139,7 +206,7 @@
 
 .portal-section-subtitle {
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .portal-kpi-value {
@@ -173,16 +240,16 @@
   }
 }
 
-@keyframes goldPulseFlash {
+@keyframes rosePulseFlash {
   0% {
-    box-shadow: 0 0 0 0 rgba(212, 163, 89, 0.55), var(--shadow-card);
-    border-color: #D4A359;
-    background-color: #FFFBF2;
+    box-shadow: 0 0 0 0 var(--accent-ring), var(--shadow-card);
+    border-color: var(--accent-primary);
+    background-color: var(--surface-secondary);
   }
   65% {
-    box-shadow: 0 0 0 6px rgba(212, 163, 89, 0), var(--shadow-card);
-    border-color: #E2B771;
-    background-color: #FFFDF8;
+    box-shadow: 0 0 0 6px rgba(201, 154, 155, 0), var(--shadow-card);
+    border-color: var(--accent-primary);
+    background-color: var(--surface-card);
   }
   100% {
     box-shadow: var(--shadow-card);
@@ -191,9 +258,9 @@
   }
 }
 
-@keyframes rowGoldFlash {
+@keyframes rowRoseFlash {
   0% {
-    background-color: rgba(212, 163, 89, 0.22);
+    background-color: var(--accent-soft);
   }
   100% {
     background-color: transparent;
@@ -209,11 +276,11 @@
 }
 
 .kpi-gold-flash {
-  animation: goldPulseFlash 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: rosePulseFlash 1.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .row-gold-flash {
-  animation: rowGoldFlash 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: rowRoseFlash 1.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -415,10 +415,10 @@ export function DashboardPage({
       {/* Page Title & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-stone-900 dark:text-[#F5F5F4]">
+          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
             Command Center
           </h1>
-          <p className="mt-1 text-sm text-stone-500 dark:text-[#A19B95]">
+          <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
             Thu, 10 Dec 2026 · Daily revenue, live chair occupancy, and front-desk timeline.
           </p>
         </div>
@@ -427,15 +427,15 @@ export function DashboardPage({
           <div
             role="group"
             aria-label="Reporting window"
-            className="inline-flex items-center p-1 rounded-lg bg-[#F1EFE9] dark:bg-[#221F1D] border border-[#EAE6DF] dark:border-[#322E2B]"
+            className="inline-flex items-center p-1 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740]"
           >
             <button
               type="button"
               onClick={() => setPeriod('7')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 period === '7'
-                  ? 'bg-white dark:bg-[#171514] text-stone-900 dark:text-[#F5F5F4] shadow-xs'
-                  : 'text-stone-500 hover:text-stone-900 dark:text-[#A19B95] dark:hover:text-[#F4F1EE]'
+                  ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF] shadow-xs'
+                  : 'text-[#806E70] hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:text-[#F4EDEF]'
               }`}
             >
               7 Days
@@ -445,8 +445,8 @@ export function DashboardPage({
               onClick={() => setPeriod('30')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 period === '30'
-                  ? 'bg-white dark:bg-[#171514] text-stone-900 dark:text-[#F5F5F4] shadow-xs'
-                  : 'text-stone-500 hover:text-stone-900 dark:text-[#A19B95] dark:hover:text-[#F4F1EE]'
+                  ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF] shadow-xs'
+                  : 'text-[#806E70] hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:text-[#F4EDEF]'
               }`}
             >
               30 Days
@@ -457,7 +457,7 @@ export function DashboardPage({
             <button
               type="button"
               onClick={onOpenNewAppointment}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#6B1D2F] hover:bg-[#571625] text-white transition-colors whitespace-nowrap shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] transition-colors whitespace-nowrap shadow-xs"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>New Appointment</span>
@@ -472,27 +472,27 @@ export function DashboardPage({
         <button
           type="button"
           onClick={() => onNavigate('billing')}
-          className="group text-left portal-card-interactive bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4"
+          className="group text-left portal-card-interactive bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4"
         >
           <div className="flex items-center justify-between gap-3 w-full">
-            <span className="text-xs font-medium text-stone-500 dark:text-[#A19B95]">
+            <span className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
               Today&apos;s Revenue
             </span>
-            <span className="h-9 w-9 rounded-xl bg-[#F8F7F4] dark:bg-[#23201E] border border-[#EAE6DF] dark:border-[#322E2B] flex items-center justify-center text-[#6B1D2F] dark:text-[#D9B679] shrink-0">
+            <span className="h-9 w-9 rounded-xl bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center text-[#9A5C6B] dark:text-[#D49AA8] shrink-0">
               <IndianRupee className="h-4 w-4" />
             </span>
           </div>
           <div className="flex items-end justify-between gap-3">
             <div>
-              <div className="text-[28px] leading-none font-display font-semibold tabular-nums text-stone-900 dark:text-[#F5F5F4]">
+              <div className="text-[28px] leading-none font-display font-semibold tabular-nums text-[#403536] dark:text-[#F4EDEF]">
                 ₹{collectedToday.toLocaleString('en-IN')}
               </div>
               <div className="mt-3">
                 <span
                   className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium tabular-nums border ${
                     collectedToday > 0
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900'
-                      : 'bg-[#F8F7F4] text-stone-600 border-[#EAE6DF] dark:bg-[#24211F] dark:text-[#A8A29E] dark:border-[#342F2D]'
+                      ? 'bg-[#EDF4EF] text-[#527B60] border-[#C6DCCD] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]'
+                      : 'bg-[#F4E9E7] text-[#806E70] border-[#E8DCD8] dark:bg-[#382B32] dark:text-[#C2AEB5] dark:border-[#493740]'
                   }`}
                 >
                   {collectedToday > 0
@@ -501,7 +501,7 @@ export function DashboardPage({
                 </span>
               </div>
             </div>
-            <MiniSparkline values={revenueSpark} strokeClass="text-[#6B1D2F] dark:text-[#D9B679]" />
+            <MiniSparkline values={revenueSpark} strokeClass="text-[#9A5C6B] dark:text-[#D49AA8]" />
           </div>
         </button>
 
@@ -509,27 +509,27 @@ export function DashboardPage({
         <button
           type="button"
           onClick={() => onNavigate('appointments')}
-          className="group text-left portal-card-interactive bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4"
+          className="group text-left portal-card-interactive bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4"
         >
           <div className="flex items-center justify-between gap-3 w-full">
-            <span className="text-xs font-medium text-stone-500 dark:text-[#A19B95]">
+            <span className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
               Appointments Count
             </span>
-            <span className="h-9 w-9 rounded-xl bg-[#F8F7F4] dark:bg-[#23201E] border border-[#EAE6DF] dark:border-[#322E2B] flex items-center justify-center text-[#6B1D2F] dark:text-[#D9B679] shrink-0">
+            <span className="h-9 w-9 rounded-xl bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center text-[#9A5C6B] dark:text-[#D49AA8] shrink-0">
               <Calendar className="h-4 w-4" />
             </span>
           </div>
           <div className="flex items-end justify-between gap-3">
             <div>
-              <div className="text-[28px] leading-none font-display font-semibold tabular-nums text-stone-900 dark:text-[#F5F5F4]">
+              <div className="text-[28px] leading-none font-display font-semibold tabular-nums text-[#403536] dark:text-[#F4EDEF]">
                 {todayAppointments.length}
               </div>
               <div className="mt-3">
                 <span
                   className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium tabular-nums border ${
                     websiteAttentionCount > 0
-                      ? 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900'
-                      : 'bg-[#F8F7F4] text-stone-600 border-[#EAE6DF] dark:bg-[#24211F] dark:text-[#A8A29E] dark:border-[#342F2D]'
+                      ? 'bg-[#FCF6EC] text-[#A16B32] border-[#EAD4B8] dark:bg-[#362A20] dark:text-[#E3B36F] dark:border-[#564331]'
+                      : 'bg-[#F4E9E7] text-[#806E70] border-[#E8DCD8] dark:bg-[#382B32] dark:text-[#C2AEB5] dark:border-[#493740]'
                   }`}
                 >
                   {websiteAttentionCount > 0
@@ -538,7 +538,7 @@ export function DashboardPage({
                 </span>
               </div>
             </div>
-            <MiniSparkline values={bookingsSpark} strokeClass="text-amber-600 dark:text-amber-400" />
+            <MiniSparkline values={bookingsSpark} strokeClass="text-[#A16B32] dark:text-[#E3B36F]" />
           </div>
         </button>
 
@@ -546,27 +546,27 @@ export function DashboardPage({
         <button
           type="button"
           onClick={() => onNavigate('staff')}
-          className="group text-left portal-card-interactive bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4"
+          className="group text-left portal-card-interactive bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4"
         >
           <div className="flex items-center justify-between gap-3 w-full">
-            <span className="text-xs font-medium text-stone-500 dark:text-[#A19B95]">
+            <span className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
               Active Staff
             </span>
-            <span className="h-9 w-9 rounded-xl bg-[#F8F7F4] dark:bg-[#23201E] border border-[#EAE6DF] dark:border-[#322E2B] flex items-center justify-center text-[#6B1D2F] dark:text-[#D9B679] shrink-0">
+            <span className="h-9 w-9 rounded-xl bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center text-[#9A5C6B] dark:text-[#D49AA8] shrink-0">
               <UserCheck className="h-4 w-4" />
             </span>
           </div>
           <div className="flex items-end justify-between gap-3">
             <div>
-              <div className="text-[28px] leading-none font-display font-semibold tabular-nums text-stone-900 dark:text-[#F5F5F4]">
+              <div className="text-[28px] leading-none font-display font-semibold tabular-nums text-[#403536] dark:text-[#F4EDEF]">
                 {activeStaffCount}
               </div>
               <div className="mt-3">
                 <span
                   className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium tabular-nums border ${
                     onLeaveCount === 0
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900'
-                      : 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900'
+                      ? 'bg-[#EDF4EF] text-[#527B60] border-[#C6DCCD] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]'
+                      : 'bg-[#FCF6EC] text-[#A16B32] border-[#EAD4B8] dark:bg-[#362A20] dark:text-[#E3B36F] dark:border-[#564331]'
                   }`}
                 >
                   {onLeaveCount === 0
@@ -577,7 +577,7 @@ export function DashboardPage({
             </div>
             <MiniSparkline
               values={[staff.length, staff.length, activeStaffCount, activeStaffCount]}
-              strokeClass="text-emerald-600 dark:text-emerald-400"
+              strokeClass="text-[#527B60] dark:text-[#91C49D]"
             />
           </div>
         </button>
@@ -586,27 +586,27 @@ export function DashboardPage({
         <button
           type="button"
           onClick={() => onNavigate('inventory')}
-          className="group text-left portal-card-interactive bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4"
+          className="group text-left portal-card-interactive bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4"
         >
           <div className="flex items-center justify-between gap-3 w-full">
-            <span className="text-xs font-medium text-stone-500 dark:text-[#A19B95]">
+            <span className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
               Low-Stock Alerts
             </span>
-            <span className="h-9 w-9 rounded-xl bg-amber-50/70 dark:bg-[#2A2014] border border-amber-200/70 dark:border-[#4A3519] flex items-center justify-center text-[#B45309] dark:text-[#FDBA74] shrink-0">
+            <span className="h-9 w-9 rounded-xl bg-[#FCF6EC] dark:bg-[#362A20] border border-[#EAD4B8] dark:border-[#564331] flex items-center justify-center text-[#A16B32] dark:text-[#E3B36F] shrink-0">
               <Package className="h-4 w-4" />
             </span>
           </div>
           <div className="flex items-end justify-between gap-3">
             <div>
-              <div className="text-[28px] leading-none font-display font-semibold tabular-nums text-stone-900 dark:text-[#F5F5F4]">
+              <div className="text-[28px] leading-none font-display font-semibold tabular-nums text-[#403536] dark:text-[#F4EDEF]">
                 {lowStockItems.length}
               </div>
               <div className="mt-3">
                 <span
                   className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium tabular-nums border ${
                     lowStockItems.length > 0
-                      ? 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900'
-                      : 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900'
+                      ? 'bg-[#FCF6EC] text-[#A16B32] border-[#EAD4B8] dark:bg-[#362A20] dark:text-[#E3B36F] dark:border-[#564331]'
+                      : 'bg-[#EDF4EF] text-[#527B60] border-[#C6DCCD] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]'
                   }`}
                 >
                   {lowStockItems.length > 0
@@ -617,7 +617,7 @@ export function DashboardPage({
             </div>
             <MiniSparkline
               values={[1, 2, 1, Math.max(1, lowStockItems.length)]}
-              strokeClass="text-amber-600 dark:text-amber-400"
+              strokeClass="text-[#A16B32] dark:text-[#E3B36F]"
             />
           </div>
         </button>
@@ -626,21 +626,21 @@ export function DashboardPage({
       {/* Middle Row: 2-Column Bento Layout (Left 65% = Revenue & Bookings Overview Chart, Right 35% = Live Stylist & Chair Occupancy + Quick-Action Tiles) */}
       <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,13fr)_minmax(0,7fr)] gap-5 items-stretch">
         {/* Left (65%): Interactive Revenue & Bookings Overview Chart */}
-        <div className="portal-card bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] rounded-xl p-4 sm:p-6 flex flex-col justify-between gap-5">
+        <div className="portal-card bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] rounded-xl p-4 sm:p-6 flex flex-col justify-between gap-5">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div>
               <div className="flex items-center gap-2.5">
-                <h2 className="text-base font-display font-semibold text-stone-900 dark:text-[#F5F5F4]">
+                <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                   Revenue &amp; Bookings Overview
                 </h2>
-                <span className="text-xs text-stone-400" aria-hidden="true">
+                <span className="text-xs text-[#806E70]" aria-hidden="true">
                   ·
                 </span>
-                <span className="text-xs font-mono-tabular text-stone-500 dark:text-[#A19B95]">
+                <span className="text-xs font-mono-tabular text-[#806E70] dark:text-[#C2AEB5]">
                   Last {period} days
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-stone-500 dark:text-[#A19B95]">
+              <p className="mt-0.5 text-xs text-[#806E70] dark:text-[#C2AEB5]">
                 {activeHoverDay
                   ? `${activeHoverDay.date}: ₹${activeHoverDay.amount.toLocaleString('en-IN')} across ${activeHoverDay.bills} ${activeHoverDay.bills === 1 ? 'bill' : 'bills'}`
                   : period === '7'
@@ -650,14 +650,14 @@ export function DashboardPage({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F8F7F4] dark:bg-[#221F1D] border border-[#EAE6DF] dark:border-[#322E2B]">
+              <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740]">
                 <button
                   type="button"
                   onClick={() => setPeriod('7')}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                     period === '7'
-                      ? 'bg-white dark:bg-[#171514] text-stone-900 dark:text-[#F5F5F4] shadow-xs'
-                      : 'text-stone-500 dark:text-[#A19B95]'
+                      ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF] shadow-xs'
+                      : 'text-[#806E70] dark:text-[#C2AEB5]'
                   }`}
                 >
                   7D
@@ -667,22 +667,22 @@ export function DashboardPage({
                   onClick={() => setPeriod('30')}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                     period === '30'
-                      ? 'bg-white dark:bg-[#171514] text-stone-900 dark:text-[#F5F5F4] shadow-xs'
-                      : 'text-stone-500 dark:text-[#A19B95]'
+                      ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF] shadow-xs'
+                      : 'text-[#806E70] dark:text-[#C2AEB5]'
                   }`}
                 >
                   30D
                 </button>
               </div>
 
-              <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F8F7F4] dark:bg-[#221F1D] border border-[#EAE6DF] dark:border-[#322E2B]">
+              <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740]">
                 <button
                   type="button"
                   onClick={() => setChartView('chart')}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                     chartView === 'chart'
-                      ? 'bg-white dark:bg-[#171514] text-stone-900 dark:text-[#F5F5F4] shadow-xs'
-                      : 'text-stone-500 dark:text-[#A19B95]'
+                      ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF] shadow-xs'
+                      : 'text-[#806E70] dark:text-[#C2AEB5]'
                   }`}
                 >
                   Trend chart
@@ -692,8 +692,8 @@ export function DashboardPage({
                   onClick={() => setChartView('table')}
                   className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                     chartView === 'table'
-                      ? 'bg-white dark:bg-[#171514] text-stone-900 dark:text-[#F5F5F4] shadow-xs'
-                      : 'text-stone-500 dark:text-[#A19B95]'
+                      ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF] shadow-xs'
+                      : 'text-[#806E70] dark:text-[#C2AEB5]'
                   }`}
                 >
                   Collection per day
@@ -703,28 +703,28 @@ export function DashboardPage({
           </div>
 
           {/* 4 Summary Metrics */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 py-3 px-3.5 sm:py-3.5 sm:px-4 rounded-xl bg-[#F8F7F4] dark:bg-[#1D1B1A] border border-[#EAE6DF] dark:border-[#2B2725]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 py-3 px-3.5 sm:py-3.5 sm:px-4 rounded-xl bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740]">
             <div>
-              <div className="text-[11px] font-medium text-stone-500 dark:text-[#A19B95]">Collected</div>
-              <div className="mt-1 text-lg font-display font-semibold tabular-nums text-stone-900 dark:text-[#F5F5F4]">
+              <div className="text-[11px] font-medium text-[#806E70] dark:text-[#C2AEB5]">Collected</div>
+              <div className="mt-1 text-lg font-display font-semibold tabular-nums text-[#403536] dark:text-[#F4EDEF]">
                 ₹{periodCollected.toLocaleString('en-IN')}
               </div>
             </div>
             <div>
-              <div className="text-[11px] font-medium text-stone-500 dark:text-[#A19B95]">Bills</div>
-              <div className="mt-1 text-lg font-display font-semibold tabular-nums text-stone-900 dark:text-[#F5F5F4]">
+              <div className="text-[11px] font-medium text-[#806E70] dark:text-[#C2AEB5]">Bills</div>
+              <div className="mt-1 text-lg font-display font-semibold tabular-nums text-[#403536] dark:text-[#F4EDEF]">
                 {periodBillCount}
               </div>
             </div>
             <div>
-              <div className="text-[11px] font-medium text-stone-500 dark:text-[#A19B95]">Average bill</div>
-              <div className="mt-1 text-lg font-display font-semibold tabular-nums text-stone-900 dark:text-[#F5F5F4]">
+              <div className="text-[11px] font-medium text-[#806E70] dark:text-[#C2AEB5]">Average bill</div>
+              <div className="mt-1 text-lg font-display font-semibold tabular-nums text-[#403536] dark:text-[#F4EDEF]">
                 {periodAverageBill !== null ? `₹${periodAverageBill.toLocaleString('en-IN')}` : '—'}
               </div>
             </div>
             <div>
-              <div className="text-[11px] font-medium text-stone-500 dark:text-[#A19B95]">Refunded</div>
-              <div className="mt-1 text-lg font-display font-semibold tabular-nums text-stone-900 dark:text-[#F5F5F4]">
+              <div className="text-[11px] font-medium text-[#806E70] dark:text-[#C2AEB5]">Refunded</div>
+              <div className="mt-1 text-lg font-display font-semibold tabular-nums text-[#403536] dark:text-[#F4EDEF]">
                 ₹{Math.round(periodRefunded).toLocaleString('en-IN')}
               </div>
             </div>
@@ -733,14 +733,14 @@ export function DashboardPage({
           {/* Interactive Revenue & Bookings Chart or Table */}
           {chartView === 'chart' ? (
             <div className="pt-1 flex-1 flex flex-col justify-end space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500 dark:text-[#A19B95]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#806E70] dark:text-[#C2AEB5]">
                 <div className="flex items-center gap-4">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-xs bg-[#6B1D2F] dark:bg-[#D9B679]" />
+                    <span className="h-2.5 w-2.5 rounded-xs bg-[#9A5C6B] dark:bg-[#D49AA8]" />
                     <span>Revenue (₹)</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-amber-600 dark:bg-amber-400" />
+                    <span className="h-2 w-2 rounded-full bg-[#A16B32] dark:bg-[#E3B36F]" />
                     <span>Bookings count</span>
                   </span>
                 </div>
@@ -748,7 +748,7 @@ export function DashboardPage({
                   Peak ₹{maxDailyAmount.toLocaleString('en-IN')}
                 </span>
               </div>
-              <div className="h-44 flex items-end gap-1.5 sm:gap-2.5 border-b border-[#EAE6DF] dark:border-[#2B2725] pb-2 px-1">
+              <div className="h-44 flex items-end gap-1.5 sm:gap-2.5 border-b border-[#E8DCD8] dark:border-[#493740] pb-2 px-1">
                 {dailySeries.map((day, idx) => {
                   const heightPct =
                     day.amount === 0
@@ -765,7 +765,7 @@ export function DashboardPage({
                     >
                       <div className="w-full flex flex-col items-center justify-end h-full gap-1">
                         {isHovered && day.amount > 0 && (
-                          <span className="text-[10px] font-mono-tabular font-semibold text-[#6B1D2F] dark:text-[#D9B679] whitespace-nowrap">
+                          <span className="text-[10px] font-mono-tabular font-semibold text-[#9A5C6B] dark:text-[#D49AA8] whitespace-nowrap">
                             ₹{day.amount.toLocaleString('en-IN')}
                           </span>
                         )}
@@ -774,24 +774,24 @@ export function DashboardPage({
                             style={{ height: `${heightPct}%` }}
                             className={`w-full max-w-[38px] rounded-t-md transition-colors ${
                               isHovered
-                                ? 'bg-[#4E1220] dark:bg-[#E7C88D]'
-                                : 'bg-[#6B1D2F] dark:bg-[#D9B679]'
+                                ? 'bg-[#854C5B] dark:bg-[#B98291]'
+                                : 'bg-[#9A5C6B] dark:bg-[#D49AA8]'
                             }`}
                           />
                         ) : (
-                          <div className="w-full max-w-[38px] h-[3px] rounded-full bg-stone-200 dark:bg-[#2F2B28]" />
+                          <div className="w-full max-w-[38px] h-[3px] rounded-full bg-[#E8DCD8] dark:bg-[#382B32]" />
                         )}
                       </div>
                     </div>
                   );
                 })}
               </div>
-              <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular text-stone-500 dark:text-[#8E8780]">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular text-[#806E70] dark:text-[#C2AEB5]">
                 {period === '7' ? (
                   dailySeries.map((d) => (
                     <div key={d.date} className="flex-1 text-center truncate">
                       <div>{d.shortDate}</div>
-                      <div className="text-[10px] text-amber-700 dark:text-amber-400">
+                      <div className="text-[10px] text-[#A16B32] dark:text-[#E3B36F]">
                         {d.bills} {d.bills === 1 ? 'bill' : 'bills'}
                       </div>
                     </div>
@@ -806,23 +806,23 @@ export function DashboardPage({
               </div>
             </div>
           ) : (
-            <div className="overflow-x-auto max-h-60 border border-[#EAE6DF] dark:border-[#2B2725] rounded-lg">
+            <div className="overflow-x-auto max-h-60 border border-[#E8DCD8] dark:border-[#493740] rounded-lg">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="bg-[#F8F7F4] dark:bg-[#1D1B1A] border-b border-[#EAE6DF] dark:border-[#2B2725] text-xs font-medium text-stone-500 dark:text-[#A19B95]">
+                  <tr className="bg-[#F4E9E7] dark:bg-[#382B32] border-b border-[#E8DCD8] dark:border-[#493740] text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
                     <th className="py-2.5 px-4">Date</th>
                     <th className="py-2.5 px-4 text-right">Bills</th>
                     <th className="py-2.5 px-4 text-right">Collection</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100 dark:divide-[#262321]">
+                <tbody className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
                   {dailySeries.map((day) => (
-                    <tr key={day.date} className="hover:bg-[#F8F7F4] dark:hover:bg-[#1D1B1A]">
-                      <td className="py-2.5 px-4 text-stone-900 dark:text-[#F5F5F4]">{day.date}</td>
-                      <td className="py-2.5 px-4 text-right font-mono-tabular text-stone-500 dark:text-[#A19B95]">
+                    <tr key={day.date} className="hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]">
+                      <td className="py-2.5 px-4 text-[#403536] dark:text-[#F4EDEF]">{day.date}</td>
+                      <td className="py-2.5 px-4 text-right font-mono-tabular text-[#806E70] dark:text-[#C2AEB5]">
                         {day.bills}
                       </td>
-                      <td className="py-2.5 px-4 text-right font-mono-tabular font-medium text-stone-900 dark:text-[#F5F5F4]">
+                      <td className="py-2.5 px-4 text-right font-mono-tabular font-medium text-[#403536] dark:text-[#F4EDEF]">
                         ₹{day.amount.toLocaleString('en-IN')}
                       </td>
                     </tr>
@@ -834,18 +834,18 @@ export function DashboardPage({
         </div>
 
         {/* Right (35%): Live Stylist & Chair Occupancy + Quick-Action Tiles */}
-        <div className="portal-card bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] rounded-xl p-4 sm:p-6 flex flex-col justify-between gap-5">
+        <div className="portal-card bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] rounded-xl p-4 sm:p-6 flex flex-col justify-between gap-5">
           <div className="space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-base font-display font-semibold text-stone-900 dark:text-[#F5F5F4]">
+                <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                   Live Stylist &amp; Chair Occupancy
                 </h2>
-                <p className="mt-0.5 text-xs text-stone-500 dark:text-[#A19B95]">
+                <p className="mt-0.5 text-xs text-[#806E70] dark:text-[#C2AEB5]">
                   Floor utilization across active studio chairs.
                 </p>
               </div>
-              <span className="font-mono-tabular text-sm font-semibold text-[#6B1D2F] dark:text-[#D9B679]">
+              <span className="font-mono-tabular text-sm font-semibold text-[#9A5C6B] dark:text-[#D49AA8]">
                 {avgChairOccupancy}%
               </span>
             </div>
@@ -857,32 +857,32 @@ export function DashboardPage({
                     <div className="flex items-center gap-2.5 min-w-0">
                       <StaffAvatar name={member.name} src={member.avatarUrl} size="sm" />
                       <div className="min-w-0">
-                        <div className="font-medium text-stone-900 dark:text-[#F5F5F4] truncate">
+                        <div className="font-medium text-[#403536] dark:text-[#F4EDEF] truncate">
                           {member.name}
                         </div>
-                        <div className="text-[11px] text-stone-500 dark:text-[#8E8780] truncate">
+                        <div className="text-[11px] text-[#806E70] dark:text-[#C2AEB5] truncate">
                           {member.roleTitle}
                         </div>
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <span className="font-mono-tabular font-semibold text-stone-900 dark:text-[#F5F5F4]">
+                      <span className="font-mono-tabular font-semibold text-[#403536] dark:text-[#F4EDEF]">
                         {onLeave ? 'Off' : `${pct}%`}
                       </span>
-                      <div className="text-[11px] font-mono-tabular text-stone-400">
+                      <div className="text-[11px] font-mono-tabular text-[#806E70]">
                         {activeCount + billCount} {activeCount + billCount === 1 ? 'visit' : 'visits'}
                       </div>
                     </div>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-[#F1EFE9] dark:bg-[#24211F] overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-[#F4E9E7] dark:bg-[#382B32] overflow-hidden">
                     <div
                       style={{ width: `${pct}%` }}
                       className={`h-full rounded-full transition-all ${
                         onLeave
-                          ? 'bg-stone-300 dark:bg-stone-700'
+                          ? 'bg-[#D9C6C2] dark:bg-[#493740]'
                           : pct >= 70
-                            ? 'bg-[#6B1D2F] dark:bg-[#D9B679]'
-                            : 'bg-[#9E4759] dark:bg-[#B8985F]'
+                            ? 'bg-[#9A5C6B] dark:bg-[#D49AA8]'
+                            : 'bg-[#C99A9B] dark:bg-[#B98291]'
                       }`}
                     />
                   </div>
@@ -892,8 +892,8 @@ export function DashboardPage({
           </div>
 
           {/* Quick-Action Tiles */}
-          <div className="pt-4 border-t border-[#EAE6DF] dark:border-[#262321] space-y-2.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-400 dark:text-[#8E8780]">
+          <div className="pt-4 border-t border-[#E8DCD8] dark:border-[#493740] space-y-2.5">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#806E70] dark:text-[#C2AEB5]">
               Front-Desk Quick Actions
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -902,12 +902,12 @@ export function DashboardPage({
                 onClick={() =>
                   onOpenNewAppointment ? onOpenNewAppointment() : onNavigate('appointments')
                 }
-                className="flex flex-row sm:flex-col items-center sm:items-start gap-2.5 sm:gap-2 p-3 min-h-[44px] sm:min-h-0 rounded-xl bg-[#F8F7F4] hover:bg-[#F2EFE8] dark:bg-[#1D1B1A] dark:hover:bg-[#252220] border border-[#EAE6DF] dark:border-[#2F2B28] text-left transition-colors"
+                className="flex flex-row sm:flex-col items-center sm:items-start gap-2.5 sm:gap-2 p-3 min-h-[44px] sm:min-h-0 rounded-xl bg-[#F4E9E7] hover:bg-[#E8D1D1]/70 dark:bg-[#382B32] dark:hover:bg-[#49323C] border border-[#E8DCD8] dark:border-[#493740] text-left transition-colors"
               >
-                <span className="h-7 w-7 rounded-lg bg-[#6B1D2F] text-white flex items-center justify-center shrink-0">
+                <span className="h-7 w-7 rounded-lg bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] flex items-center justify-center shrink-0">
                   <Plus className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-xs font-semibold text-stone-900 dark:text-[#F5F5F4] leading-tight">
+                <span className="text-xs font-semibold text-[#403536] dark:text-[#F4EDEF] leading-tight">
                   + New Appointment
                 </span>
               </button>
@@ -917,12 +917,12 @@ export function DashboardPage({
                 onClick={() =>
                   onOpenQuickBill ? onOpenQuickBill() : onNavigate('billing')
                 }
-                className="flex flex-row sm:flex-col items-center sm:items-start gap-2.5 sm:gap-2 p-3 min-h-[44px] sm:min-h-0 rounded-xl bg-[#F8F7F4] hover:bg-[#F2EFE8] dark:bg-[#1D1B1A] dark:hover:bg-[#252220] border border-[#EAE6DF] dark:border-[#2F2B28] text-left transition-colors"
+                className="flex flex-row sm:flex-col items-center sm:items-start gap-2.5 sm:gap-2 p-3 min-h-[44px] sm:min-h-0 rounded-xl bg-[#F4E9E7] hover:bg-[#E8D1D1]/70 dark:bg-[#382B32] dark:hover:bg-[#49323C] border border-[#E8DCD8] dark:border-[#493740] text-left transition-colors"
               >
-                <span className="h-7 w-7 rounded-lg bg-white dark:bg-[#2A2624] border border-[#EAE6DF] dark:border-[#3A3532] text-[#6B1D2F] dark:text-[#D9B679] flex items-center justify-center shrink-0">
+                <span className="h-7 w-7 rounded-lg bg-white dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-[#9A5C6B] dark:text-[#D49AA8] flex items-center justify-center shrink-0">
                   <Receipt className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-xs font-semibold text-stone-900 dark:text-[#F5F5F4] leading-tight">
+                <span className="text-xs font-semibold text-[#403536] dark:text-[#F4EDEF] leading-tight">
                   + Quick Bill
                 </span>
               </button>
@@ -932,12 +932,12 @@ export function DashboardPage({
                 onClick={() =>
                   onOpenAddClient ? onOpenAddClient() : onNavigate('clients')
                 }
-                className="flex flex-row sm:flex-col items-center sm:items-start gap-2.5 sm:gap-2 p-3 min-h-[44px] sm:min-h-0 rounded-xl bg-[#F8F7F4] hover:bg-[#F2EFE8] dark:bg-[#1D1B1A] dark:hover:bg-[#252220] border border-[#EAE6DF] dark:border-[#2F2B28] text-left transition-colors"
+                className="flex flex-row sm:flex-col items-center sm:items-start gap-2.5 sm:gap-2 p-3 min-h-[44px] sm:min-h-0 rounded-xl bg-[#F4E9E7] hover:bg-[#E8D1D1]/70 dark:bg-[#382B32] dark:hover:bg-[#49323C] border border-[#E8DCD8] dark:border-[#493740] text-left transition-colors"
               >
-                <span className="h-7 w-7 rounded-lg bg-white dark:bg-[#2A2624] border border-[#EAE6DF] dark:border-[#3A3532] text-[#6B1D2F] dark:text-[#D9B679] flex items-center justify-center shrink-0">
+                <span className="h-7 w-7 rounded-lg bg-white dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-[#9A5C6B] dark:text-[#D49AA8] flex items-center justify-center shrink-0">
                   <UserPlus className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-xs font-semibold text-stone-900 dark:text-[#F5F5F4] leading-tight">
+                <span className="text-xs font-semibold text-[#403536] dark:text-[#F4EDEF] leading-tight">
                   + Add Client
                 </span>
               </button>
@@ -947,34 +947,34 @@ export function DashboardPage({
       </section>
 
       {/* Bottom Row: Today's Live Appointment Timeline */}
-      <section className="portal-card bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] rounded-xl overflow-hidden">
-        <div className="p-4 sm:p-6 sm:pb-4 border-b border-[#EAE6DF] dark:border-[#292524] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <section className="portal-card bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] rounded-xl overflow-hidden">
+        <div className="p-4 sm:p-6 sm:pb-4 border-b border-[#E8DCD8] dark:border-[#493740] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base font-display font-semibold text-stone-900 dark:text-[#F5F5F4]">
+              <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                 Today&apos;s Live Appointment Timeline
               </h2>
-              <span className="text-xs text-stone-400" aria-hidden="true">
+              <span className="text-xs text-[#806E70]" aria-hidden="true">
                 ·
               </span>
-              <span className="text-xs font-mono-tabular text-stone-500 dark:text-[#A19B95]">
+              <span className="text-xs font-mono-tabular text-[#806E70] dark:text-[#C2AEB5]">
                 {visibleQueueRows.length} {visibleQueueRows.length === 1 ? 'booking' : 'bookings'}
               </span>
             </div>
-            <p className="mt-0.5 text-xs text-stone-500 dark:text-[#A19B95]">
+            <p className="mt-0.5 text-xs text-[#806E70] dark:text-[#C2AEB5]">
               Client schedule with service tags, status indicators, and 1-click checkout billing.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto max-w-full">
-            <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F8F7F4] dark:bg-[#221F1D] border border-[#EAE6DF] dark:border-[#322E2B] overflow-x-auto max-w-full">
+            <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] overflow-x-auto max-w-full">
               <button
                 type="button"
                 onClick={() => setQueueFilter('active')}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                   queueFilter === 'active'
-                    ? 'bg-white dark:bg-[#171514] text-stone-900 dark:text-[#F5F5F4] shadow-xs'
-                    : 'text-stone-500 dark:text-[#A19B95]'
+                    ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF] shadow-xs'
+                    : 'text-[#806E70] dark:text-[#C2AEB5]'
                 }`}
               >
                 Today &amp; Next ({upcomingQueueAll.length})
@@ -984,8 +984,8 @@ export function DashboardPage({
                 onClick={() => setQueueFilter('today')}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                   queueFilter === 'today'
-                    ? 'bg-white dark:bg-[#171514] text-stone-900 dark:text-[#F5F5F4] shadow-xs'
-                    : 'text-stone-500 dark:text-[#A19B95]'
+                    ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF] shadow-xs'
+                    : 'text-[#806E70] dark:text-[#C2AEB5]'
                 }`}
               >
                 Today ({todayAppointments.length})
@@ -994,7 +994,7 @@ export function DashboardPage({
             <button
               type="button"
               onClick={() => onNavigate('appointments')}
-              className="text-xs font-medium text-[#6B1D2F] dark:text-[#D9B679] hover:underline whitespace-nowrap"
+              className="text-xs font-medium text-[#9A5C6B] dark:text-[#D49AA8] hover:underline whitespace-nowrap"
             >
               View full schedule
             </button>
@@ -1003,12 +1003,12 @@ export function DashboardPage({
 
         {visibleQueueRows.length === 0 ? (
           <div className="p-6 py-10 text-center space-y-3">
-            <Clock className="h-6 w-6 mx-auto text-stone-400" />
+            <Clock className="h-6 w-6 mx-auto text-[#806E70]" />
             <div>
-              <p className="text-sm font-medium text-stone-900 dark:text-[#F5F5F4]">
+              <p className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
                 No bookings scheduled for Thu, 10 Dec yet
               </p>
-              <p className="mt-0.5 text-xs text-stone-500 dark:text-[#A19B95]">
+              <p className="mt-0.5 text-xs text-[#806E70] dark:text-[#C2AEB5]">
                 Switch to Today &amp; Next to review upcoming website requests, or add a walk-in booking.
               </p>
             </div>
@@ -1017,7 +1017,7 @@ export function DashboardPage({
                 <button
                   type="button"
                   onClick={() => setQueueFilter('active')}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#EAE6DF] dark:border-[#342F2D] bg-white dark:bg-[#1D1B1A] text-stone-700 dark:text-[#D5CEC7] hover:bg-stone-50"
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#382B32] text-[#403536] dark:text-[#F4EDEF] hover:bg-[#F4E9E7]"
                 >
                   Show upcoming ({upcomingQueueAll.length})
                 </button>
@@ -1027,7 +1027,7 @@ export function DashboardPage({
                 onClick={() =>
                   onOpenNewAppointment ? onOpenNewAppointment() : onNavigate('appointments')
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#6B1D2F] text-white hover:bg-[#571625]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>New Appointment</span>
@@ -1038,7 +1038,7 @@ export function DashboardPage({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#F8F7F4] dark:bg-[#1D1B1A] border-b border-[#EAE6DF] dark:border-[#292524] text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-[#A19B95]">
+                <tr className="bg-[#F4E9E7] dark:bg-[#382B32] border-b border-[#E8DCD8] dark:border-[#493740] text-[11px] font-semibold uppercase tracking-wider text-[#806E70] dark:text-[#C2AEB5]">
                   <th className="py-3 px-4 sm:px-6 whitespace-nowrap">Slot &amp; Code</th>
                   <th className="py-3 px-4 whitespace-nowrap">Client</th>
                   <th className="py-3 px-4 whitespace-nowrap">Services</th>
@@ -1048,33 +1048,33 @@ export function DashboardPage({
                   <th className="py-3 px-4 sm:px-6 text-right whitespace-nowrap">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F0ECE5] dark:divide-[#262321]">
+              <tbody className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
                 {visibleQueueRows.map((apt) => (
                   <tr
                     key={apt.id}
-                    className="hover:bg-[#F8F7F4] dark:hover:bg-[#1D1B1A] transition-colors"
+                    className="hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] transition-colors"
                   >
                     <td className="py-3.5 px-4 sm:px-6 whitespace-nowrap">
-                      <div className="font-mono-tabular text-xs font-semibold text-stone-900 dark:text-[#F5F5F4]">
+                      <div className="font-mono-tabular text-xs font-semibold text-[#403536] dark:text-[#F4EDEF]">
                         {apt.time24}
-                        <span className="ml-1.5 font-normal text-stone-400">
+                        <span className="ml-1.5 font-normal text-[#806E70]">
                           {apt.dateISO === '2026-12-10' ? 'Today' : apt.whenLabel.split(',').slice(0, 2).join(',')}
                         </span>
                       </div>
-                      <div className="font-mono-tabular text-[11px] text-[#6B1D2F] dark:text-[#D9B679]">
+                      <div className="font-mono-tabular text-[11px] text-[#9A5C6B] dark:text-[#D49AA8]">
                         {apt.code}
                       </div>
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="flex items-center gap-3">
-                        <span className="h-8 w-8 rounded-full bg-[#F3ECEE] text-[#6B1D2F] dark:bg-[#2E1A20] dark:text-[#F1D5B0] text-xs font-display font-semibold flex items-center justify-center shrink-0">
+                        <span className="h-8 w-8 rounded-full bg-[#E8D1D1] text-[#9A5C6B] dark:bg-[#49323C] dark:text-[#D49AA8] text-xs font-display font-semibold flex items-center justify-center shrink-0">
                           {getClientInitials(apt.clientName)}
                         </span>
                         <div>
-                          <div className="font-medium text-stone-900 dark:text-[#F5F5F4]">
+                          <div className="font-medium text-[#403536] dark:text-[#F4EDEF]">
                             {apt.clientName}
                           </div>
-                          <div className="text-[11px] text-stone-500 dark:text-[#8E8780]">
+                          <div className="text-[11px] text-[#806E70] dark:text-[#C2AEB5]">
                             {apt.source}
                             {apt.isFirstVisit ? ' · First visit' : ''}
                           </div>
@@ -1086,17 +1086,17 @@ export function DashboardPage({
                         {apt.services.map((srv) => (
                           <span
                             key={srv}
-                            className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F8F7F4] text-stone-700 border border-[#EAE6DF] dark:bg-[#23201E] dark:text-[#D5CEC7] dark:border-[#322E2B]"
+                            className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F4E9E7] text-[#403536] border border-[#E8DCD8] dark:bg-[#382B32] dark:text-[#F4EDEF] dark:border-[#493740]"
                           >
                             {srv}
                           </span>
                         ))}
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-stone-800 dark:text-[#E7E5E4]">
+                    <td className="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-[#403536] dark:text-[#F4EDEF]">
                       {apt.stylist}
                     </td>
-                    <td className="py-3.5 px-4 text-right whitespace-nowrap font-mono-tabular text-xs font-semibold text-stone-900 dark:text-[#F5F5F4]">
+                    <td className="py-3.5 px-4 text-right whitespace-nowrap font-mono-tabular text-xs font-semibold text-[#403536] dark:text-[#F4EDEF]">
                       ₹{apt.estimatedTotal.toLocaleString('en-IN')}
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
@@ -1108,7 +1108,7 @@ export function DashboardPage({
                         onClick={() =>
                           onBillAppointment ? onBillAppointment(apt) : onNavigate('billing')
                         }
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#6B1D2F] hover:bg-[#571625] text-white transition-colors whitespace-nowrap shadow-xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] transition-colors whitespace-nowrap shadow-xs"
                       >
                         <Receipt className="h-3.5 w-3.5" />
                         <span>Checkout / Bill</span>
@@ -1127,33 +1127,33 @@ export function DashboardPage({
         <button
           type="button"
           onClick={() => onNavigate('appointments')}
-          className="portal-card-interactive text-left p-4 sm:p-5 rounded-xl bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] space-y-3"
+          className="portal-card-interactive text-left p-4 sm:p-5 rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] space-y-3"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="h-8 w-8 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-900 flex items-center justify-center text-[#B45309] dark:text-[#FDBA74] shrink-0">
+              <span className="h-8 w-8 rounded-lg bg-[#FCF6EC] dark:bg-[#362A20] border border-[#EAD4B8] dark:border-[#564331] flex items-center justify-center text-[#A16B32] dark:text-[#E3B36F] shrink-0">
                 <AlertTriangle className="h-4 w-4" />
               </span>
               <div>
-                <div className="text-sm font-display font-semibold text-stone-900 dark:text-[#F5F5F4]">
+                <div className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                   Pending Confirmations
                 </div>
-                <div className="text-xs text-stone-500 dark:text-[#A19B95]">
+                <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                   Website booking requests
                 </div>
               </div>
             </div>
-            <span className="font-mono-tabular text-lg font-semibold text-stone-900 dark:text-[#F5F5F4]">
+            <span className="font-mono-tabular text-lg font-semibold text-[#403536] dark:text-[#F4EDEF]">
               {websiteAttentionCount}
             </span>
           </div>
-          <div className="flex items-center justify-between pt-2 border-t border-stone-100 dark:border-[#262321] text-xs">
-            <span className="text-stone-600 dark:text-[#A19B95]">
+          <div className="flex items-center justify-between pt-2 border-t border-[#E8DCD8] dark:border-[#493740] text-xs">
+            <span className="text-[#806E70] dark:text-[#C2AEB5]">
               {websiteAttentionCount > 0
                 ? 'Confirm slot or offer alternate time'
                 : 'All website requests handled'}
             </span>
-            <span className="font-medium text-[#6B1D2F] dark:text-[#D9B679] inline-flex items-center gap-1 whitespace-nowrap">
+            <span className="font-medium text-[#9A5C6B] dark:text-[#D49AA8] inline-flex items-center gap-1 whitespace-nowrap">
               <span>Review</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
@@ -1163,33 +1163,33 @@ export function DashboardPage({
         <button
           type="button"
           onClick={() => onNavigate('inventory')}
-          className="portal-card-interactive text-left p-4 sm:p-5 rounded-xl bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] space-y-3"
+          className="portal-card-interactive text-left p-4 sm:p-5 rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] space-y-3"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="h-8 w-8 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-900 flex items-center justify-center text-[#B45309] dark:text-[#FDBA74] shrink-0">
+              <span className="h-8 w-8 rounded-lg bg-[#FCF6EC] dark:bg-[#362A20] border border-[#EAD4B8] dark:border-[#564331] flex items-center justify-center text-[#A16B32] dark:text-[#E3B36F] shrink-0">
                 <Package className="h-4 w-4" />
               </span>
               <div>
-                <div className="text-sm font-display font-semibold text-stone-900 dark:text-[#F5F5F4]">
+                <div className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                   Low Stock Items
                 </div>
-                <div className="text-xs text-stone-500 dark:text-[#A19B95]">
+                <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                   {lowStockItems.length > 0
                     ? lowStockItems.slice(0, 2).map((i) => i.name).join(' · ')
                     : 'All inventory healthy'}
                 </div>
               </div>
             </div>
-            <span className="font-mono-tabular text-lg font-semibold text-stone-900 dark:text-[#F5F5F4]">
+            <span className="font-mono-tabular text-lg font-semibold text-[#403536] dark:text-[#F4EDEF]">
               {lowStockItems.length}
             </span>
           </div>
-          <div className="flex items-center justify-between pt-2 border-t border-stone-100 dark:border-[#262321] text-xs">
-            <span className="text-stone-600 dark:text-[#A19B95]">
+          <div className="flex items-center justify-between pt-2 border-t border-[#E8DCD8] dark:border-[#493740] text-xs">
+            <span className="text-[#806E70] dark:text-[#C2AEB5]">
               {lowStockItems.length > 0 ? 'Log stock-in order' : 'Stock levels healthy'}
             </span>
-            <span className="font-medium text-[#6B1D2F] dark:text-[#D9B679] inline-flex items-center gap-1 whitespace-nowrap">
+            <span className="font-medium text-[#9A5C6B] dark:text-[#D49AA8] inline-flex items-center gap-1 whitespace-nowrap">
               <span>Inventory</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
@@ -1199,31 +1199,31 @@ export function DashboardPage({
         <button
           type="button"
           onClick={() => onNavigate('reminders')}
-          className="portal-card-interactive text-left p-4 sm:p-5 rounded-xl bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] space-y-3"
+          className="portal-card-interactive text-left p-4 sm:p-5 rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] space-y-3"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="h-8 w-8 rounded-lg bg-[#F8F7F4] dark:bg-[#23201E] border border-[#EAE6DF] dark:border-[#322E2B] flex items-center justify-center text-[#6B1D2F] dark:text-[#D9B679] shrink-0">
+              <span className="h-8 w-8 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center text-[#9A5C6B] dark:text-[#D49AA8] shrink-0">
                 <BellRing className="h-4 w-4" />
               </span>
               <div>
-                <div className="text-sm font-display font-semibold text-stone-900 dark:text-[#F5F5F4]">
+                <div className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                   Upcoming Reminders
                 </div>
-                <div className="text-xs text-stone-500 dark:text-[#A19B95] tabular-nums">
+                <div className="text-xs text-[#806E70] dark:text-[#C2AEB5] tabular-nums">
                   {birthdaysTodayCount} birthdays · {whatsappWinBackCount} win-back · {activeCampaignsCount} active
                 </div>
               </div>
             </div>
-            <span className="font-mono-tabular text-lg font-semibold text-stone-900 dark:text-[#F5F5F4]">
+            <span className="font-mono-tabular text-lg font-semibold text-[#403536] dark:text-[#F4EDEF]">
               {birthdaysTodayCount + whatsappWinBackCount}
             </span>
           </div>
-          <div className="flex items-center justify-between pt-2 border-t border-stone-100 dark:border-[#262321] text-xs">
-            <span className="text-stone-600 dark:text-[#A19B95]">
+          <div className="flex items-center justify-between pt-2 border-t border-[#E8DCD8] dark:border-[#493740] text-xs">
+            <span className="text-[#806E70] dark:text-[#C2AEB5]">
               Send WhatsApp templates
             </span>
-            <span className="font-medium text-[#6B1D2F] dark:text-[#D9B679] inline-flex items-center gap-1 whitespace-nowrap">
+            <span className="font-medium text-[#9A5C6B] dark:text-[#D49AA8] inline-flex items-center gap-1 whitespace-nowrap">
               <span>Reminders</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
@@ -1234,38 +1234,38 @@ export function DashboardPage({
       {/* Breakdown 3-Column Bento Row */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Top services */}
-        <div className="portal-card rounded-xl bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] p-4 sm:p-6 flex flex-col justify-between">
+        <div className="portal-card rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-display font-semibold text-stone-900 dark:text-[#F5F5F4]">
+              <h3 className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                 Top services
               </h3>
               <button
                 type="button"
                 onClick={() => onNavigate('services')}
-                className="text-xs font-medium text-[#6B1D2F] dark:text-[#D9B679] hover:underline whitespace-nowrap"
+                className="text-xs font-medium text-[#9A5C6B] dark:text-[#D49AA8] hover:underline whitespace-nowrap"
               >
                 View all
               </button>
             </div>
-            <p className="mt-1 text-xs text-stone-500 dark:text-[#A19B95]">
+            <p className="mt-1 text-xs text-[#806E70] dark:text-[#C2AEB5]">
               Most booked services, last {period} days.
             </p>
           </div>
 
           {topServices.length === 0 ? (
-            <div className="my-6 py-6 px-4 rounded-lg bg-[#F8F7F4] dark:bg-[#1D1B1A] text-center">
-              <Scissors className="h-5 w-5 mx-auto text-stone-400 mb-2" />
-              <p className="text-xs text-stone-500 dark:text-[#A19B95]">
+            <div className="my-6 py-6 px-4 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] text-center">
+              <Scissors className="h-5 w-5 mx-auto text-[#806E70] mb-2" />
+              <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                 No services billed in this period.
               </p>
             </div>
           ) : (
-            <ul className="mt-4 divide-y divide-stone-100 dark:divide-[#262321]">
+            <ul className="mt-4 divide-y divide-[#E8DCD8] dark:divide-[#493740]">
               {topServices.slice(0, 4).map((s) => (
                 <li key={s.name} className="py-2.5 flex items-center justify-between text-xs">
-                  <span className="font-medium text-stone-900 dark:text-[#F5F5F4]">{s.name}</span>
-                  <span className="font-mono-tabular text-stone-500 dark:text-[#A19B95]">
+                  <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">{s.name}</span>
+                  <span className="font-mono-tabular text-[#806E70] dark:text-[#C2AEB5]">
                     {s.count}x · ₹{s.revenue.toLocaleString('en-IN')}
                   </span>
                 </li>
@@ -1275,40 +1275,40 @@ export function DashboardPage({
         </div>
 
         {/* Top products */}
-        <div className="portal-card rounded-xl bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] p-4 sm:p-6 flex flex-col justify-between">
+        <div className="portal-card rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-display font-semibold text-stone-900 dark:text-[#F5F5F4]">
+              <h3 className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                 Top products
               </h3>
               <button
                 type="button"
                 onClick={() => onNavigate('inventory')}
-                className="text-xs font-medium text-[#6B1D2F] dark:text-[#D9B679] hover:underline whitespace-nowrap"
+                className="text-xs font-medium text-[#9A5C6B] dark:text-[#D49AA8] hover:underline whitespace-nowrap"
               >
                 View all
               </button>
             </div>
-            <p className="mt-1 text-xs text-stone-500 dark:text-[#A19B95]">
+            <p className="mt-1 text-xs text-[#806E70] dark:text-[#C2AEB5]">
               Best-selling retail products, last {period} days.
             </p>
           </div>
 
           {topProducts.length === 0 ? (
-            <div className="my-6 py-6 px-4 rounded-lg bg-[#F8F7F4] dark:bg-[#1D1B1A] text-center">
-              <ShoppingBag className="h-5 w-5 mx-auto text-stone-400 mb-2" />
-              <p className="text-xs text-stone-500 dark:text-[#A19B95]">
+            <div className="my-6 py-6 px-4 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] text-center">
+              <ShoppingBag className="h-5 w-5 mx-auto text-[#806E70] mb-2" />
+              <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                 No products sold in this period.
               </p>
             </div>
           ) : (
-            <ul className="mt-4 divide-y divide-stone-100 dark:divide-[#262321]">
+            <ul className="mt-4 divide-y divide-[#E8DCD8] dark:divide-[#493740]">
               {topProducts.slice(0, 4).map((p) => (
                 <li key={p.name} className="py-2.5 flex items-center justify-between text-xs">
-                  <span className="font-medium text-stone-900 dark:text-[#F5F5F4] truncate mr-2">
+                  <span className="font-medium text-[#403536] dark:text-[#F4EDEF] truncate mr-2">
                     {p.name}
                   </span>
-                  <span className="font-mono-tabular text-stone-500 dark:text-[#A19B95] shrink-0">
+                  <span className="font-mono-tabular text-[#806E70] dark:text-[#C2AEB5] shrink-0">
                     {p.qty}x · ₹{p.revenue.toLocaleString('en-IN')}
                   </span>
                 </li>
@@ -1318,38 +1318,38 @@ export function DashboardPage({
         </div>
 
         {/* Staff performance */}
-        <div className="portal-card rounded-xl bg-white dark:bg-[#171514] border border-[#EAE6DF] dark:border-[#292524] p-4 sm:p-6 flex flex-col justify-between">
+        <div className="portal-card rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-display font-semibold text-stone-900 dark:text-[#F5F5F4]">
+              <h3 className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                 Staff performance
               </h3>
               <button
                 type="button"
                 onClick={() => onNavigate('staff')}
-                className="text-xs font-medium text-[#6B1D2F] dark:text-[#D9B679] hover:underline whitespace-nowrap"
+                className="text-xs font-medium text-[#9A5C6B] dark:text-[#D49AA8] hover:underline whitespace-nowrap"
               >
                 View all
               </button>
             </div>
-            <p className="mt-1 text-xs text-stone-500 dark:text-[#A19B95]">
+            <p className="mt-1 text-xs text-[#806E70] dark:text-[#C2AEB5]">
               Services and products billed per staff member, with earned incentive, last {period} days.
             </p>
           </div>
 
           {staffPerf.length === 0 ? (
-            <div className="my-6 py-6 px-4 rounded-lg bg-[#F8F7F4] dark:bg-[#1D1B1A] text-center">
-              <UserCheck className="h-5 w-5 mx-auto text-stone-400 mb-2" />
-              <p className="text-xs text-stone-500 dark:text-[#A19B95]">
+            <div className="my-6 py-6 px-4 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] text-center">
+              <UserCheck className="h-5 w-5 mx-auto text-[#806E70] mb-2" />
+              <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
                 No staff sales in this period.
               </p>
             </div>
           ) : (
-            <ul className="mt-4 divide-y divide-stone-100 dark:divide-[#262321]">
+            <ul className="mt-4 divide-y divide-[#E8DCD8] dark:divide-[#493740]">
               {staffPerf.map((st) => (
                 <li key={st.name} className="py-2.5 flex items-center justify-between text-xs">
-                  <span className="font-medium text-stone-900 dark:text-[#F5F5F4]">{st.name}</span>
-                  <span className="font-mono-tabular text-stone-500 dark:text-[#A19B95]">
+                  <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">{st.name}</span>
+                  <span className="font-mono-tabular text-[#806E70] dark:text-[#C2AEB5]">
                     ₹{st.revenue.toLocaleString('en-IN')} · +₹{st.incentive.toLocaleString('en-IN')}
                   </span>
                 </li>

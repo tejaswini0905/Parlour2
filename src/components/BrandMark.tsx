@@ -47,7 +47,7 @@ export function StaffAvatar({ name, src, size = 'md' }: StaffAvatarProps) {
   if (!src || failed) {
     return (
       <div
-        className={`${dims} shrink-0 rounded-full bg-[#EFE9E1] dark:bg-[#2A2524] border border-[#DDD4C8] dark:border-[#3B3432] flex items-center justify-center font-display font-semibold text-[#5C1A2A] dark:text-[#E5C68D]`}
+        className={`${dims} shrink-0 rounded-full bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center font-display font-semibold text-[#9A5C6B] dark:text-[#D49AA8]`}
         aria-label={name}
       >
         {initials || '?'}
@@ -61,7 +61,7 @@ export function StaffAvatar({ name, src, size = 'md' }: StaffAvatarProps) {
       alt={name}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className={`${dims} shrink-0 rounded-full object-cover border border-[#E5DFD5] dark:border-[#342F2D] bg-[#EFE9E1]`}
+      className={`${dims} shrink-0 rounded-full object-cover border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]`}
     />
   );
 }

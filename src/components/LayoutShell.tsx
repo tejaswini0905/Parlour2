@@ -368,11 +368,11 @@ export function LayoutShell({
         {navGroups.map((group) => (
           <div key={group.label}>
             {!isCollapsedDesktop ? (
-              <div className="px-2.5 pb-2 text-[11px] font-semibold uppercase tracking-wider text-stone-400 dark:text-[#8E8780]">
+              <div className="px-2.5 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[#806E70] dark:text-[#C2AEB5]/80">
                 {group.label}
               </div>
             ) : (
-              <div className="mx-2 mb-2 border-t border-stone-200/80 dark:border-[#262321] first:hidden" />
+              <div className="mx-2 mb-2 border-t border-[#E8DCD8] dark:border-[#493740] first:hidden" />
             )}
 
             <div className="space-y-0.5">
@@ -406,19 +406,19 @@ export function LayoutShell({
                         aria-current={isActive ? 'page' : undefined}
                         className={`relative w-full flex items-center ${
                           isCollapsedDesktop ? 'justify-center px-2' : 'justify-between px-3'
-                        } py-2 rounded-lg text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B1D2F] ${
+                        } py-2 rounded-lg text-[13px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A5C6B] dark:focus-visible:outline-[#D49AA8] ${
                           isActive || (hasSubs && isChildRouteActive)
                             ? isActive
-                              ? 'bg-[#F3ECEE] text-[#6B1D2F] dark:bg-[#2E1A20] dark:text-[#F1D5B0]'
-                              : 'text-[#6B1D2F] dark:text-[#F1D5B0] bg-[#FAF5F6] dark:bg-[#22161A]'
-                            : 'text-stone-600 hover:bg-stone-100/90 hover:text-stone-900 dark:text-[#B8B1AA] dark:hover:bg-[#1E1C1B] dark:hover:text-[#F4F1EE]'
+                              ? 'bg-[#E8D1D1] text-[#403536] dark:bg-[#49323C] dark:text-[#F4EDEF]'
+                              : 'text-[#854C5B] dark:text-[#D49AA8] bg-[#E8D1D1]/50 dark:bg-[#382B32]'
+                            : 'text-[#5A4B4D] hover:bg-[#E8D1D1]/45 hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:bg-[#382B32] dark:hover:text-[#F4EDEF]'
                         }`}
                       >
                         {/* Thin accent indicator on active item */}
                         {(isActive || (hasSubs && isCollapsedDesktop && isChildRouteActive)) && (
                           <span
                             aria-hidden="true"
-                            className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[#6B1D2F] dark:bg-[#D9B679]"
+                            className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full bg-[#9A5C6B] dark:bg-[#D49AA8]"
                           />
                         )}
 
@@ -426,8 +426,8 @@ export function LayoutShell({
                           <Icon
                             className={`h-4 w-4 shrink-0 ${
                               isActive || (hasSubs && isChildRouteActive)
-                                ? 'text-[#6B1D2F] dark:text-[#E5C68D]'
-                                : 'text-stone-500 dark:text-[#8E8780]'
+                                ? 'text-[#9A5C6B] dark:text-[#D49AA8]'
+                                : 'text-[#806E70] dark:text-[#C2AEB5]'
                             }`}
                           />
                           {!isCollapsedDesktop && (
@@ -441,8 +441,8 @@ export function LayoutShell({
                               <span
                                 className={`px-1.5 py-0.5 text-[11px] font-mono-tabular font-medium rounded-md tabular-nums ${
                                   isActive
-                                    ? 'bg-[#6B1D2F] text-white dark:bg-[#D9B679] dark:text-[#191716]'
-                                    : 'bg-stone-200/80 text-stone-700 dark:bg-[#2A2624] dark:text-[#D5CEC7]'
+                                    ? 'bg-[#9A5C6B] text-white dark:bg-[#D49AA8] dark:text-[#211B1E]'
+                                    : 'bg-[#E8DCD8] text-[#403536] dark:bg-[#382B32] dark:text-[#C2AEB5]'
                                 }`}
                               >
                                 {item.badgeCount}
@@ -464,7 +464,7 @@ export function LayoutShell({
                                     setUsersGroupExpanded((v) => !v);
                                   }
                                 }}
-                                className="p-0.5 rounded hover:bg-stone-200/60 dark:hover:bg-[#322C2A] text-stone-400"
+                                className="p-0.5 rounded hover:bg-[#E8DCD8] dark:hover:bg-[#493740] text-[#806E70] dark:text-[#C2AEB5]"
                               >
                                 {usersGroupExpanded ? (
                                   <ChevronDown className="h-3.5 w-3.5" />
@@ -481,7 +481,7 @@ export function LayoutShell({
                       {isCollapsedDesktop && (
                         <div
                           role="tooltip"
-                          className="pointer-events-none hidden lg:group-hover:flex items-center gap-2 fixed left-[78px] -mt-8 z-50 px-2.5 py-1.5 rounded-md bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 text-xs font-medium shadow-md whitespace-nowrap"
+                          className="pointer-events-none hidden lg:group-hover:flex items-center gap-2 fixed left-[78px] -mt-8 z-50 px-2.5 py-1.5 rounded-md bg-[#403536] text-[#FAF5F3] dark:bg-[#F4EDEF] dark:text-[#211B1E] text-xs font-medium shadow-md whitespace-nowrap"
                         >
                           <span>{item.label}</span>
                           {typeof item.badgeCount === 'number' && item.badgeCount > 0 && (
@@ -495,7 +495,7 @@ export function LayoutShell({
 
                     {/* Nested sub-routes under Users & Roles (expanded mode) */}
                     {hasSubs && usersGroupExpanded && !isCollapsedDesktop && (
-                      <div className="ml-4 pl-3 border-l border-stone-200 dark:border-[#292524] space-y-0.5 py-0.5">
+                      <div className="ml-4 pl-3 border-l border-[#E8DCD8] dark:border-[#493740] space-y-0.5 py-0.5">
                         {item.subItems!.map((sub) => {
                           const SubIcon = sub.icon;
                           const isSubActive = activeRoute === sub.id;
@@ -510,17 +510,17 @@ export function LayoutShell({
                               aria-current={isSubActive ? 'page' : undefined}
                               className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors duration-150 ${
                                 isSubActive
-                                  ? 'bg-[#F3ECEE] text-[#6B1D2F] dark:bg-[#2E1A20] dark:text-[#F1D5B0]'
-                                  : 'text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-[#9E9790] dark:hover:bg-[#1E1C1B] dark:hover:text-[#F4F1EE]'
+                                  ? 'bg-[#E8D1D1] text-[#403536] dark:bg-[#49323C] dark:text-[#F4EDEF]'
+                                  : 'text-[#806E70] hover:bg-[#E8D1D1]/45 hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:bg-[#382B32] dark:hover:text-[#F4EDEF]'
                               }`}
                             >
                               {isSubActive && (
                                 <span
                                   aria-hidden="true"
-                                  className="absolute left-0 top-1 bottom-1 w-[3px] rounded-full bg-[#6B1D2F] dark:bg-[#D9B679]"
+                                  className="absolute left-0 top-1 bottom-1 w-[3px] rounded-full bg-[#9A5C6B] dark:bg-[#D49AA8]"
                                 />
                               )}
-                              <SubIcon className="h-3.5 w-3.5 shrink-0" />
+                              <SubIcon className={`h-3.5 w-3.5 shrink-0 ${isSubActive ? 'text-[#9A5C6B] dark:text-[#D49AA8]' : ''}`} />
                               <span className="truncate whitespace-nowrap">{sub.label}</span>
                             </button>
                           );
@@ -541,11 +541,11 @@ export function LayoutShell({
   const currentSection = ROUTE_SECTIONS[activeRoute];
 
   return (
-    <div className="min-h-screen flex portal-canvas bg-[#F8F7F4] text-stone-900 dark:bg-[#111010] dark:text-[#F5F5F4]">
+    <div className="min-h-screen flex portal-canvas bg-[#FAF5F3] text-[#403536] dark:bg-[#211B1E] dark:text-[#F4EDEF]">
       {/* Skip to content link preserved from original portal */}
       <a
         href="#main-workspace"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#6B1D2F] focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#9A5C6B] dark:focus:bg-[#D49AA8] focus:text-white dark:focus:text-[#211B1E] focus:rounded-lg focus:text-sm focus:font-medium"
       >
         Skip to content
       </a>
@@ -553,12 +553,12 @@ export function LayoutShell({
       {/* Desktop Sidebar */}
       <aside
         aria-label="Primary navigation"
-        className={`hidden lg:flex flex-col shrink-0 h-screen sticky top-0 border-r border-[#EAE6DF] dark:border-[#292524] bg-white dark:bg-[#171514] transition-[width] duration-200 ${
+        className={`hidden lg:flex flex-col shrink-0 h-screen sticky top-0 border-r border-[#E8DCD8] dark:border-[#493740] bg-[#F0E5E2] dark:bg-[#292126] transition-[width] duration-200 ${
           sidebarCollapsed ? 'w-[72px]' : 'w-[248px]'
         }`}
       >
         <div
-          className={`h-16 flex items-center border-b border-[#EAE6DF] dark:border-[#292524] ${
+          className={`h-16 flex items-center border-b border-[#E8DCD8] dark:border-[#493740] ${
             sidebarCollapsed ? 'justify-center px-3' : 'justify-between px-4'
           }`}
         >
@@ -566,11 +566,11 @@ export function LayoutShell({
             type="button"
             onClick={() => onNavigate('dashboard')}
             title={sidebarCollapsed ? businessName : undefined}
-            className="flex items-center gap-2.5 min-w-0 text-left focus-visible:outline-2 focus-visible:outline-[#6B1D2F] rounded-md"
+            className="flex items-center gap-2.5 min-w-0 text-left focus-visible:outline-2 focus-visible:outline-[#9A5C6B] dark:focus-visible:outline-[#D49AA8] rounded-md"
           >
             <BrandCrest size={34} />
             {!sidebarCollapsed && (
-              <span className="font-serif-brand text-[19px] font-semibold tracking-tight text-stone-900 dark:text-[#F5F5F4] whitespace-nowrap truncate">
+              <span className="font-serif-brand text-[19px] font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF] whitespace-nowrap truncate">
                 {businessName}
               </span>
             )}
@@ -579,13 +579,13 @@ export function LayoutShell({
 
         {renderNavList(false)}
 
-        <div className="p-3 border-t border-[#EAE6DF] dark:border-[#292524]">
+        <div className="p-3 border-t border-[#E8DCD8] dark:border-[#493740]">
           <button
             type="button"
             onClick={onToggleSidebar}
             className={`w-full flex items-center ${
               sidebarCollapsed ? 'justify-center' : 'justify-between'
-            } px-2.5 py-2 rounded-lg text-xs font-medium text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-[#A19B95] dark:hover:bg-[#23201E] dark:hover:text-[#F4F1EE] transition-colors`}
+            } px-2.5 py-2 rounded-lg text-xs font-medium text-[#806E70] hover:bg-[#E8D1D1]/50 hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:bg-[#382B32] dark:hover:text-[#F4EDEF] transition-colors`}
             title="Toggle sidebar ([)"
             aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
@@ -603,21 +603,21 @@ export function LayoutShell({
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/45"
+            className="fixed inset-0 bg-[#211B1E]/55 backdrop-blur-[1px]"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-10 w-[264px] max-w-[85vw] bg-white dark:bg-[#171514] border-r border-[#EAE6DF] dark:border-[#292524] flex flex-col">
-            <div className="h-16 flex items-center justify-between px-4 border-b border-[#EAE6DF] dark:border-[#292524]">
+          <aside className="relative z-10 w-[264px] max-w-[85vw] bg-[#F0E5E2] dark:bg-[#292126] border-r border-[#E8DCD8] dark:border-[#493740] flex flex-col">
+            <div className="h-16 flex items-center justify-between px-4 border-b border-[#E8DCD8] dark:border-[#493740]">
               <div className="flex items-center gap-2.5">
                 <BrandCrest size={32} />
-                <span className="font-serif-brand text-[18px] font-semibold text-stone-900 dark:text-[#F5F5F4]">
+                <span className="font-serif-brand text-[18px] font-semibold text-[#403536] dark:text-[#F4EDEF]">
                   {businessName}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-1.5 rounded-md text-stone-500 hover:bg-stone-100 dark:text-[#A19B95] dark:hover:bg-[#23201E]"
+                className="p-1.5 rounded-md text-[#806E70] hover:bg-[#E8D1D1]/60 dark:text-[#C2AEB5] dark:hover:bg-[#382B32]"
                 aria-label="Close menu"
               >
                 <X className="h-5 w-5" />
@@ -631,44 +631,44 @@ export function LayoutShell({
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Sticky Top Header */}
-        <header className="h-16 shrink-0 bg-white/95 dark:bg-[#171514]/95 backdrop-blur-sm border-b border-[#EAE6DF] dark:border-[#292524] px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 sticky top-0 z-30">
+        <header className="h-16 shrink-0 bg-white/95 dark:bg-[#292126]/95 backdrop-blur-sm border-b border-[#E8DCD8] dark:border-[#493740] px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 sticky top-0 z-30">
           {/* Left: Mobile Trigger + Dynamic Page Title & Breadcrumb */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 -ml-1 sm:-ml-2 rounded-lg text-stone-600 hover:bg-stone-100 dark:text-[#D5CEC7] dark:hover:bg-[#23201E] shrink-0"
+              className="lg:hidden p-2 -ml-1 sm:-ml-2 rounded-lg text-[#5A4B4D] hover:bg-[#F4E9E7] dark:text-[#C2AEB5] dark:hover:bg-[#382B32] shrink-0"
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" />
             </button>
 
             <div className="min-w-0 flex flex-col justify-center">
-              <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-[11px] text-stone-500 dark:text-[#8E8780] min-w-0">
+              <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-[11px] text-[#806E70] dark:text-[#C2AEB5] min-w-0">
                 <button
                   type="button"
                   onClick={() => onNavigate('dashboard')}
-                  className="hover:text-stone-900 dark:hover:text-[#F5F5F4] transition-colors flex items-center shrink-0"
+                  className="hover:text-[#403536] dark:hover:text-[#F4EDEF] transition-colors flex items-center shrink-0"
                   aria-label="Dashboard home"
                 >
                   <Home className="h-3 w-3" />
                 </button>
-                <ChevronRight className="h-3 w-3 text-stone-400 shrink-0" />
+                <ChevronRight className="h-3 w-3 text-[#C99A9B] dark:text-[#B98291] shrink-0" />
                 <span className="truncate">{currentSection}</span>
                 {subBreadcrumb && (
                   <>
-                    <ChevronRight className="h-3 w-3 text-stone-400 shrink-0" />
+                    <ChevronRight className="h-3 w-3 text-[#C99A9B] dark:text-[#B98291] shrink-0" />
                     <button
                       type="button"
                       onClick={onClearSubBreadcrumb}
-                      className="hover:text-stone-900 dark:hover:text-[#F5F5F4] transition-colors truncate"
+                      className="hover:text-[#403536] dark:hover:text-[#F4EDEF] transition-colors truncate"
                     >
                       {ROUTE_TITLES[activeRoute]}
                     </button>
                   </>
                 )}
               </nav>
-              <div className="text-[15px] font-display font-semibold text-stone-900 dark:text-[#F5F5F4] leading-tight truncate max-w-[130px] sm:max-w-[220px] md:max-w-none">
+              <div className="text-[15px] font-display font-semibold text-[#403536] dark:text-[#F4EDEF] leading-tight truncate max-w-[130px] sm:max-w-[220px] md:max-w-none">
                 {currentTitle}
               </div>
             </div>
@@ -684,14 +684,14 @@ export function LayoutShell({
                 window.setTimeout(() => mobileSearchInputRef.current?.focus(), 30);
               }}
               aria-label="Open quick search"
-              className="md:hidden p-1.5 sm:p-2 rounded-lg text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-[#B8B1AA] dark:hover:bg-[#23201E] dark:hover:text-[#F4F1EE] transition-colors"
+              className="md:hidden p-1.5 sm:p-2 rounded-lg text-[#806E70] hover:bg-[#F4E9E7] hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:bg-[#382B32] dark:hover:text-[#F4EDEF] transition-colors"
             >
               <Search className="h-4 w-4" />
             </button>
 
             {/* Global Quick-Search */}
             <div ref={searchContainerRef} className="relative hidden md:block w-56 lg:w-72">
-              <Search className="h-3.5 w-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="h-3.5 w-3.5 text-[#806E70] dark:text-[#C2AEB5] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 ref={searchInputRef}
                 type="search"
@@ -703,23 +703,23 @@ export function LayoutShell({
                 }}
                 placeholder="Quick search..."
                 aria-label="Global quick search"
-                className="w-full pl-8 pr-12 py-1.5 text-xs rounded-lg bg-[#FAF9F6] dark:bg-[#1D1B1A] border border-stone-200 dark:border-[#342F2D] text-stone-900 dark:text-[#F5F5F4] placeholder:text-stone-400 focus:outline-none focus:border-[#6B1D2F] dark:focus:border-[#D9B679] focus:bg-white dark:focus:bg-[#171514] transition-colors"
+                className="w-full pl-8 pr-12 py-1.5 text-xs rounded-lg bg-[#F4E9E7]/80 dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF] placeholder:text-[#806E70] dark:placeholder:text-[#C2AEB5]/70 focus:outline-none focus:border-[#9A5C6B] dark:focus:border-[#D49AA8] focus:bg-white dark:focus:bg-[#2D2429] transition-colors"
               />
-              <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono-tabular text-stone-400 bg-white dark:bg-[#262321] border border-stone-200 dark:border-[#373330] rounded">
+              <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono-tabular text-[#806E70] dark:text-[#C2AEB5] bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] rounded">
                 ⌘K
               </kbd>
 
               {searchFocused && (
-                <div className="absolute left-0 right-0 mt-1.5 rounded-xl bg-white dark:bg-[#1C1A19] border border-stone-200 dark:border-[#2E2A27] shadow-xl p-2 z-50 max-h-80 overflow-y-auto text-xs">
+                <div className="absolute left-0 right-0 mt-1.5 rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] shadow-xl p-2 z-50 max-h-80 overflow-y-auto text-xs">
                   {!hasAnySearchResults ? (
-                    <div className="py-5 px-3 text-center text-stone-500 dark:text-[#A19B95]">
+                    <div className="py-5 px-3 text-center text-[#806E70] dark:text-[#C2AEB5]">
                       No matches for &ldquo;{quickSearch}&rdquo;
                     </div>
                   ) : (
                     <div className="space-y-2.5">
                       {quickSearchResults.routes.length > 0 && (
                         <div>
-                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#806E70] dark:text-[#C2AEB5]/80">
                             {quickSearch.trim() ? 'Pages' : 'Quick jump'}
                           </div>
                           {quickSearchResults.routes.map((r) => (
@@ -727,10 +727,10 @@ export function LayoutShell({
                               key={r.id}
                               type="button"
                               onClick={() => handleJump(r.id)}
-                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321] text-stone-800 dark:text-[#F5F5F4]"
+                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] text-[#403536] dark:text-[#F4EDEF]"
                             >
                               <span className="font-medium">{r.label}</span>
-                              <span className="text-[11px] text-stone-400">{r.hint}</span>
+                              <span className="text-[11px] text-[#806E70] dark:text-[#C2AEB5]">{r.hint}</span>
                             </button>
                           ))}
                         </div>
@@ -738,7 +738,7 @@ export function LayoutShell({
 
                       {quickSearchResults.appointments.length > 0 && (
                         <div>
-                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#806E70] dark:text-[#C2AEB5]/80">
                             Appointments
                           </div>
                           {quickSearchResults.appointments.map((apt) => (
@@ -746,15 +746,15 @@ export function LayoutShell({
                               key={apt.id}
                               type="button"
                               onClick={() => handleJump('appointments', apt.code)}
-                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321]"
+                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                             >
                               <span className="truncate">
-                                <span className="font-mono-tabular font-medium text-[#6B1D2F] dark:text-[#D9B679] mr-1.5">
+                                <span className="font-mono-tabular font-medium text-[#9A5C6B] dark:text-[#D49AA8] mr-1.5">
                                   {apt.code}
                                 </span>
-                                <span className="text-stone-800 dark:text-[#F5F5F4]">{apt.clientName}</span>
+                                <span className="text-[#403536] dark:text-[#F4EDEF]">{apt.clientName}</span>
                               </span>
-                              <span className="text-[11px] text-stone-400 shrink-0 ml-2">{apt.stylist}</span>
+                              <span className="text-[11px] text-[#806E70] dark:text-[#C2AEB5] shrink-0 ml-2">{apt.stylist}</span>
                             </button>
                           ))}
                         </div>
@@ -762,7 +762,7 @@ export function LayoutShell({
 
                       {quickSearchResults.clients.length > 0 && (
                         <div>
-                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#806E70] dark:text-[#C2AEB5]/80">
                             Customers
                           </div>
                           {quickSearchResults.clients.map((cli) => (
@@ -770,10 +770,10 @@ export function LayoutShell({
                               key={cli.id}
                               type="button"
                               onClick={() => handleJump('clients', cli.name)}
-                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321]"
+                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                             >
-                              <span className="font-medium text-stone-800 dark:text-[#F5F5F4]">{cli.name}</span>
-                              <span className="font-mono-tabular text-[11px] text-stone-400">{cli.mobile}</span>
+                              <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">{cli.name}</span>
+                              <span className="font-mono-tabular text-[11px] text-[#806E70] dark:text-[#C2AEB5]">{cli.mobile}</span>
                             </button>
                           ))}
                         </div>
@@ -781,7 +781,7 @@ export function LayoutShell({
 
                       {quickSearchResults.services.length > 0 && (
                         <div>
-                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#806E70] dark:text-[#C2AEB5]/80">
                             Services
                           </div>
                           {quickSearchResults.services.map((srv) => (
@@ -789,10 +789,10 @@ export function LayoutShell({
                               key={srv.id}
                               type="button"
                               onClick={() => handleJump('services', srv.name)}
-                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321]"
+                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                             >
-                              <span className="font-medium text-stone-800 dark:text-[#F5F5F4]">{srv.name}</span>
-                              <span className="font-mono-tabular text-[11px] text-stone-500">
+                              <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">{srv.name}</span>
+                              <span className="font-mono-tabular text-[11px] text-[#806E70] dark:text-[#C2AEB5]">
                                 ₹{srv.price.toLocaleString('en-IN')}
                               </span>
                             </button>
@@ -802,7 +802,7 @@ export function LayoutShell({
 
                       {quickSearchResults.staff.length > 0 && (
                         <div>
-                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#806E70] dark:text-[#C2AEB5]/80">
                             Staff
                           </div>
                           {quickSearchResults.staff.map((st) => (
@@ -810,10 +810,10 @@ export function LayoutShell({
                               key={st.id}
                               type="button"
                               onClick={() => handleJump('staff', st.name)}
-                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321]"
+                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                             >
-                              <span className="font-medium text-stone-800 dark:text-[#F5F5F4]">{st.name}</span>
-                              <span className="text-[11px] text-stone-400">{st.roleTitle}</span>
+                              <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">{st.name}</span>
+                              <span className="text-[11px] text-[#806E70] dark:text-[#C2AEB5]">{st.roleTitle}</span>
                             </button>
                           ))}
                         </div>
@@ -821,7 +821,7 @@ export function LayoutShell({
 
                       {quickSearchResults.inventory.length > 0 && (
                         <div>
-                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-stone-400">
+                          <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#806E70] dark:text-[#C2AEB5]/80">
                             Inventory
                           </div>
                           {quickSearchResults.inventory.map((inv) => (
@@ -829,12 +829,12 @@ export function LayoutShell({
                               key={inv.id}
                               type="button"
                               onClick={() => handleJump('inventory', inv.name)}
-                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321]"
+                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                             >
-                              <span className="font-medium text-stone-800 dark:text-[#F5F5F4] truncate mr-2">
+                              <span className="font-medium text-[#403536] dark:text-[#F4EDEF] truncate mr-2">
                                 {inv.name}
                               </span>
-                              <span className="font-mono-tabular text-[11px] text-stone-400 shrink-0">
+                              <span className="font-mono-tabular text-[11px] text-[#806E70] dark:text-[#C2AEB5] shrink-0">
                                 {inv.inStock} {inv.unit}
                               </span>
                             </button>
@@ -853,7 +853,7 @@ export function LayoutShell({
               onClick={onOpenNewAppointment}
               aria-label="New Appointment"
               title="New Appointment"
-              className="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:h-auto sm:w-auto sm:px-3.5 sm:py-1.5 rounded-lg text-xs font-medium bg-[#6B1D2F] hover:bg-[#571625] text-white transition-colors whitespace-nowrap shrink-0 shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B1D2F]"
+              className="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:h-auto sm:w-auto sm:px-3.5 sm:py-1.5 rounded-lg text-xs font-semibold bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] transition-colors whitespace-nowrap shrink-0 shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A5C6B] dark:focus-visible:outline-[#D49AA8]"
             >
               <Plus className="h-4 w-4 sm:h-3.5 sm:w-3.5 shrink-0" />
               <span className="hidden sm:inline">New Appointment</span>
@@ -864,7 +864,7 @@ export function LayoutShell({
               onClick={onOpenShortcutsModal}
               title="Keyboard shortcuts (?)"
               aria-label="Keyboard shortcuts"
-              className="hidden xl:inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-medium text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-[#B8B1AA] dark:hover:bg-[#23201E] dark:hover:text-[#F4F1EE] transition-colors whitespace-nowrap"
+              className="hidden xl:inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-medium text-[#806E70] hover:bg-[#F4E9E7] hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:bg-[#382B32] dark:hover:text-[#F4EDEF] transition-colors whitespace-nowrap"
             >
               <Keyboard className="h-3.5 w-3.5" />
             </button>
@@ -878,26 +878,26 @@ export function LayoutShell({
                   setProfileOpen(false);
                 }}
                 aria-label="Notifications"
-                className="relative p-1.5 sm:p-2 rounded-lg text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-[#B8B1AA] dark:hover:bg-[#23201E] dark:hover:text-[#F4F1EE] transition-colors"
+                className="relative p-1.5 sm:p-2 rounded-lg text-[#806E70] hover:bg-[#F4E9E7] hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:bg-[#382B32] dark:hover:text-[#F4EDEF] transition-colors"
               >
                 <Bell className="h-4 w-4" />
                 {totalNotifications > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#B45309] text-white text-[10px] font-mono-tabular font-semibold flex items-center justify-center">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#A16B32] text-white dark:bg-[#E3B36F] dark:text-[#211B1E] text-[10px] font-mono-tabular font-semibold flex items-center justify-center">
                     {totalNotifications}
                   </span>
                 )}
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 max-w-80 rounded-xl bg-white dark:bg-[#1C1A19] border border-[#EAE6DF] dark:border-[#2E2A27] shadow-lg p-3 z-40">
-                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-stone-100 dark:border-[#2A2624]">
-                    <span className="text-xs font-display font-semibold text-stone-900 dark:text-[#F4F1EE]">
+                <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 max-w-80 rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] shadow-lg p-3 z-40">
+                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E8DCD8] dark:border-[#493740]">
+                    <span className="text-xs font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
                       Attention needed
                     </span>
                     <button
                       type="button"
                       onClick={() => setNotifOpen(false)}
-                      className="text-xs text-stone-500 hover:text-stone-900 dark:text-[#A19B95]"
+                      className="text-xs text-[#806E70] hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:text-[#F4EDEF]"
                     >
                       Close
                     </button>
@@ -909,14 +909,14 @@ export function LayoutShell({
                         onNavigate('appointments');
                         setNotifOpen(false);
                       }}
-                      className="w-full text-left p-2.5 rounded-lg bg-[#F8F7F4] dark:bg-[#23201E] hover:bg-stone-100 dark:hover:bg-[#2B2725] transition-colors flex items-start gap-2.5"
+                      className="w-full text-left p-2.5 rounded-lg bg-[#F4E9E7]/75 dark:bg-[#382B32] hover:bg-[#E8D1D1]/60 dark:hover:bg-[#49323C] transition-colors flex items-start gap-2.5"
                     >
-                      <AlertTriangle className="h-4 w-4 text-[#B45309] shrink-0 mt-0.5" />
+                      <AlertTriangle className="h-4 w-4 text-[#A16B32] dark:text-[#E3B36F] shrink-0 mt-0.5" />
                       <div>
-                        <div className="font-medium text-stone-900 dark:text-[#F4F1EE]">
+                        <div className="font-medium text-[#403536] dark:text-[#F4EDEF]">
                           {appointmentAttentionCount} Website requests waiting
                         </div>
-                        <div className="text-stone-500 dark:text-[#A19B95] mt-0.5">
+                        <div className="text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
                           Open Appointments to confirm or reschedule.
                         </div>
                       </div>
@@ -927,14 +927,14 @@ export function LayoutShell({
                         onNavigate('inventory');
                         setNotifOpen(false);
                       }}
-                      className="w-full text-left p-2.5 rounded-lg bg-[#F8F7F4] dark:bg-[#23201E] hover:bg-stone-100 dark:hover:bg-[#2B2725] transition-colors flex items-start gap-2.5"
+                      className="w-full text-left p-2.5 rounded-lg bg-[#F4E9E7]/75 dark:bg-[#382B32] hover:bg-[#E8D1D1]/60 dark:hover:bg-[#49323C] transition-colors flex items-start gap-2.5"
                     >
-                      <Package className="h-4 w-4 text-[#B45309] shrink-0 mt-0.5" />
+                      <Package className="h-4 w-4 text-[#A16B32] dark:text-[#E3B36F] shrink-0 mt-0.5" />
                       <div>
-                        <div className="font-medium text-stone-900 dark:text-[#F4F1EE]">
+                        <div className="font-medium text-[#403536] dark:text-[#F4EDEF]">
                           {lowStockItems.length} products at or below alert level
                         </div>
-                        <div className="text-stone-500 dark:text-[#A19B95] mt-0.5">
+                        <div className="text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
                           {lowStockItems.length > 0
                             ? lowStockItems.map((i) => i.name).join(' & ')
                             : 'All inventory levels healthy.'}
@@ -952,7 +952,7 @@ export function LayoutShell({
               onClick={onToggleTheme}
               title="Toggle light/dark theme (D)"
               aria-label="Toggle light/dark theme"
-              className="p-1.5 sm:p-2 rounded-lg text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-[#B8B1AA] dark:hover:bg-[#23201E] dark:hover:text-[#F4F1EE] transition-colors"
+              className="p-1.5 sm:p-2 rounded-lg text-[#806E70] hover:bg-[#F4E9E7] hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:bg-[#382B32] dark:hover:text-[#F4EDEF] transition-colors"
             >
               {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -967,32 +967,32 @@ export function LayoutShell({
                 }}
                 aria-expanded={profileOpen}
                 aria-haspopup="menu"
-                className="flex items-center gap-2 p-0.5 sm:pl-1.5 sm:pr-2.5 sm:py-1 rounded-full bg-[#F8F7F4] hover:bg-[#F1EEE7] dark:bg-[#221F1D] dark:hover:bg-[#2A2624] border border-[#EAE6DF] dark:border-[#342F2D] transition-colors"
+                className="flex items-center gap-2 p-0.5 sm:pl-1.5 sm:pr-2.5 sm:py-1 rounded-full bg-[#F4E9E7] hover:bg-[#E8D1D1]/70 dark:bg-[#382B32] dark:hover:bg-[#49323C] border border-[#E8DCD8] dark:border-[#493740] transition-colors"
               >
-                <span className="h-7 w-7 rounded-full bg-[#6B1D2F] text-[#FAF5EC] text-[11px] font-display font-semibold flex items-center justify-center shrink-0">
+                <span className="h-7 w-7 rounded-full bg-[#9A5C6B] text-white dark:bg-[#D49AA8] dark:text-[#211B1E] text-[11px] font-display font-semibold flex items-center justify-center shrink-0">
                   {profileInitial}
                 </span>
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-stone-900 dark:text-[#F4F1EE] whitespace-nowrap">
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-[#403536] dark:text-[#F4EDEF] whitespace-nowrap">
                   <span>{profileName}</span>
-                  <span className="text-stone-400" aria-hidden="true">
+                  <span className="text-[#C99A9B] dark:text-[#B98291]" aria-hidden="true">
                     •
                   </span>
-                  <span className="text-stone-600 dark:text-[#A8A29E]">Owner</span>
+                  <span className="text-[#806E70] dark:text-[#C2AEB5]">Owner</span>
                 </span>
-                <ChevronDown className="h-3.5 w-3.5 text-stone-400 hidden sm:block shrink-0" />
+                <ChevronDown className="h-3.5 w-3.5 text-[#806E70] dark:text-[#C2AEB5] hidden sm:block shrink-0" />
               </button>
 
               {profileOpen && (
                 <div
                   role="menu"
                   aria-label="Owner menu"
-                  className="absolute right-0 mt-2 w-56 rounded-xl bg-white dark:bg-[#1C1A19] border border-[#EAE6DF] dark:border-[#2E2A27] shadow-[0_8px_24px_rgba(24,20,16,0.08)] p-1.5 z-40"
+                  className="absolute right-0 mt-2 w-56 rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] shadow-[0_8px_24px_rgba(64,53,54,0.09)] dark:shadow-[0_8px_24px_rgba(15,10,13,0.35)] p-1.5 z-40"
                 >
-                  <div className="px-2.5 py-2 mb-1 border-b border-[#EAE6DF] dark:border-[#2A2624]">
-                    <div className="text-xs font-display font-semibold text-stone-900 dark:text-[#F4F1EE] truncate">
+                  <div className="px-2.5 py-2 mb-1 border-b border-[#E8DCD8] dark:border-[#493740]">
+                    <div className="text-xs font-display font-semibold text-[#403536] dark:text-[#F4EDEF] truncate">
                       {profileName} • Owner
                     </div>
-                    <div className="text-[11px] text-stone-500 dark:text-[#A19B95] truncate">
+                    <div className="text-[11px] text-[#806E70] dark:text-[#C2AEB5] truncate">
                       {profileEmail}
                     </div>
                   </div>
@@ -1003,9 +1003,9 @@ export function LayoutShell({
                       onNavigate('settings');
                       setProfileOpen(false);
                     }}
-                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-stone-700 dark:text-[#D5CEC7] hover:bg-[#F8F7F4] dark:hover:bg-[#262321] transition-colors"
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#403536] dark:text-[#F4EDEF] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] transition-colors"
                   >
-                    <Settings className="h-3.5 w-3.5 text-stone-500 dark:text-[#A19B95]" />
+                    <Settings className="h-3.5 w-3.5 text-[#806E70] dark:text-[#C2AEB5]" />
                     <span>Settings</span>
                   </button>
                   <button
@@ -1015,7 +1015,7 @@ export function LayoutShell({
                       setProfileOpen(false);
                       onLogout();
                     }}
-                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-red-700 dark:text-[#FCA5A5] hover:bg-red-50 dark:hover:bg-[#2D1517] transition-colors"
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#A64F59] dark:text-[#E59AA2] hover:bg-[#FBF1F2] dark:hover:bg-[#3B2329] transition-colors"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                     <span>Logout</span>
@@ -1028,9 +1028,9 @@ export function LayoutShell({
 
         {/* Mobile Quick-Search Bar */}
         {mobileSearchOpen && (
-          <div className="md:hidden bg-white dark:bg-[#171514] border-b border-stone-200 dark:border-[#292524] px-3.5 py-2.5 space-y-2 z-20 shadow-sm">
+          <div className="md:hidden bg-white dark:bg-[#292126] border-b border-[#E8DCD8] dark:border-[#493740] px-3.5 py-2.5 space-y-2 z-20 shadow-sm">
             <div className="relative flex items-center gap-2">
-              <Search className="h-3.5 w-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="h-3.5 w-3.5 text-[#806E70] dark:text-[#C2AEB5] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 ref={mobileSearchInputRef}
                 type="search"
@@ -1038,7 +1038,7 @@ export function LayoutShell({
                 onChange={(e) => setQuickSearch(e.target.value)}
                 placeholder="Search pages, clients, appointments..."
                 aria-label="Mobile quick search"
-                className="w-full min-h-[40px] pl-8 pr-3 py-2 text-xs rounded-lg bg-[#FAF9F6] dark:bg-[#1D1B1A] border border-stone-200 dark:border-[#342F2D] text-stone-900 dark:text-[#F5F5F4]"
+                className="w-full min-h-[40px] pl-8 pr-3 py-2 text-xs rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF]"
               />
               <button
                 type="button"
@@ -1046,7 +1046,7 @@ export function LayoutShell({
                   setMobileSearchOpen(false);
                   setQuickSearch('');
                 }}
-                className="p-2 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-stone-500 hover:bg-stone-100 dark:hover:bg-[#23201E]"
+                className="p-2 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#806E70] hover:bg-[#F4E9E7] dark:text-[#C2AEB5] dark:hover:bg-[#382B32]"
                 aria-label="Close mobile search"
               >
                 <X className="h-4 w-4" />
@@ -1054,7 +1054,7 @@ export function LayoutShell({
             </div>
             <div className="max-h-56 overflow-y-auto space-y-1 text-xs">
               {!hasAnySearchResults ? (
-                <div className="py-3 text-center text-stone-500">No matches for &ldquo;{quickSearch}&rdquo;</div>
+                <div className="py-3 text-center text-[#806E70] dark:text-[#C2AEB5]">No matches for &ldquo;{quickSearch}&rdquo;</div>
               ) : (
                 <>
                   {quickSearchResults.routes.map((r) => (
@@ -1062,10 +1062,10 @@ export function LayoutShell({
                       key={`mob-r-${r.id}`}
                       type="button"
                       onClick={() => handleJump(r.id)}
-                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321]"
+                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                     >
-                      <span className="font-medium">{r.label}</span>
-                      <span className="text-[11px] text-stone-400">{r.hint}</span>
+                      <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">{r.label}</span>
+                      <span className="text-[11px] text-[#806E70] dark:text-[#C2AEB5]">{r.hint}</span>
                     </button>
                   ))}
                   {quickSearchResults.appointments.map((apt) => (
@@ -1073,10 +1073,10 @@ export function LayoutShell({
                       key={`mob-a-${apt.id}`}
                       type="button"
                       onClick={() => handleJump('appointments', apt.code)}
-                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321]"
+                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                     >
-                      <span className="truncate mr-2">{apt.code} · {apt.clientName}</span>
-                      <span className="text-[11px] text-stone-400 shrink-0">{apt.stylist}</span>
+                      <span className="truncate mr-2 text-[#403536] dark:text-[#F4EDEF]">{apt.code} · {apt.clientName}</span>
+                      <span className="text-[11px] text-[#806E70] dark:text-[#C2AEB5] shrink-0">{apt.stylist}</span>
                     </button>
                   ))}
                   {quickSearchResults.clients.map((cli) => (
@@ -1084,10 +1084,10 @@ export function LayoutShell({
                       key={`mob-c-${cli.id}`}
                       type="button"
                       onClick={() => handleJump('clients', cli.name)}
-                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321]"
+                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                     >
-                      <span className="truncate mr-2">{cli.name}</span>
-                      <span className="font-mono-tabular text-[11px] text-stone-400 shrink-0">{cli.mobile}</span>
+                      <span className="truncate mr-2 text-[#403536] dark:text-[#F4EDEF]">{cli.name}</span>
+                      <span className="font-mono-tabular text-[11px] text-[#806E70] dark:text-[#C2AEB5] shrink-0">{cli.mobile}</span>
                     </button>
                   ))}
                   {quickSearchResults.services.map((srv) => (
@@ -1095,10 +1095,10 @@ export function LayoutShell({
                       key={`mob-s-${srv.id}`}
                       type="button"
                       onClick={() => handleJump('services', srv.name)}
-                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321]"
+                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                     >
-                      <span className="truncate mr-2">{srv.name}</span>
-                      <span className="font-mono-tabular text-[11px] text-stone-400 shrink-0">₹{srv.price.toLocaleString('en-IN')}</span>
+                      <span className="truncate mr-2 text-[#403536] dark:text-[#F4EDEF]">{srv.name}</span>
+                      <span className="font-mono-tabular text-[11px] text-[#806E70] dark:text-[#C2AEB5] shrink-0">₹{srv.price.toLocaleString('en-IN')}</span>
                     </button>
                   ))}
                   {quickSearchResults.staff.map((st) => (
@@ -1106,10 +1106,10 @@ export function LayoutShell({
                       key={`mob-st-${st.id}`}
                       type="button"
                       onClick={() => handleJump('staff', st.name)}
-                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321]"
+                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                     >
-                      <span className="truncate mr-2">{st.name}</span>
-                      <span className="text-[11px] text-stone-400 shrink-0">{st.roleTitle}</span>
+                      <span className="truncate mr-2 text-[#403536] dark:text-[#F4EDEF]">{st.name}</span>
+                      <span className="text-[11px] text-[#806E70] dark:text-[#C2AEB5] shrink-0">{st.roleTitle}</span>
                     </button>
                   ))}
                   {quickSearchResults.inventory.map((inv) => (
@@ -1117,10 +1117,10 @@ export function LayoutShell({
                       key={`mob-inv-${inv.id}`}
                       type="button"
                       onClick={() => handleJump('inventory', inv.name)}
-                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-stone-100 dark:hover:bg-[#262321]"
+                      className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
                     >
-                      <span className="truncate mr-2">{inv.name}</span>
-                      <span className="text-[11px] text-stone-400 shrink-0">{inv.inStock} {inv.unit}</span>
+                      <span className="truncate mr-2 text-[#403536] dark:text-[#F4EDEF]">{inv.name}</span>
+                      <span className="text-[11px] text-[#806E70] dark:text-[#C2AEB5] shrink-0">{inv.inStock} {inv.unit}</span>
                     </button>
                   ))}
                 </>
@@ -1137,8 +1137,8 @@ export function LayoutShell({
 
       {/* G-chord HUD feedback */}
       {pendingChordG && (
-        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 px-3.5 py-2 rounded-lg bg-stone-900 text-white dark:bg-[#F4F1EE] dark:text-stone-900 shadow-lg text-xs font-medium flex items-center gap-2">
-          <kbd className="px-1.5 py-0.5 rounded bg-white/15 dark:bg-black/10 font-mono-tabular">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 px-3.5 py-2 rounded-lg bg-[#403536] text-[#FAF5F3] dark:bg-[#382B32] dark:text-[#F4EDEF] dark:border dark:border-[#493740] shadow-lg text-xs font-medium flex items-center gap-2">
+          <kbd className="px-1.5 py-0.5 rounded bg-white/15 dark:bg-[#211B1E]/60 font-mono-tabular">
             G
           </kbd>
           <span>then press destination key (D, A, C, R, V, T...)</span>
@@ -1150,9 +1150,9 @@ export function LayoutShell({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 px-4 py-2.5 rounded-xl bg-stone-900 text-[#FAF9F6] dark:bg-[#23201E] dark:border dark:border-[#3A3532] shadow-xl text-xs font-medium flex items-center gap-2.5 sm:max-w-sm"
+          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-50 px-4 py-2.5 rounded-xl bg-[#403536] text-[#FAF5F3] dark:bg-[#382B32] dark:text-[#F4EDEF] dark:border dark:border-[#493740] shadow-xl text-xs font-medium flex items-center gap-2.5 sm:max-w-sm"
         >
-          <span className="h-2 w-2 rounded-full bg-[#D9B679] shrink-0" />
+          <span className="h-2 w-2 rounded-full bg-[#D49AA8] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}

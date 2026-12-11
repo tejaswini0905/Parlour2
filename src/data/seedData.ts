@@ -193,7 +193,7 @@ export const INITIAL_ROLES: RoleDefinition[] = [
     description: 'Runs the parlour day to day. Everything except setup and access control.',
     membersCount: 0,
     permissionsCount: 34,
-    colorHex: '#78716C',
+    colorHex: '#806E70',
     permissions: [
       'dashboard.view',
       'appointments.read',
@@ -214,7 +214,7 @@ export const INITIAL_ROLES: RoleDefinition[] = [
     description: 'Stylists and therapists: their own work only.',
     membersCount: 6,
     permissionsCount: 6,
-    colorHex: '#15803D',
+    colorHex: '#527B60',
     permissions: [
       'appointments.view_own',
       'appointments.complete_own',
@@ -230,7 +230,7 @@ export const INITIAL_ROLES: RoleDefinition[] = [
     description: 'Registers clients, makes bills, and looks up services, staff and stock.',
     membersCount: 1,
     permissionsCount: 12,
-    colorHex: '#2563EB',
+    colorHex: '#54758C',
     permissions: [
       'appointments.read',
       'appointments.write',
@@ -249,7 +249,7 @@ export const INITIAL_ROLES: RoleDefinition[] = [
     membersCount: 3,
     permissionsCount: 46,
     isSystem: true,
-    colorHex: '#B45309',
+    colorHex: '#9A5C6B',
     permissions: [
       'All 46 system permissions (immutable System Administrator bundle)',
       'salon_setup.manage',
