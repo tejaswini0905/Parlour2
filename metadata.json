@@ -1,0 +1,8 @@
+{
+  "name": "Remix The Glaamm Room — Salon Operations Portal",
+  "description": "Operations workspace for The Glaamm Room covering dashboard analytics, appointments, client CRM, WhatsApp reminders, service catalog, and staff management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
