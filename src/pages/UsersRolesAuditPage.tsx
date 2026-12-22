@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { AuditLogEntry, RoleDefinition, RouteId, StaffMember, UserAccount } from '../types';
+import { ALL_PERMISSION_KEYS, PERMISSION_GROUPS } from '../data/seedData';
 
 function getUserInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -34,39 +35,39 @@ function getRoleBadgeStyle(roleName: string): { label: string; classes: string; 
     return {
       label: 'Admin',
       classes:
-        'bg-[#9A5C6B]/10 text-[#9A5C6B] border-[#9A5C6B]/25 dark:bg-[#D49AA8]/15 dark:text-[#D49AA8] dark:border-[#D49AA8]/30',
-      dot: 'bg-[#9A5C6B] dark:bg-[#D49AA8]',
+        'bg-[#852C49]/10 text-[#852C49] border-[#852C49]/25 dark:bg-[#D49AA8]/15 dark:text-[#D49AA8] dark:border-[#D49AA8]/30',
+      dot: 'bg-[#852C49] dark:bg-[#D49AA8]',
     };
   }
   if (lower.includes('manager')) {
     return {
       label: 'Manager',
       classes:
-        'bg-[#FCF6EC] text-[#A16B32] border-[#EAD4B8] dark:bg-[#362A20] dark:text-[#E3B36F] dark:border-[#564331]',
-      dot: 'bg-[#FCF6EC]0',
+        'bg-[#F8EBD9] text-[#A47739] border-[#E5CEAD] dark:bg-[#362A20] dark:text-[#E3B36F] dark:border-[#564331]',
+      dot: 'bg-[#A47739]',
     };
   }
   if (lower.includes('reception')) {
     return {
       label: 'Receptionist',
       classes:
-        'bg-[#EFF5F8] text-[#54758C] border-[#C8DAE6] dark:bg-[#212E37] dark:text-[#94BBD4] dark:border-[#354A59]',
-      dot: 'bg-[#EFF5F8]0',
+        'bg-[#EAF1F5] text-[#4D6C82] border-[#C5D5E0] dark:bg-[#212E37] dark:text-[#94BBD4] dark:border-[#354A59]',
+      dot: 'bg-[#4D6C82]',
     };
   }
   if (lower.includes('staff') || lower.includes('stylist')) {
     return {
       label: 'Stylist',
       classes:
-        'bg-[#EDF4EF] text-[#527B60] border-[#C6DCCD] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]',
-      dot: 'bg-[#EDF4EF]0',
+        'bg-[#E6EEE7] text-[#53765F] border-[#C4D9C8] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]',
+      dot: 'bg-[#53765F]',
     };
   }
   return {
     label: roleName,
     classes:
-      'bg-[#F4E9E7] text-[#403536] border-[#E8DCD8] dark:bg-[#382B32] dark:text-[#F4EDEF] dark:border-[#493740]',
-    dot: 'bg-[#FAF5F3]0',
+      'bg-[#F8F0ED] text-[#35272D] border-[#EADFDA] dark:bg-[#382B32] dark:text-[#F4EDEF] dark:border-[#493740]',
+    dot: 'bg-[#786A70]',
   };
 }
 
@@ -142,17 +143,17 @@ export function UsersPage({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
+            <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#35272D] dark:text-[#F4EDEF]">
               Users
             </h1>
             <span
               title="Every workspace login maps to a role bundle defined in Roles."
-              className="text-[#806E70] hover:text-[#806E70] dark:text-[#C2AEB5] cursor-help"
+              className="text-[#786A70] hover:text-[#35272D] dark:text-[#C2AEB5] cursor-help"
             >
               <Info className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
+          <p className="mt-1 text-sm text-[#786A70] dark:text-[#C2AEB5]">
             The people in your workspace, their permission bundles, and live account status.
           </p>
         </div>
@@ -163,8 +164,8 @@ export function UsersPage({
             onClick={() => setShowAuditCols((v) => !v)}
             className={`min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors ${
               showAuditCols
-                ? 'border-[#9A5C6B]/30 bg-[#9A5C6B]/5 text-[#9A5C6B] dark:border-[#D49AA8]/40 dark:bg-[#D49AA8]/10 dark:text-[#D49AA8]'
-                : 'border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#C2AEB5] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]'
+                ? 'border-[#852C49]/30 bg-[#852C49]/5 text-[#852C49] dark:border-[#D49AA8]/40 dark:bg-[#D49AA8]/10 dark:text-[#D49AA8]'
+                : 'border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#35272D] dark:text-[#C2AEB5] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32]'
             }`}
           >
             <Columns3 className="h-3.5 w-3.5" />
@@ -174,7 +175,7 @@ export function UsersPage({
           <button
             type="button"
             onClick={() => setInviteOpen(true)}
-            className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] whitespace-nowrap shadow-xs transition-colors"
+            className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#76263F] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] whitespace-nowrap shadow-xs transition-colors"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>Invite User</span>
@@ -184,55 +185,55 @@ export function UsersPage({
 
       {/* Quick Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 flex items-center justify-between">
+        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-5 flex items-center justify-between">
           <div>
-            <div className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
+            <div className="text-xs font-medium text-[#786A70] dark:text-[#C2AEB5]">
               Total Accounts
             </div>
-            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-[#403536] dark:text-[#F4EDEF]">
+            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-[#35272D] dark:text-[#F4EDEF]">
               {users.length}
             </div>
           </div>
-          <div className="h-10 w-10 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] flex items-center justify-center text-[#806E70] dark:text-[#F4EDEF]">
+          <div className="h-10 w-10 rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] flex items-center justify-center text-[#786A70] dark:text-[#F4EDEF]">
             <UsersIcon className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 flex items-center justify-between">
+        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-5 flex items-center justify-between">
           <div>
-            <div className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
+            <div className="text-xs font-medium text-[#786A70] dark:text-[#C2AEB5]">
               Active Logins
             </div>
-            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-[#527B60] dark:text-[#91C49D]">
+            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-[#53765F] dark:text-[#91C49D]">
               {activeCount}
             </div>
           </div>
-          <div className="h-10 w-10 rounded-lg bg-[#EDF4EF] dark:bg-[#223228] flex items-center justify-center text-[#527B60] dark:text-[#91C49D]">
+          <div className="h-10 w-10 rounded-lg bg-[#E6EEE7] dark:bg-[#223228] flex items-center justify-center text-[#53765F] dark:text-[#91C49D]">
             <CheckCircle2 className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 flex items-center justify-between">
+        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-5 flex items-center justify-between">
           <div>
-            <div className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
+            <div className="text-xs font-medium text-[#786A70] dark:text-[#C2AEB5]">
               Administrators
             </div>
-            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-[#9A5C6B] dark:text-[#D49AA8]">
+            <div className="mt-1 text-2xl font-display font-semibold tabular-nums text-[#852C49] dark:text-[#D49AA8]">
               {adminCount}
             </div>
           </div>
-          <div className="h-10 w-10 rounded-lg bg-[#9A5C6B]/10 dark:bg-[#D49AA8]/15 flex items-center justify-center text-[#9A5C6B] dark:text-[#D49AA8]">
+          <div className="h-10 w-10 rounded-lg bg-[#852C49]/10 dark:bg-[#D49AA8]/15 flex items-center justify-center text-[#852C49] dark:text-[#D49AA8]">
             <ShieldCheck className="h-5 w-5" />
           </div>
         </div>
       </div>
 
       {/* Directory Table */}
-      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] overflow-hidden">
+      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] overflow-hidden">
         <div className="max-h-[560px] overflow-y-auto overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#F4E9E7] dark:bg-[#382B32] border-b border-[#E8DCD8] dark:border-[#493740] text-xs font-semibold text-[#806E70] dark:text-[#C2AEB5]">
+              <tr className="bg-[#F8F0ED] dark:bg-[#382B32] border-b border-[#EADFDA] dark:border-[#493740] text-xs font-semibold text-[#786A70] dark:text-[#C2AEB5]">
                 <th className="py-3 px-4 w-14 whitespace-nowrap">Action</th>
                 <th className="py-3 px-4 whitespace-nowrap">User</th>
                 <th className="py-3 px-4 whitespace-nowrap">Email</th>
@@ -247,7 +248,7 @@ export function UsersPage({
                   </>
                 )}
               </tr>
-              <tr className="bg-[#FAF5F3] dark:bg-[#2D2429] border-b border-[#E8DCD8] dark:border-[#493740]">
+              <tr className="bg-[#FAF3F0] dark:bg-[#2D2429] border-b border-[#EADFDA] dark:border-[#493740]">
                 <th className="py-2 px-4" />
                 <th className="py-2 px-4">
                   <input
@@ -259,7 +260,7 @@ export function UsersPage({
                     }}
                     placeholder="Filter name..."
                     aria-label="Filter by name"
-                    className="w-40 px-2.5 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#9A5C6B]"
+                    className="w-40 px-2.5 py-1 text-xs font-normal rounded-md border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#852C49]"
                   />
                 </th>
                 <th className="py-2 px-4">
@@ -272,7 +273,7 @@ export function UsersPage({
                     }}
                     placeholder="Filter email..."
                     aria-label="Filter by email"
-                    className="w-44 px-2.5 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#9A5C6B]"
+                    className="w-44 px-2.5 py-1 text-xs font-normal rounded-md border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#852C49]"
                   />
                 </th>
                 <th className="py-2 px-4">
@@ -285,7 +286,7 @@ export function UsersPage({
                     }}
                     placeholder="Role..."
                     aria-label="Filter by role"
-                    className="w-28 px-2.5 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#9A5C6B]"
+                    className="w-28 px-2.5 py-1 text-xs font-normal rounded-md border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#852C49]"
                   />
                 </th>
                 <th className="py-2 px-4">
@@ -296,7 +297,7 @@ export function UsersPage({
                       setPage(1);
                     }}
                     aria-label="Filter by status"
-                    className="px-2.5 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#9A5C6B]"
+                    className="px-2.5 py-1 text-xs font-normal rounded-md border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429] focus:outline-none focus:border-[#852C49]"
                   >
                     <option value="All">All</option>
                     <option value="Active">Active</option>
@@ -306,17 +307,17 @@ export function UsersPage({
                 {showAuditCols && <th colSpan={4} />}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
+            <tbody className="divide-y divide-[#EADFDA] dark:divide-[#493740]">
               {paginatedUsers.length === 0 ? (
                 <tr>
                   <td
                     colSpan={showAuditCols ? 9 : 5}
                     className="py-12 px-6 text-center"
                   >
-                    <p className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                    <p className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                       No user accounts match the current filters
                     </p>
-                    <p className="mt-1 text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                    <p className="mt-1 text-xs text-[#786A70] dark:text-[#C2AEB5]">
                       Reset column filters or invite a new workspace member.
                     </p>
                     <div className="mt-3 flex items-center justify-center gap-2">
@@ -329,14 +330,14 @@ export function UsersPage({
                           setStatusFilter('All');
                           setPage(1);
                         }}
-                        className="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
+                        className="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                       >
                         Reset filters
                       </button>
                       <button
                         type="button"
                         onClick={() => setInviteOpen(true)}
-                        className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
+                        className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
                       >
                         + Invite User
                       </button>
@@ -351,13 +352,13 @@ export function UsersPage({
                     <tr
                       key={u.id}
                       onClick={() => onViewUserDetails(u.id)}
-                      className="cursor-pointer hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] transition-colors"
+                      className="cursor-pointer hover:bg-[#FBF3F1] dark:hover:bg-[#382B32] transition-colors"
                     >
                       <td className="py-3 px-4" onClick={(e) => e.stopPropagation()}>
                         <button
                           type="button"
                           onClick={() => setEditingUser(u)}
-                          className="p-1.5 rounded-lg text-[#806E70] hover:text-[#403536] hover:bg-[#F4E9E7] dark:text-[#C2AEB5] dark:hover:bg-[#382B32]"
+                          className="p-1.5 rounded-lg text-[#786A70] hover:text-[#35272D] hover:bg-[#F5E9E7] dark:text-[#C2AEB5] dark:hover:bg-[#382B32]"
                           aria-label={`Manage ${u.name}`}
                         >
                           <MoreHorizontal className="h-4 w-4" />
@@ -365,26 +366,26 @@ export function UsersPage({
                       </td>
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-3">
-                          <span className="h-8 w-8 rounded-full bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center text-xs font-semibold text-[#403536] dark:text-[#F4EDEF] shrink-0">
+                          <span className="h-8 w-8 rounded-full bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740] flex items-center justify-center text-xs font-semibold text-[#35272D] dark:text-[#F4EDEF] shrink-0">
                             {getUserInitials(u.name)}
                           </span>
                           <div className="min-w-0">
                             <button
                               type="button"
                               onClick={() => onViewUserDetails(u.id)}
-                              className="font-medium text-[#403536] dark:text-[#F4EDEF] text-left hover:text-[#9A5C6B] dark:hover:text-[#D49AA8] hover:underline truncate block"
+                              className="font-medium text-[#35272D] dark:text-[#F4EDEF] text-left hover:text-[#852C49] dark:hover:text-[#D49AA8] hover:underline truncate block"
                             >
                               {u.name}
                             </button>
                             {u.linkedStaffName && (
-                              <span className="text-[11px] text-[#806E70] dark:text-[#C2AEB5]">
+                              <span className="text-[11px] text-[#786A70] dark:text-[#C2AEB5]">
                                 Linked staff profile
                               </span>
                             )}
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                      <td className="py-3 px-4 text-xs text-[#786A70] dark:text-[#C2AEB5]">
                         {u.email}
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
@@ -409,8 +410,8 @@ export function UsersPage({
                             }
                             className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-150 ${
                               isActive
-                                ? 'bg-[#527B60] dark:bg-[#91C49D] dark:bg-[#EDF4EF]0'
-                                : 'bg-[#D9C6C2] dark:bg-[#493740]'
+                                ? 'bg-[#53765F] dark:bg-[#91C49D]'
+                                : 'bg-[#DCCBC8] dark:bg-[#493740]'
                             }`}
                           >
                             <span
@@ -422,8 +423,8 @@ export function UsersPage({
                           <span
                             className={`text-xs font-medium ${
                               isActive
-                                ? 'text-[#527B60] dark:text-[#91C49D]'
-                                : 'text-[#806E70] dark:text-[#C2AEB5]'
+                                ? 'text-[#53765F] dark:text-[#91C49D]'
+                                : 'text-[#786A70] dark:text-[#C2AEB5]'
                             }`}
                           >
                             {u.status}
@@ -432,14 +433,14 @@ export function UsersPage({
                       </td>
                       {showAuditCols && (
                         <>
-                          <td className="py-3 px-4 font-mono-tabular text-xs text-[#806E70]">
+                          <td className="py-3 px-4 font-mono-tabular text-xs text-[#786A70]">
                             {u.createdAt}
                           </td>
-                          <td className="py-3 px-4 font-mono-tabular text-xs text-[#806E70]">
+                          <td className="py-3 px-4 font-mono-tabular text-xs text-[#786A70]">
                             {u.updatedAt}
                           </td>
-                          <td className="py-3 px-4 text-xs text-[#806E70]">{u.createdBy}</td>
-                          <td className="py-3 px-4 text-xs text-[#806E70]">{u.updatedBy}</td>
+                          <td className="py-3 px-4 text-xs text-[#786A70]">{u.createdBy}</td>
+                          <td className="py-3 px-4 text-xs text-[#786A70]">{u.updatedBy}</td>
                         </>
                       )}
                     </tr>
@@ -449,7 +450,7 @@ export function UsersPage({
             </tbody>
           </table>
         </div>
-        <div className="px-4 py-3 border-t border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-3 text-xs text-[#806E70] dark:text-[#C2AEB5]">
+        <div className="px-4 py-3 border-t border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-3 text-xs text-[#786A70] dark:text-[#C2AEB5]">
           <div className="tabular-nums">
             Showing {filtered.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}–
             {Math.min(currentPage * pageSize, filtered.length)} of {filtered.length}
@@ -463,7 +464,7 @@ export function UsersPage({
                   setPageSize(Number(e.target.value));
                   setPage(1);
                 }}
-                className="px-2 py-1 rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] tabular-nums"
+                className="px-2 py-1 rounded-md border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429] tabular-nums"
               >
                 <option value={10}>10</option>
                 <option value={25}>25</option>
@@ -476,7 +477,7 @@ export function UsersPage({
                   type="button"
                   disabled={currentPage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="p-1 rounded border border-[#E8DCD8] dark:border-[#493740] disabled:opacity-40"
+                  className="p-1 rounded border border-[#EADFDA] dark:border-[#493740] disabled:opacity-40"
                   aria-label="Previous page"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
@@ -488,7 +489,7 @@ export function UsersPage({
                   type="button"
                   disabled={currentPage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="p-1 rounded border border-[#E8DCD8] dark:border-[#493740] disabled:opacity-40"
+                  className="p-1 rounded border border-[#EADFDA] dark:border-[#493740] disabled:opacity-40"
                   aria-label="Next page"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -508,19 +509,19 @@ export function UsersPage({
         >
           <form
             onSubmit={handleInviteSubmit}
-            className="w-[95vw] sm:w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4 shadow-xl"
+            className="w-[95vw] sm:w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-4 shadow-xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+              <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                 Invite User
               </h2>
               <button type="button" onClick={() => setInviteOpen(false)} aria-label="Close">
-                <X className="h-4 w-4 text-[#806E70]" />
+                <X className="h-4 w-4 text-[#786A70]" />
               </button>
             </div>
             <div className="space-y-3 text-sm">
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                   Full name *
                 </label>
                 <input
@@ -528,11 +529,11 @@ export function UsersPage({
                   required
                   value={invName}
                   onChange={(e) => setInvName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                   Email *
                 </label>
                 <input
@@ -540,17 +541,17 @@ export function UsersPage({
                   required
                   value={invEmail}
                   onChange={(e) => setInvEmail(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                   Role
                 </label>
                 <select
                   value={invRole}
                   onChange={(e) => setInvRole(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                 >
                   {roles.map((r) => (
                     <option key={r.id} value={r.name}>
@@ -564,13 +565,13 @@ export function UsersPage({
               <button
                 type="button"
                 onClick={() => setInviteOpen(false)}
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740]"
+                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg border border-[#EADFDA] dark:border-[#493740]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
+                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Send invite
               </button>
@@ -586,18 +587,18 @@ export function UsersPage({
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#211B1E]/60 backdrop-blur-xs"
         >
-          <div className="w-[95vw] sm:w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4 shadow-xl">
+          <div className="w-[95vw] sm:w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+              <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                 {editingUser.name}
               </h2>
               <button type="button" onClick={() => setEditingUser(null)} aria-label="Close">
-                <X className="h-4 w-4 text-[#806E70]" />
+                <X className="h-4 w-4 text-[#786A70]" />
               </button>
             </div>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                <label className="block font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                   Assigned role
                 </label>
                 <select
@@ -606,7 +607,7 @@ export function UsersPage({
                     onUpdateUser(editingUser.id, { role: e.target.value });
                     setEditingUser({ ...editingUser, role: e.target.value });
                   }}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                 >
                   {roles.map((r) => (
                     <option key={r.id} value={r.name}>
@@ -617,7 +618,7 @@ export function UsersPage({
               </div>
 
               <div>
-                <label className="block font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                <label className="block font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                   Account status
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -631,8 +632,8 @@ export function UsersPage({
                       }}
                       className={`py-2 rounded-lg border font-medium transition-colors ${
                         editingUser.status === st
-                          ? 'bg-[#9A5C6B] text-white border-[#9A5C6B] dark:bg-[#D49AA8] dark:text-[#211B1E] dark:border-[#D49AA8]'
-                          : 'border-[#E8DCD8] dark:border-[#493740] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]'
+                          ? 'bg-[#852C49] text-white border-[#852C49] dark:bg-[#D49AA8] dark:text-[#211B1E] dark:border-[#D49AA8]'
+                          : 'border-[#EADFDA] dark:border-[#493740] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32]'
                       }`}
                     >
                       {st}
@@ -648,14 +649,14 @@ export function UsersPage({
                   onViewUserDetails(editingUser.id);
                   setEditingUser(null);
                 }}
-                className="min-h-[42px] sm:min-h-0 px-3 py-2 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
+                className="min-h-[42px] sm:min-h-0 px-3 py-2 text-xs font-medium rounded-lg border border-[#EADFDA] dark:border-[#493740] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32]"
               >
                 Open Details
               </button>
               <button
                 type="button"
                 onClick={() => setEditingUser(null)}
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
+                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Done
               </button>
@@ -721,12 +722,12 @@ export function UserDetailPage({
           <button
             type="button"
             onClick={onBack}
-            className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
+            className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Users</span>
           </button>
-          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
+          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#35272D] dark:text-[#F4EDEF]">
             {user.name}
           </h1>
         </div>
@@ -736,7 +737,7 @@ export function UserDetailPage({
             aria-label="Change assigned role"
             value={user.role}
             onChange={(e) => onUpdateUser(user.id, { role: e.target.value })}
-            className="min-h-[40px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
+            className="min-h-[40px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
           >
             {roles.map((r) => (
               <option key={r.id} value={r.name}>
@@ -752,7 +753,7 @@ export function UserDetailPage({
                 status: user.status === 'Active' ? 'Inactive' : 'Active',
               })
             }
-            className="min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
+            className="min-h-[40px] sm:min-h-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32]"
           >
             {user.status === 'Active' ? 'Deactivate' : 'Activate'}
           </button>
@@ -760,22 +761,22 @@ export function UserDetailPage({
       </div>
 
       {/* Primary Identity & Role Card */}
-      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-6">
-        <div className="flex flex-wrap items-center gap-4 pb-5 border-b border-[#E8DCD8] dark:border-[#493740]">
-          <div className="h-14 w-14 rounded-full bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center font-display text-lg font-semibold text-[#403536] dark:text-[#F4EDEF]">
+      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-6">
+        <div className="flex flex-wrap items-center gap-4 pb-5 border-b border-[#EADFDA] dark:border-[#493740]">
+          <div className="h-14 w-14 rounded-full bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740] flex items-center justify-center font-display text-lg font-semibold text-[#35272D] dark:text-[#F4EDEF]">
             {initials}
           </div>
           <div>
-            <h2 className="text-lg font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+            <h2 className="text-lg font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
               {user.name}
             </h2>
-            <p className="text-sm text-[#806E70] dark:text-[#C2AEB5]">{user.email}</p>
+            <p className="text-sm text-[#786A70] dark:text-[#C2AEB5]">{user.email}</p>
           </div>
         </div>
 
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
           <div>
-            <dt className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">Role</dt>
+            <dt className="text-xs font-medium text-[#786A70] dark:text-[#C2AEB5]">Role</dt>
             <dd className="mt-1.5">
               <span
                 className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-full border ${roleBadge.classes}`}
@@ -786,13 +787,13 @@ export function UserDetailPage({
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">Status</dt>
+            <dt className="text-xs font-medium text-[#786A70] dark:text-[#C2AEB5]">Status</dt>
             <dd className="mt-1.5">
               <span
                 className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide uppercase rounded-full border ${
                   user.status === 'Active'
-                    ? 'bg-[#EDF4EF] text-[#527B60] border-[#C6DCCD] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]'
-                    : 'bg-[#F4E9E7] text-[#806E70] border-[#E8DCD8] dark:bg-[#382B32] dark:text-[#C2AEB5] dark:border-[#493740]'
+                    ? 'bg-[#E6EEE7] text-[#53765F] border-[#C4D9C8] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]'
+                    : 'bg-[#F8F0ED] text-[#786A70] border-[#EADFDA] dark:bg-[#382B32] dark:text-[#C2AEB5] dark:border-[#493740]'
                 }`}
               >
                 {user.status.toUpperCase()}
@@ -800,9 +801,9 @@ export function UserDetailPage({
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">Joined</dt>
-            <dd className="mt-1.5 text-[#403536] dark:text-[#F4EDEF] flex items-center gap-1.5 tabular-nums">
-              <Calendar className="h-3.5 w-3.5 text-[#806E70]" />
+            <dt className="text-xs font-medium text-[#786A70] dark:text-[#C2AEB5]">Joined</dt>
+            <dd className="mt-1.5 text-[#35272D] dark:text-[#F4EDEF] flex items-center gap-1.5 tabular-nums">
+              <Calendar className="h-3.5 w-3.5 text-[#786A70]" />
               <span>{joinedValue}</span>
             </dd>
           </div>
@@ -811,81 +812,81 @@ export function UserDetailPage({
 
       {/* Contextual Linked Staff + Audit Activity Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4">
+        <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
-              <UserSquare2 className="h-4 w-4 text-[#9A5C6B] dark:text-[#D49AA8]" />
+            <div className="flex items-center gap-2 text-sm font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
+              <UserSquare2 className="h-4 w-4 text-[#852C49] dark:text-[#D49AA8]" />
               <span>Linked Staff Profile</span>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('staff')}
-              className="text-xs font-medium text-[#9A5C6B] dark:text-[#D49AA8] hover:underline"
+              className="text-xs font-medium text-[#852C49] dark:text-[#D49AA8] hover:underline"
             >
               Manage in Staff
             </button>
           </div>
 
           {linkedStaff ? (
-            <div className="rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] p-4 space-y-2.5 text-xs">
+            <div className="rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740] p-4 space-y-2.5 text-xs">
               <div className="flex flex-wrap justify-between gap-2">
-                <span className="text-[#806E70] dark:text-[#C2AEB5]">Specialization</span>
-                <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">
+                <span className="text-[#786A70] dark:text-[#C2AEB5]">Specialization</span>
+                <span className="font-medium text-[#35272D] dark:text-[#F4EDEF]">
                   {linkedStaff.roleTitle}
                 </span>
               </div>
               <div className="flex flex-wrap justify-between gap-2">
-                <span className="text-[#806E70] dark:text-[#C2AEB5]">Shift hours</span>
+                <span className="text-[#786A70] dark:text-[#C2AEB5]">Shift hours</span>
                 <span className="tabular-nums">
                   {linkedStaff.hours} · {linkedStaff.offDay}
                 </span>
               </div>
               <div className="flex flex-wrap justify-between gap-2">
-                <span className="text-[#806E70] dark:text-[#C2AEB5]">Incentive split</span>
+                <span className="text-[#786A70] dark:text-[#C2AEB5]">Incentive split</span>
                 <span className="font-mono-tabular">
                   {linkedStaff.serviceIncentivePct}% services · {linkedStaff.productIncentivePct}% products
                 </span>
               </div>
             </div>
           ) : (
-            <div className="rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-dashed border-[#D9C6C2] dark:border-[#493740] p-4 text-xs text-[#806E70] dark:text-[#C2AEB5]">
+            <div className="rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-dashed border-[#DCCBC8] dark:border-[#493740] p-4 text-xs text-[#786A70] dark:text-[#C2AEB5]">
               Administrative or reception login — not assigned as a bookable salon stylist profile.
             </div>
           )}
         </section>
 
-        <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4">
+        <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
-              <Activity className="h-4 w-4 text-[#9A5C6B] dark:text-[#D49AA8]" />
+            <div className="flex items-center gap-2 text-sm font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
+              <Activity className="h-4 w-4 text-[#852C49] dark:text-[#D49AA8]" />
               <span>Recent Audit Activity</span>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('audit')}
-              className="text-xs font-medium text-[#9A5C6B] dark:text-[#D49AA8] hover:underline"
+              className="text-xs font-medium text-[#852C49] dark:text-[#D49AA8] hover:underline"
             >
               Full Audit Log
             </button>
           </div>
 
           {userLogs.length === 0 ? (
-            <div className="rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-dashed border-[#D9C6C2] dark:border-[#493740] p-4 text-xs text-[#806E70] dark:text-[#C2AEB5]">
+            <div className="rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-dashed border-[#DCCBC8] dark:border-[#493740] p-4 text-xs text-[#786A70] dark:text-[#C2AEB5]">
               No state-changing audit events recorded for {user.name} yet.
             </div>
           ) : (
-            <ul className="divide-y divide-[#E8DCD8] dark:divide-[#493740] text-xs">
+            <ul className="divide-y divide-[#EADFDA] dark:divide-[#493740] text-xs">
               {userLogs.slice(0, 4).map((log) => (
                 <li key={log.id} className="py-2.5 flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="font-medium text-[#403536] dark:text-[#F4EDEF]">
+                    <div className="font-medium text-[#35272D] dark:text-[#F4EDEF]">
                       {log.action}
                     </div>
-                    <div className="text-[#806E70] dark:text-[#C2AEB5] truncate">
+                    <div className="text-[#786A70] dark:text-[#C2AEB5] truncate">
                       {log.summary || `${log.targetType}: ${log.target}`}
                     </div>
                   </div>
-                  <span className="font-mono-tabular text-[11px] text-[#806E70] shrink-0">
+                  <span className="font-mono-tabular text-[11px] text-[#786A70] shrink-0">
                     {log.time}
                   </span>
                 </li>
@@ -899,25 +900,6 @@ export function UserDetailPage({
 }
 
 /* ------------------------- SCREEN 11: ROLES ------------------------- */
-const ALL_PERMISSION_OPTIONS = [
-  'dashboard.view',
-  'appointments.read',
-  'appointments.write',
-  'clients.read',
-  'clients.write',
-  'reminders.send',
-  'services.read',
-  'services.manage',
-  'staff.read_schedule',
-  'staff.view_compensation',
-  'billing.create',
-  'billing.refund',
-  'inventory.read',
-  'inventory.record_used',
-  'inventory.adjust',
-  'audit_log.view',
-];
-
 const MATRIX_CORE_MODULES: { label: string; perm: string }[] = [
   { label: 'Appointments', perm: 'appointments.write' },
   { label: 'Clients', perm: 'clients.write' },
@@ -941,21 +923,61 @@ export function RolesPage({
   onUpdateRole: (id: string, patch: Partial<RoleDefinition>) => void;
 }) {
   const [selectedRole, setSelectedRole] = useState<RoleDefinition | null>(null);
+  const [draftPermissions, setDraftPermissions] = useState<string[]>([]);
+  const [permSearch, setPermSearch] = useState('');
   const [newRoleOpen, setNewRoleOpen] = useState(false);
   const [rName, setRName] = useState('');
   const [rDesc, setRDesc] = useState('');
   const [rPerms, setRPerms] = useState<string[]>(['appointments.read', 'clients.read']);
 
+  const openRoleInspector = (role: RoleDefinition) => {
+    setSelectedRole(role);
+    setDraftPermissions(
+      role.isSystem ? [...ALL_PERMISSION_KEYS] : [...role.permissions]
+    );
+    setPermSearch('');
+  };
+
+  const handleSaveRolePermissions = () => {
+    if (!selectedRole || selectedRole.isSystem) {
+      setSelectedRole(null);
+      return;
+    }
+    const orderedUnique = ALL_PERMISSION_KEYS.filter((k) =>
+      draftPermissions.includes(k)
+    );
+    onUpdateRole(selectedRole.id, {
+      permissions: orderedUnique,
+      permissionsCount: orderedUnique.length,
+    });
+    setSelectedRole(null);
+  };
+
+  const filteredPermissionGroups = useMemo(() => {
+    const q = permSearch.trim().toLowerCase();
+    if (!q) return PERMISSION_GROUPS;
+    return PERMISSION_GROUPS.map((group) => ({
+      ...group,
+      permissions: group.permissions.filter(
+        (p) =>
+          p.key.toLowerCase().includes(q) ||
+          p.label.toLowerCase().includes(q) ||
+          group.module.toLowerCase().includes(q)
+      ),
+    })).filter((g) => g.permissions.length > 0);
+  }, [permSearch]);
+
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!rName.trim()) return;
+    const orderedUnique = ALL_PERMISSION_KEYS.filter((k) => rPerms.includes(k));
     onCreateRole({
       name: rName.trim(),
       description: rDesc.trim() || 'Custom permission bundle.',
       membersCount: 0,
-      permissionsCount: rPerms.length,
-      colorHex: '#9A5C6B',
-      permissions: rPerms,
+      permissionsCount: orderedUnique.length,
+      colorHex: '#852C49',
+      permissions: orderedUnique,
     });
     setNewRoleOpen(false);
     setRName('');
@@ -978,10 +1000,10 @@ export function RolesPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
+          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#35272D] dark:text-[#F4EDEF]">
             Roles &amp; Permissions
           </h1>
-          <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
+          <p className="mt-1 text-sm text-[#786A70] dark:text-[#C2AEB5]">
             Roles are editable permission bundles controlling access across desk, operations, and admin modules.
           </p>
         </div>
@@ -989,7 +1011,7 @@ export function RolesPage({
         <button
           type="button"
           onClick={() => setNewRoleOpen(true)}
-          className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] self-start whitespace-nowrap shadow-xs transition-colors"
+          className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] self-start whitespace-nowrap shadow-xs transition-colors"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>New Role</span>
@@ -1004,19 +1026,19 @@ export function RolesPage({
           return (
             <div
               key={role.id}
-              onClick={() => setSelectedRole(role)}
-              className="group cursor-pointer rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#D9C6C2] dark:hover:border-[#5E4853] transition-colors"
+              onClick={() => openRoleInspector(role)}
+              className="group cursor-pointer rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#DCCBC8] dark:hover:border-[#5E4853] transition-colors"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
-                      className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0 border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                      className="h-8 w-8 rounded-lg flex items-center justify-center shrink-0 border border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32]"
                     >
                       <Shield className="h-4 w-4" style={{ color: role.colorHex }} />
                     </span>
                     <div className="min-w-0">
-                      <h2 className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF] truncate">
+                      <h2 className="text-sm font-display font-semibold text-[#35272D] dark:text-[#F4EDEF] truncate">
                         {role.name}
                       </h2>
                       <span
@@ -1028,33 +1050,33 @@ export function RolesPage({
                     </div>
                   </div>
                   {role.isSystem && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded-md border border-[#E8DCD8] dark:border-[#493740] text-[#806E70] dark:text-[#C2AEB5] shrink-0">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded-md border border-[#EADFDA] dark:border-[#493740] text-[#786A70] dark:text-[#C2AEB5] shrink-0">
                       <Lock className="h-3 w-3" />
                       <span>System</span>
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs leading-relaxed text-[#806E70] dark:text-[#C2AEB5]">
+                <p className="text-xs leading-relaxed text-[#786A70] dark:text-[#C2AEB5]">
                   {role.description}
                 </p>
               </div>
 
-              <div className="space-y-3 pt-3 border-t border-[#E8DCD8] dark:border-[#493740]">
+              <div className="space-y-3 pt-3 border-t border-[#EADFDA] dark:border-[#493740]">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#806E70] dark:text-[#C2AEB5]">
-                    <strong className="font-mono-tabular font-semibold text-[#403536] dark:text-[#F4EDEF]">
+                  <span className="text-[#786A70] dark:text-[#C2AEB5]">
+                    <strong className="font-mono-tabular font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                       {liveMembers}
                     </strong>{' '}
                     {liveMembers === 1 ? 'member' : 'members'}
                   </span>
-                  <span className="font-mono-tabular font-semibold text-[#9A5C6B] dark:text-[#D49AA8]">
-                    {role.permissionsCount} permissions
+                  <span className="font-mono-tabular font-semibold text-[#852C49] dark:text-[#D49AA8]">
+                    {role.permissionsCount} / {ALL_PERMISSION_KEYS.length} permissions
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] font-medium text-[#9A5C6B] dark:text-[#D49AA8] opacity-80 group-hover:opacity-100">
-                  <span>{role.isSystem ? 'View system bundle' : 'Edit permissions'}</span>
+                <div className="flex items-center justify-between text-[11px] font-medium text-[#852C49] dark:text-[#D49AA8] opacity-80 group-hover:opacity-100">
+                  <span>{role.isSystem ? 'View all 46 permissions' : 'Edit permissions'}</span>
                   <span>→</span>
                 </div>
               </div>
@@ -1064,21 +1086,21 @@ export function RolesPage({
       </div>
 
       {/* Role & Capability Matrix Table */}
-      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] overflow-hidden">
-        <div className="px-4 sm:px-5 py-4 border-b border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] overflow-hidden">
+        <div className="px-4 sm:px-5 py-4 border-b border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+            <h2 className="text-sm font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
               Permission Matrix
             </h2>
-            <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
-              Click any capability cell for custom roles to toggle access, or click a role row to inspect all {ALL_PERMISSION_OPTIONS.length} keys.
+            <p className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
+              Click any capability cell for custom roles to toggle access, or click a role row to inspect and edit all {ALL_PERMISSION_KEYS.length} permissions.
             </p>
           </div>
         </div>
         <div className="max-h-[560px] overflow-y-auto overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#F4E9E7] dark:bg-[#382B32] border-b border-[#E8DCD8] dark:border-[#493740] text-xs font-semibold text-[#806E70] dark:text-[#C2AEB5]">
+              <tr className="bg-[#F8F0ED] dark:bg-[#382B32] border-b border-[#EADFDA] dark:border-[#493740] text-xs font-semibold text-[#786A70] dark:text-[#C2AEB5]">
                 <th className="py-3 px-4 whitespace-nowrap">Role</th>
                 <th className="py-3 px-4 whitespace-nowrap">Description</th>
                 {MATRIX_CORE_MODULES.map((mod) => (
@@ -1090,20 +1112,20 @@ export function RolesPage({
                 <th className="py-3 px-4 text-right whitespace-nowrap">Total Perms</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
+            <tbody className="divide-y divide-[#EADFDA] dark:divide-[#493740]">
               {roles.map((role) => {
                 const liveMembers = users.filter((u) => u.role === role.name).length;
                 const badge = getRoleBadgeStyle(role.name);
                 return (
                   <tr
                     key={role.id}
-                    onClick={() => setSelectedRole(role)}
-                    className="cursor-pointer hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] transition-colors"
+                    onClick={() => openRoleInspector(role)}
+                    className="cursor-pointer hover:bg-[#FBF3F1] dark:hover:bg-[#382B32] transition-colors"
                   >
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <Shield className="h-4 w-4 shrink-0" style={{ color: role.colorHex }} />
-                        <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">
+                        <span className="font-medium text-[#35272D] dark:text-[#F4EDEF]">
                           {role.name}
                         </span>
                         <span
@@ -1112,14 +1134,14 @@ export function RolesPage({
                           {badge.label}
                         </span>
                         {role.isSystem && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border border-[#E8DCD8] dark:border-[#493740] text-[#806E70]">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border border-[#EADFDA] dark:border-[#493740] text-[#786A70]">
                             <Lock className="h-2.5 w-2.5" />
                             <span>System</span>
                           </span>
                         )}
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-[#806E70] dark:text-[#C2AEB5] min-w-[200px] max-w-[260px]">
+                    <td className="py-3.5 px-4 text-xs text-[#786A70] dark:text-[#C2AEB5] min-w-[200px] max-w-[260px]">
                       {role.description}
                     </td>
                     {MATRIX_CORE_MODULES.map((mod) => {
@@ -1143,9 +1165,9 @@ export function RolesPage({
                             }
                             className={`inline-flex h-6 w-6 items-center justify-center rounded-md border text-xs transition-colors ${
                               granted
-                                ? 'bg-[#EDF4EF] text-[#527B60] border-[#C6DCCD] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]'
-                                : 'bg-[#FAF5F3] text-[#C99A9B]/60 border-[#E8DCD8] dark:bg-[#382B32] dark:text-[#806E70] dark:border-[#493740]'
-                            } ${role.isSystem ? 'cursor-default' : 'hover:border-[#9A5C6B]'}`}
+                                ? 'bg-[#E6EEE7] text-[#53765F] border-[#C4D9C8] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F]'
+                                : 'bg-[#F8F0ED] text-[#A39599] border-[#EADFDA] dark:bg-[#382B32] dark:text-[#806E70] dark:border-[#493740]'
+                            } ${role.isSystem ? 'cursor-default' : 'hover:border-[#852C49]'}`}
                           >
                             {granted ? '✓' : '—'}
                           </button>
@@ -1155,7 +1177,7 @@ export function RolesPage({
                     <td className="py-3.5 px-4 text-right font-mono-tabular font-medium">
                       {liveMembers}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono-tabular font-semibold text-[#9A5C6B] dark:text-[#D49AA8]">
+                    <td className="py-3.5 px-4 text-right font-mono-tabular font-semibold text-[#852C49] dark:text-[#D49AA8]">
                       {role.permissionsCount}
                     </td>
                   </tr>
@@ -1166,80 +1188,168 @@ export function RolesPage({
         </div>
       </div>
 
-      {/* Role Permissions Inspector */}
+      {/* Role Permissions Inspector & Editor (All 46 Permissions) */}
       {selectedRole && (
         <div
           role="dialog"
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#211B1E]/60 backdrop-blur-xs"
         >
-          <div className="w-[95vw] sm:w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between">
+          <div className="w-[96vw] sm:w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] shadow-xl overflow-hidden">
+            <div className="px-4 py-4 sm:px-6 border-b border-[#EADFDA] dark:border-[#493740] flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
-                  {selectedRole.name} ({selectedRole.permissionsCount} permissions)
-                </h2>
-                <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
+                    {selectedRole.name} Permissions
+                  </h2>
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-mono-tabular font-semibold bg-[#EAD5D5] text-[#852C49] dark:bg-[#49323C] dark:text-[#D49AA8]">
+                    {selectedRole.isSystem ? ALL_PERMISSION_KEYS.length : draftPermissions.length} / {ALL_PERMISSION_KEYS.length} selected
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-[#786A70] dark:text-[#C2AEB5]">
                   {selectedRole.description}
                 </p>
               </div>
-              <button type="button" onClick={() => setSelectedRole(null)} aria-label="Close">
-                <X className="h-4 w-4 text-[#806E70]" />
-              </button>
-            </div>
-
-            {selectedRole.isSystem ? (
-              <div className="p-4 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-xs space-y-1.5">
-                <div className="font-semibold flex items-center gap-1.5 text-[#403536] dark:text-[#F4EDEF]">
-                  <Lock className="h-3.5 w-3.5" />
-                  <span>System role is immutable</span>
-                </div>
-                <p className="text-[#806E70] dark:text-[#C2AEB5]">
-                  Administrator includes all 46 permissions including Salon Setup, Users, and Roles.
-                </p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto p-1">
-                {ALL_PERMISSION_OPTIONS.map((perm) => {
-                  const checked = selectedRole.permissions.includes(perm);
-                  return (
-                    <label
-                      key={perm}
-                      className="flex items-center gap-2 p-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] text-xs cursor-pointer hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={(e) => {
-                          const updated = e.target.checked
-                            ? [...selectedRole.permissions, perm]
-                            : selectedRole.permissions.filter((p) => p !== perm);
-                          onUpdateRole(selectedRole.id, {
-                            permissions: updated,
-                            permissionsCount: updated.length,
-                          });
-                          setSelectedRole({
-                            ...selectedRole,
-                            permissions: updated,
-                            permissionsCount: updated.length,
-                          });
-                        }}
-                      />
-                      <span className="font-mono-tabular">{perm}</span>
-                    </label>
-                  );
-                })}
-              </div>
-            )}
-
-            <div className="flex justify-end">
               <button
                 type="button"
                 onClick={() => setSelectedRole(null)}
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
+                className="p-1.5 rounded-lg text-[#786A70] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32]"
+                aria-label="Close"
               >
-                Close
+                <X className="h-4 w-4" />
               </button>
+            </div>
+
+            <div className="px-4 py-3 sm:px-6 border-b border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-2.5">
+              <input
+                type="text"
+                value={permSearch}
+                onChange={(e) => setPermSearch(e.target.value)}
+                placeholder="Filter permissions by module, key, or action..."
+                className="w-full sm:w-72 px-3 py-1.5 text-xs rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#35272D] dark:text-[#F4EDEF] placeholder:text-[#A39599] focus:outline-none focus:border-[#852C49]"
+              />
+
+              {selectedRole.isSystem ? (
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] text-[11px] font-medium text-[#35272D] dark:text-[#F4EDEF]">
+                  <Lock className="h-3.5 w-3.5 text-[#852C49] dark:text-[#D49AA8]" />
+                  <span>System Administrator includes all 46 permissions (immutable)</span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setDraftPermissions([...ALL_PERMISSION_KEYS])}
+                    className="px-2.5 py-1 rounded-md border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] font-medium text-[#35272D] dark:text-[#F4EDEF] hover:border-[#852C49]"
+                  >
+                    Select all ({ALL_PERMISSION_KEYS.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDraftPermissions([])}
+                    className="px-2.5 py-1 rounded-md border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] font-medium text-[#786A70] dark:text-[#C2AEB5] hover:border-[#852C49]"
+                  >
+                    Clear all
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+              {filteredPermissionGroups.map((group) => {
+                const grantedCount = group.permissions.filter((p) =>
+                  selectedRole.isSystem ? true : draftPermissions.includes(p.key)
+                ).length;
+                return (
+                  <div
+                    key={group.module}
+                    className="rounded-xl border border-[#EADFDA] dark:border-[#493740] overflow-hidden"
+                  >
+                    <div className="px-3.5 py-2.5 bg-[#F8F0ED] dark:bg-[#382B32] border-b border-[#EADFDA] dark:border-[#493740] flex items-center justify-between">
+                      <span className="text-xs font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
+                        {group.module}
+                      </span>
+                      <span className="text-[11px] font-mono-tabular font-medium text-[#852C49] dark:text-[#D49AA8]">
+                        {grantedCount} / {group.permissions.length}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 bg-white dark:bg-[#2D2429]">
+                      {group.permissions.map((perm) => {
+                        const checked = selectedRole.isSystem
+                          ? true
+                          : draftPermissions.includes(perm.key);
+                        return (
+                          <label
+                            key={perm.key}
+                            className={`flex items-start gap-2.5 p-2.5 rounded-lg border text-xs transition-colors ${
+                              checked
+                                ? 'border-[#852C49]/40 bg-[#F5E9E7] dark:border-[#D49AA8]/40 dark:bg-[#382B32]/80'
+                                : 'border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429]'
+                            } ${selectedRole.isSystem ? 'cursor-default opacity-90' : 'cursor-pointer hover:border-[#852C49]'}`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              disabled={Boolean(selectedRole.isSystem)}
+                              onChange={(e) => {
+                                if (selectedRole.isSystem) return;
+                                setDraftPermissions((prev) =>
+                                  e.target.checked
+                                    ? [...prev, perm.key]
+                                    : prev.filter((k) => k !== perm.key)
+                                );
+                              }}
+                              className="mt-0.5 accent-[#852C49] dark:accent-[#D49AA8]"
+                            />
+                            <div className="min-w-0">
+                              <div className="font-medium text-[#35272D] dark:text-[#F4EDEF] leading-snug">
+                                {perm.label}
+                              </div>
+                              <div className="font-mono-tabular text-[11px] text-[#786A70] dark:text-[#C2AEB5] truncate">
+                                {perm.key}
+                              </div>
+                            </div>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="px-4 py-3.5 sm:px-6 border-t border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] text-[#786A70] dark:text-[#C2AEB5]">
+                Showing {ALL_PERMISSION_KEYS.length} predefined workspace permissions across {PERMISSION_GROUPS.length} modules
+              </span>
+              <div className="flex items-center gap-2">
+                {selectedRole.isSystem ? (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRole(null)}
+                    className="min-h-[40px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
+                  >
+                    Close
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedRole(null)}
+                      className="min-h-[40px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#35272D] dark:text-[#F4EDEF]"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSaveRolePermissions}
+                      className="min-h-[40px] sm:min-h-0 px-4 py-2 text-xs font-semibold rounded-lg bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] shadow-xs"
+                    >
+                      Save Changes
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -1254,14 +1364,19 @@ export function RolesPage({
         >
           <form
             onSubmit={handleCreate}
-            className="w-[95vw] sm:w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4 shadow-xl"
+            className="w-[96vw] sm:w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-4 shadow-xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
-                New Role
-              </h2>
+              <div>
+                <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
+                  New Role
+                </h2>
+                <p className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
+                  Select from all {ALL_PERMISSION_KEYS.length} workspace permissions ({rPerms.length} selected).
+                </p>
+              </div>
               <button type="button" onClick={() => setNewRoleOpen(false)} aria-label="Close">
-                <X className="h-4 w-4 text-[#806E70]" />
+                <X className="h-4 w-4 text-[#786A70]" />
               </button>
             </div>
             <div className="space-y-3 text-sm">
@@ -1271,32 +1386,54 @@ export function RolesPage({
                 placeholder="Role name (e.g. Senior Reception)"
                 value={rName}
                 onChange={(e) => setRName(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
               />
               <input
                 type="text"
                 placeholder="Short description"
                 value={rDesc}
                 onChange={(e) => setRDesc(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto p-1 text-xs">
-                {ALL_PERMISSION_OPTIONS.map((perm) => (
-                  <label
-                    key={perm}
-                    className="flex items-center gap-2 p-1.5 rounded-lg border border-[#E8DCD8] dark:border-[#493740] cursor-pointer"
+              <div className="space-y-3 max-h-[45vh] overflow-y-auto p-1 text-xs">
+                {PERMISSION_GROUPS.map((group) => (
+                  <div
+                    key={group.module}
+                    className="rounded-lg border border-[#EADFDA] dark:border-[#493740] overflow-hidden"
                   >
-                    <input
-                      type="checkbox"
-                      checked={rPerms.includes(perm)}
-                      onChange={(e) =>
-                        setRPerms((prev) =>
-                          e.target.checked ? [...prev, perm] : prev.filter((p) => p !== perm)
-                        )
-                      }
-                    />
-                    <span className="font-mono-tabular">{perm}</span>
-                  </label>
+                    <div className="px-3 py-1.5 bg-[#F8F0ED] dark:bg-[#382B32] border-b border-[#EADFDA] dark:border-[#493740] font-semibold text-[#35272D] dark:text-[#F4EDEF]">
+                      {group.module}
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-2">
+                      {group.permissions.map((perm) => (
+                        <label
+                          key={perm.key}
+                          className="flex items-start gap-2 p-1.5 rounded border border-[#EADFDA] dark:border-[#493740] cursor-pointer hover:bg-[#FBF3F1] dark:hover:bg-[#382B32]"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={rPerms.includes(perm.key)}
+                            onChange={(e) =>
+                              setRPerms((prev) =>
+                                e.target.checked
+                                  ? [...prev, perm.key]
+                                  : prev.filter((p) => p !== perm.key)
+                              )
+                            }
+                            className="mt-0.5 accent-[#852C49] dark:accent-[#D49AA8]"
+                          />
+                          <div className="min-w-0">
+                            <div className="font-medium text-[#35272D] dark:text-[#F4EDEF] leading-tight">
+                              {perm.label}
+                            </div>
+                            <div className="font-mono-tabular text-[10px] text-[#786A70] truncate">
+                              {perm.key}
+                            </div>
+                          </div>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -1304,13 +1441,13 @@ export function RolesPage({
               <button
                 type="button"
                 onClick={() => setNewRoleOpen(false)}
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740]"
+                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg border border-[#EADFDA] dark:border-[#493740]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
+                className="min-h-[42px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
               >
                 Create role
               </button>
@@ -1388,10 +1525,10 @@ export function AuditLogPage({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
+          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#35272D] dark:text-[#F4EDEF]">
             Audit Log
           </h1>
-          <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
+          <p className="mt-1 text-sm text-[#786A70] dark:text-[#C2AEB5]">
             Every state-changing action across the system, captured immutably.
           </p>
         </div>
@@ -1399,18 +1536,18 @@ export function AuditLogPage({
         <button
           type="button"
           onClick={handleExport}
-          className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] self-start"
+          className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] text-[#35272D] dark:text-[#F4EDEF] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32] self-start"
         >
           <Download className="h-3.5 w-3.5" />
           <span>Export</span>
         </button>
       </div>
 
-      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] overflow-hidden">
+      <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] overflow-hidden">
         <div className="max-h-[560px] overflow-y-auto overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#F4E9E7] dark:bg-[#382B32] border-b border-[#E8DCD8] dark:border-[#493740] text-xs font-semibold text-[#806E70] dark:text-[#C2AEB5]">
+              <tr className="bg-[#F8F0ED] dark:bg-[#382B32] border-b border-[#EADFDA] dark:border-[#493740] text-xs font-semibold text-[#786A70] dark:text-[#C2AEB5]">
                 <th className="py-3 px-3.5 whitespace-nowrap">Time</th>
                 <th className="py-3 px-3.5 whitespace-nowrap">Action</th>
                 <th className="py-3 px-3.5 whitespace-nowrap">Category</th>
@@ -1420,7 +1557,7 @@ export function AuditLogPage({
                 <th className="py-3 px-3.5 whitespace-nowrap">Result</th>
                 <th className="py-3 px-3.5 whitespace-nowrap">Summary</th>
               </tr>
-              <tr className="bg-[#FAF5F3] dark:bg-[#2D2429] border-b border-[#E8DCD8] dark:border-[#493740]">
+              <tr className="bg-[#FAF3F0] dark:bg-[#2D2429] border-b border-[#EADFDA] dark:border-[#493740]">
                 <th className="py-2 px-3.5">
                   <input
                     type="text"
@@ -1431,7 +1568,7 @@ export function AuditLogPage({
                     }}
                     placeholder="Dec 10..."
                     aria-label="Filter by date text"
-                    className="w-28 px-2 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
+                    className="w-28 px-2 py-1 text-xs font-normal rounded-md border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
                   />
                 </th>
                 <th className="py-2 px-3.5">
@@ -1442,7 +1579,7 @@ export function AuditLogPage({
                       setPage(1);
                     }}
                     aria-label="Filter by action"
-                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
+                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
                   >
                     <option value="All">All</option>
                     {uniqueActions.map((a) => (
@@ -1460,7 +1597,7 @@ export function AuditLogPage({
                       setPage(1);
                     }}
                     aria-label="Filter by category"
-                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
+                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
                   >
                     <option value="All">All</option>
                     <option value="login">login</option>
@@ -1478,7 +1615,7 @@ export function AuditLogPage({
                       setPage(1);
                     }}
                     aria-label="Filter by actor"
-                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] max-w-[140px]"
+                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429] max-w-[140px]"
                   >
                     <option value="All">All</option>
                     {uniqueActors.map((a) => (
@@ -1496,7 +1633,7 @@ export function AuditLogPage({
                       setPage(1);
                     }}
                     aria-label="Filter by target type"
-                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
+                    className="px-2 py-1 text-xs font-normal rounded-md border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
                   >
                     <option value="All">All</option>
                     {uniqueTargetTypes.map((t) => (
@@ -1509,14 +1646,14 @@ export function AuditLogPage({
                 <th colSpan={3} />
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
+            <tbody className="divide-y divide-[#EADFDA] dark:divide-[#493740]">
               {paginated.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-12 px-6 text-center">
-                    <p className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                    <p className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                       No audit entries match your filters
                     </p>
-                    <p className="mt-1 text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                    <p className="mt-1 text-xs text-[#786A70] dark:text-[#C2AEB5]">
                       Clear the filters to inspect all recorded workspace events.
                     </p>
                     <button
@@ -1529,7 +1666,7 @@ export function AuditLogPage({
                         setTargetTypeFilter('All');
                         setPage(1);
                       }}
-                      className="mt-3 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
+                      className="mt-3 px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                     >
                       Reset filters
                     </button>
@@ -1537,19 +1674,19 @@ export function AuditLogPage({
                 </tr>
               ) : (
                 paginated.map((entry) => (
-                <tr key={entry.id} className="hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]">
-                  <td className="py-2.5 px-3.5 font-mono-tabular text-xs text-[#806E70] dark:text-[#C2AEB5] whitespace-nowrap">
+                <tr key={entry.id} className="hover:bg-[#FBF3F1] dark:hover:bg-[#382B32]">
+                  <td className="py-2.5 px-3.5 font-mono-tabular text-xs text-[#786A70] dark:text-[#C2AEB5] whitespace-nowrap">
                     {entry.time}
                   </td>
-                  <td className="py-2.5 px-3.5 font-medium text-[#403536] dark:text-[#F4EDEF] whitespace-nowrap">
+                  <td className="py-2.5 px-3.5 font-medium text-[#35272D] dark:text-[#F4EDEF] whitespace-nowrap">
                     {entry.action}
                   </td>
                   <td className="py-2.5 px-3.5">
-                    <span className="px-2 py-0.5 text-[11px] font-medium rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] text-[#403536] dark:text-[#F4EDEF]">
+                    <span className="px-2 py-0.5 text-[11px] font-medium rounded-md border border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32] text-[#35272D] dark:text-[#F4EDEF]">
                       {entry.category}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3.5 text-xs text-[#403536] dark:text-[#F4EDEF] max-w-[180px] truncate">
+                  <td className="py-2.5 px-3.5 text-xs text-[#35272D] dark:text-[#F4EDEF] max-w-[180px] truncate">
                     {(() => {
                       const matched = users.find(
                         (u) =>
@@ -1562,7 +1699,7 @@ export function AuditLogPage({
                           <button
                             type="button"
                             onClick={() => onViewUserDetails(matched.id)}
-                            className="text-[#9A5C6B] dark:text-[#D49AA8] hover:underline font-medium"
+                            className="text-[#852C49] dark:text-[#D49AA8] hover:underline font-medium"
                           >
                             {entry.actor}
                           </button>
@@ -1572,21 +1709,21 @@ export function AuditLogPage({
                     })()}
                   </td>
                   <td className="py-2.5 px-3.5 text-xs whitespace-nowrap">{entry.targetType}</td>
-                  <td className="py-2.5 px-3.5 text-xs text-[#806E70] dark:text-[#C2AEB5] max-w-[200px] truncate">
+                  <td className="py-2.5 px-3.5 text-xs text-[#786A70] dark:text-[#C2AEB5] max-w-[200px] truncate">
                     {entry.target}
                   </td>
                   <td className="py-2.5 px-3.5">
                     <span
                       className={`text-xs font-medium ${
                         entry.result === 'success'
-                          ? 'text-[#527B60] dark:text-[#91C49D]'
+                          ? 'text-[#53765F] dark:text-[#91C49D]'
                           : 'text-[#A64F59] dark:text-[#E59AA2]'
                       }`}
                     >
                       {entry.result}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3.5 text-xs text-[#806E70] dark:text-[#C2AEB5] max-w-[260px] truncate">
+                  <td className="py-2.5 px-3.5 text-xs text-[#786A70] dark:text-[#C2AEB5] max-w-[260px] truncate">
                     {entry.summary || '—'}
                   </td>
                 </tr>
@@ -1596,7 +1733,7 @@ export function AuditLogPage({
           </table>
         </div>
 
-        <div className="px-4 py-3 border-t border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-3 text-xs text-[#806E70] dark:text-[#C2AEB5]">
+        <div className="px-4 py-3 border-t border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-3 text-xs text-[#786A70] dark:text-[#C2AEB5]">
           <div className="tabular-nums">
             Showing {filtered.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}–
             {Math.min(currentPage * pageSize, filtered.length)} of {filtered.length}
@@ -1610,7 +1747,7 @@ export function AuditLogPage({
                   setPageSize(Number(e.target.value));
                   setPage(1);
                 }}
-                className="px-2 py-1 rounded-md border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] tabular-nums"
+                className="px-2 py-1 rounded-md border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429] tabular-nums"
               >
                 <option value={10}>10</option>
                 <option value={25}>25</option>
@@ -1623,7 +1760,7 @@ export function AuditLogPage({
                   type="button"
                   disabled={currentPage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="p-1 rounded border border-[#E8DCD8] dark:border-[#493740] disabled:opacity-40"
+                  className="p-1 rounded border border-[#EADFDA] dark:border-[#493740] disabled:opacity-40"
                   aria-label="Previous audit page"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
@@ -1637,7 +1774,7 @@ export function AuditLogPage({
                   type="button"
                   disabled={currentPage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="p-1 rounded border border-[#E8DCD8] dark:border-[#493740] disabled:opacity-40"
+                  className="p-1 rounded border border-[#EADFDA] dark:border-[#493740] disabled:opacity-40"
                   aria-label="Next audit page"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />

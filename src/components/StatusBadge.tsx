@@ -15,44 +15,44 @@ export function AppointmentStatusBadge({ status }: { status: AppointmentStatus }
   > = {
     Requested: {
       classes:
-        'bg-[#FCF6EC] text-[#A16B32] ring-1 ring-inset ring-[#A16B32]/25 dark:bg-[#362A20] dark:text-[#E3B36F] dark:ring-[#E3B36F]/25',
-      dotClass: 'bg-[#A16B32] dark:bg-[#E3B36F]',
+        'bg-[#F8EBD9] text-[#A47739] ring-1 ring-inset ring-[#A47739]/25 dark:bg-[#362A20] dark:text-[#E3B36F] dark:ring-[#E3B36F]/25',
+      dotClass: 'bg-[#A47739] dark:bg-[#E3B36F]',
       label: 'Pending',
     },
     Confirmed: {
       classes:
-        'bg-[#EFF5F8] text-[#54758C] ring-1 ring-inset ring-[#54758C]/25 dark:bg-[#212E37] dark:text-[#94BBD4] dark:ring-[#94BBD4]/25',
-      dotClass: 'bg-[#54758C] dark:bg-[#94BBD4]',
+        'bg-[#EAF1F5] text-[#4D6C82] ring-1 ring-inset ring-[#4D6C82]/25 dark:bg-[#212E37] dark:text-[#94BBD4] dark:ring-[#94BBD4]/25',
+      dotClass: 'bg-[#4D6C82] dark:bg-[#94BBD4]',
       label: 'Confirmed',
     },
     'In Progress': {
       classes:
-        'bg-[#F4E9E7] text-[#854C5B] ring-1 ring-inset ring-[#9A5C6B]/25 dark:bg-[#49323C] dark:text-[#D49AA8] dark:ring-[#D49AA8]/25',
-      dotClass: 'bg-[#9A5C6B] dark:bg-[#D49AA8]',
+        'bg-[#F3E0E5] text-[#852C49] ring-1 ring-inset ring-[#852C49]/25 dark:bg-[#49323C] dark:text-[#D49AA8] dark:ring-[#D49AA8]/25',
+      dotClass: 'bg-[#852C49] dark:bg-[#D49AA8]',
       label: 'In Progress',
     },
     Completed: {
       classes:
-        'bg-[#EDF4EF] text-[#527B60] ring-1 ring-inset ring-[#527B60]/25 dark:bg-[#223228] dark:text-[#91C49D] dark:ring-[#91C49D]/25',
-      dotClass: 'bg-[#527B60] dark:bg-[#91C49D]',
+        'bg-[#E6EEE7] text-[#53765F] ring-1 ring-inset ring-[#53765F]/25 dark:bg-[#223228] dark:text-[#91C49D] dark:ring-[#91C49D]/25',
+      dotClass: 'bg-[#53765F] dark:bg-[#91C49D]',
       label: 'Completed',
     },
     Cancelled: {
       classes:
-        'bg-[#F4E9E7] text-[#806E70] ring-1 ring-inset ring-[#806E70]/25 dark:bg-[#382B32] dark:text-[#C2AEB5] dark:ring-[#C2AEB5]/25',
-      dotClass: 'bg-[#806E70] dark:bg-[#C2AEB5]',
+        'bg-[#F8F0ED] text-[#786A70] ring-1 ring-inset ring-[#786A70]/25 dark:bg-[#382B32] dark:text-[#C2AEB5] dark:ring-[#C2AEB5]/25',
+      dotClass: 'bg-[#786A70] dark:bg-[#C2AEB5]',
       label: 'Cancelled',
     },
     'No-show': {
       classes:
-        'bg-[#FBF1F2] text-[#A64F59] ring-1 ring-inset ring-[#A64F59]/25 dark:bg-[#3B2329] dark:text-[#E59AA2] dark:ring-[#E59AA2]/25',
+        'bg-[#F9EAEC] text-[#A64F59] ring-1 ring-inset ring-[#A64F59]/25 dark:bg-[#3B2329] dark:text-[#E59AA2] dark:ring-[#E59AA2]/25',
       dotClass: 'bg-[#A64F59] dark:bg-[#E59AA2]',
       label: 'No-show',
     },
     Expired: {
       classes:
-        'bg-[#FCF6EC] text-[#A16B32] ring-1 ring-inset ring-[#A16B32]/25 dark:bg-[#362A20] dark:text-[#E3B36F] dark:ring-[#E3B36F]/25',
-      dotClass: 'bg-[#A16B32] dark:bg-[#E3B36F]',
+        'bg-[#F8EBD9] text-[#A47739] ring-1 ring-inset ring-[#A47739]/25 dark:bg-[#362A20] dark:text-[#E3B36F] dark:ring-[#E3B36F]/25',
+      dotClass: 'bg-[#A47739] dark:bg-[#E3B36F]',
       label: 'Expired',
     },
   };
@@ -80,25 +80,25 @@ export function BillStatusBadge({
   > = {
     Paid: {
       classes:
-        'bg-[#EDF4EF] text-[#527B60] ring-1 ring-inset ring-[#527B60]/25 dark:bg-[#223228] dark:text-[#91C49D] dark:ring-[#91C49D]/25',
-      dotClass: 'bg-[#527B60] dark:bg-[#91C49D]',
+        'bg-[#E6EEE7] text-[#53765F] ring-1 ring-inset ring-[#53765F]/25 dark:bg-[#223228] dark:text-[#91C49D] dark:ring-[#91C49D]/25',
+      dotClass: 'bg-[#53765F] dark:bg-[#91C49D]',
       label: 'Paid',
     },
     Pending: {
       classes:
-        'bg-[#FCF6EC] text-[#A16B32] ring-1 ring-inset ring-[#A16B32]/25 dark:bg-[#362A20] dark:text-[#E3B36F] dark:ring-[#E3B36F]/25',
-      dotClass: 'bg-[#A16B32] dark:bg-[#E3B36F]',
+        'bg-[#F8EBD9] text-[#A47739] ring-1 ring-inset ring-[#A47739]/25 dark:bg-[#362A20] dark:text-[#E3B36F] dark:ring-[#E3B36F]/25',
+      dotClass: 'bg-[#A47739] dark:bg-[#E3B36F]',
       label: 'Pending',
     },
     Partial: {
       classes:
-        'bg-[#EFF5F8] text-[#54758C] ring-1 ring-inset ring-[#54758C]/25 dark:bg-[#212E37] dark:text-[#94BBD4] dark:ring-[#94BBD4]/25',
-      dotClass: 'bg-[#54758C] dark:bg-[#94BBD4]',
+        'bg-[#EAF1F5] text-[#4D6C82] ring-1 ring-inset ring-[#4D6C82]/25 dark:bg-[#212E37] dark:text-[#94BBD4] dark:ring-[#94BBD4]/25',
+      dotClass: 'bg-[#4D6C82] dark:bg-[#94BBD4]',
       label: 'Partial',
     },
     Refunded: {
       classes:
-        'bg-[#FBF1F2] text-[#A64F59] ring-1 ring-inset ring-[#A64F59]/25 dark:bg-[#3B2329] dark:text-[#E59AA2] dark:ring-[#E59AA2]/25',
+        'bg-[#F9EAEC] text-[#A64F59] ring-1 ring-inset ring-[#A64F59]/25 dark:bg-[#3B2329] dark:text-[#E59AA2] dark:ring-[#E59AA2]/25',
       dotClass: 'bg-[#A64F59] dark:bg-[#E59AA2]',
       label: 'Refunded',
     },
@@ -118,7 +118,7 @@ export function BillStatusBadge({
 export function WhatsAppConsentText({ consent }: { consent: WhatsAppConsent }) {
   if (consent === 'Agreed') {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#EDF4EF] text-[#527B60] ring-1 ring-inset ring-[#527B60]/25 dark:bg-[#223228] dark:text-[#91C49D] dark:ring-[#91C49D]/25 text-xs font-medium whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#E6EEE7] text-[#53765F] ring-1 ring-inset ring-[#53765F]/25 dark:bg-[#223228] dark:text-[#91C49D] dark:ring-[#91C49D]/25 text-xs font-medium whitespace-nowrap">
         <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>Agreed</span>
       </span>
@@ -126,14 +126,14 @@ export function WhatsAppConsentText({ consent }: { consent: WhatsAppConsent }) {
   }
   if (consent === 'No messages') {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#FBF1F2] text-[#A64F59] ring-1 ring-inset ring-[#A64F59]/25 dark:bg-[#3B2329] dark:text-[#E59AA2] dark:ring-[#E59AA2]/25 text-xs font-medium whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F9EAEC] text-[#A64F59] ring-1 ring-inset ring-[#A64F59]/25 dark:bg-[#3B2329] dark:text-[#E59AA2] dark:ring-[#E59AA2]/25 text-xs font-medium whitespace-nowrap">
         <Ban className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>No messages</span>
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F4E9E7] text-[#806E70] ring-1 ring-inset ring-[#806E70]/25 dark:bg-[#382B32] dark:text-[#C2AEB5] dark:ring-[#C2AEB5]/25 text-xs font-medium whitespace-nowrap">
+    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F8F0ED] text-[#786A70] ring-1 ring-inset ring-[#786A70]/25 dark:bg-[#382B32] dark:text-[#C2AEB5] dark:ring-[#C2AEB5]/25 text-xs font-medium whitespace-nowrap">
       <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>Not agreed</span>
     </span>
@@ -142,12 +142,12 @@ export function WhatsAppConsentText({ consent }: { consent: WhatsAppConsent }) {
 
 export function WebsiteVisibilityState({ visible }: { visible: boolean }) {
   return visible ? (
-    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#EDF4EF] text-[#527B60] ring-1 ring-inset ring-[#527B60]/25 dark:bg-[#223228] dark:text-[#91C49D] dark:ring-[#91C49D]/25 text-xs font-medium whitespace-nowrap">
+    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#E6EEE7] text-[#53765F] ring-1 ring-inset ring-[#53765F]/25 dark:bg-[#223228] dark:text-[#91C49D] dark:ring-[#91C49D]/25 text-xs font-medium whitespace-nowrap">
       <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>Visible</span>
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F4E9E7] text-[#806E70] ring-1 ring-inset ring-[#806E70]/25 dark:bg-[#382B32] dark:text-[#C2AEB5] dark:ring-[#C2AEB5]/25 text-xs font-medium whitespace-nowrap">
+    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F8F0ED] text-[#786A70] ring-1 ring-inset ring-[#786A70]/25 dark:bg-[#382B32] dark:text-[#C2AEB5] dark:ring-[#C2AEB5]/25 text-xs font-medium whitespace-nowrap">
       <EyeOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>Hidden</span>
     </span>
@@ -156,7 +156,7 @@ export function WebsiteVisibilityState({ visible }: { visible: boolean }) {
 
 export function NewServiceMarker() {
   return (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FCF6EC] text-[#A16B32] ring-1 ring-inset ring-[#A16B32]/25 dark:bg-[#362A20] dark:text-[#E3B36F] dark:ring-[#E3B36F]/25 text-[11px] font-semibold whitespace-nowrap">
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F8EBD9] text-[#A47739] ring-1 ring-inset ring-[#A47739]/25 dark:bg-[#362A20] dark:text-[#E3B36F] dark:ring-[#E3B36F]/25 text-[11px] font-semibold whitespace-nowrap">
       <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
       <span>New</span>
     </span>

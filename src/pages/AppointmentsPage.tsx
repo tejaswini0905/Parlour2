@@ -395,31 +395,31 @@ export function AppointmentsPage({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
+            <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#35272D] dark:text-[#F4EDEF]">
               Appointments
             </h1>
             <span
               title="Bookings arrive from your salon website or front desk. Start, complete, or bill directly from any row."
-              className="text-[#806E70] cursor-help"
+              className="text-[#786A70] cursor-help"
             >
               <Info className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
+          <p className="mt-1 text-sm text-[#786A70] dark:text-[#C2AEB5]">
             Front-desk schedule — start chairs, complete visits, or generate POS bills in one click.
           </p>
         </div>
 
         {/* Top Primary Actions */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <div className="inline-flex items-center p-1 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740]">
+          <div className="inline-flex items-center p-1 rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740]">
             <button
               type="button"
               onClick={() => setViewMode('list')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 viewMode === 'list'
-                  ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF] shadow-xs'
-                  : 'text-[#806E70] dark:text-[#C2AEB5]'
+                  ? 'bg-white dark:bg-[#2D2429] text-[#35272D] dark:text-[#F4EDEF] shadow-xs'
+                  : 'text-[#786A70] dark:text-[#C2AEB5]'
               }`}
             >
               <LayoutList className="h-3.5 w-3.5" />
@@ -430,8 +430,8 @@ export function AppointmentsPage({
               onClick={() => setViewMode('day')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 viewMode === 'day'
-                  ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF] shadow-xs'
-                  : 'text-[#806E70] dark:text-[#C2AEB5]'
+                  ? 'bg-white dark:bg-[#2D2429] text-[#35272D] dark:text-[#F4EDEF] shadow-xs'
+                  : 'text-[#786A70] dark:text-[#C2AEB5]'
               }`}
             >
               <Calendar className="h-3.5 w-3.5" />
@@ -442,7 +442,7 @@ export function AppointmentsPage({
           <button
             type="button"
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] text-[#35272D] dark:text-[#F4EDEF] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32] transition-colors whitespace-nowrap"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -451,7 +451,7 @@ export function AppointmentsPage({
           <button
             type="button"
             onClick={openNewAppointmentModal}
-            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-semibold bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] transition-colors whitespace-nowrap shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-semibold bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] transition-colors whitespace-nowrap shadow-xs"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>New Appointment</span>
@@ -460,7 +460,7 @@ export function AppointmentsPage({
       </div>
 
       {/* Top Action & Filter Bar: Status Filter Pills + Date / Stylist / Search */}
-      <div className="portal-card bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] rounded-xl p-4 space-y-3.5">
+      <div className="portal-card bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] rounded-xl p-4 space-y-3.5">
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
           <div
             role="tablist"
@@ -481,8 +481,8 @@ export function AppointmentsPage({
                   }}
                   className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-[#9A5C6B] text-white border-[#9A5C6B] dark:bg-[#D49AA8] dark:text-[#211B1E] dark:border-[#D49AA8]'
-                      : 'bg-[#F4E9E7] dark:bg-[#382B32] text-[#806E70] dark:text-[#C2AEB5] border-[#E8DCD8] dark:border-[#493740] hover:border-[#D9C6C2] hover:text-[#403536]'
+                      ? 'bg-[#852C49] text-white border-[#852C49] dark:bg-[#D49AA8] dark:text-[#211B1E] dark:border-[#D49AA8]'
+                      : 'bg-[#F5E9E7] dark:bg-[#382B32] text-[#786A70] dark:text-[#C2AEB5] border-[#EADFDA] dark:border-[#493740] hover:border-[#DCCBC8] hover:text-[#35272D]'
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -490,7 +490,7 @@ export function AppointmentsPage({
                     className={`px-1.5 py-0.2 rounded-full text-[11px] font-mono-tabular ${
                       active
                         ? 'bg-white/20 text-white dark:bg-black/15 dark:text-[#211B1E]'
-                        : 'bg-[#E8DCD8] text-[#403536] dark:bg-[#382B32] dark:text-[#F4EDEF]'
+                        : 'bg-[#EADFDA] text-[#35272D] dark:bg-[#382B32] dark:text-[#F4EDEF]'
                     }`}
                   >
                     {statusCounts[tab.key] ?? 0}
@@ -509,7 +509,7 @@ export function AppointmentsPage({
                 className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border transition-colors whitespace-nowrap ${
                   statusFilter === 'No-show'
                     ? 'bg-[#A64F59] text-white border-[#A64F59] dark:bg-[#E59AA2] dark:text-[#211B1E] dark:border-[#E59AA2]'
-                    : 'bg-[#F4E9E7] dark:bg-[#382B32] text-[#806E70] dark:text-[#C2AEB5] border-[#E8DCD8] dark:border-[#493740]'
+                    : 'bg-[#F5E9E7] dark:bg-[#382B32] text-[#786A70] dark:text-[#C2AEB5] border-[#EADFDA] dark:border-[#493740]'
                 }`}
               >
                 <span>No-show</span>
@@ -528,8 +528,8 @@ export function AppointmentsPage({
                 }}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full border transition-colors whitespace-nowrap ${
                   statusFilter === 'Expired'
-                    ? 'bg-[#A16B32] text-white border-[#A16B32] dark:bg-[#E3B36F] dark:text-[#211B1E] dark:border-[#E3B36F]'
-                    : 'bg-[#FCF6EC] text-[#A16B32] border-[#EAD4B8] hover:bg-[#F5E6CF] dark:hover:bg-[#463628] dark:bg-[#362A20] dark:text-[#E3B36F] dark:border-[#564331]'
+                    ? 'bg-[#A47739] text-white border-[#A47739] dark:bg-[#E3B36F] dark:text-[#211B1E] dark:border-[#E3B36F]'
+                    : 'bg-[#F8EBD9] text-[#A47739] border-[#E5CEAD] hover:bg-[#F2DEC2] dark:hover:bg-[#463628] dark:bg-[#362A20] dark:text-[#E3B36F] dark:border-[#564331]'
                 }`}
               >
                 <span>Expired</span>
@@ -543,7 +543,7 @@ export function AppointmentsPage({
           <button
             type="button"
             onClick={() => setShowFullAuditCols((v) => !v)}
-            className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] text-[#806E70] dark:text-[#C2AEB5] hover:text-[#403536] dark:hover:text-[#F4EDEF] whitespace-nowrap"
+            className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-[#F5E9E7] dark:bg-[#382B32] text-[#786A70] dark:text-[#C2AEB5] hover:text-[#35272D] dark:hover:text-[#F4EDEF] whitespace-nowrap"
           >
             <Columns3 className="h-3.5 w-3.5" />
             <span>{showFullAuditCols ? 'Compact columns' : 'All 16 audit columns'}</span>
@@ -553,7 +553,7 @@ export function AppointmentsPage({
         {/* Search, Date Selector, Stylist Filter, Category Filter */}
         <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5">
           <div className="relative w-full sm:flex-1 sm:min-w-[220px]">
-            <Search className="h-4 w-4 text-[#806E70] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="h-4 w-4 text-[#786A70] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -562,7 +562,7 @@ export function AppointmentsPage({
                 setPage(1);
               }}
               placeholder="Search client, phone, code or service..."
-              className="w-full min-h-[40px] sm:min-h-0 pl-9 pr-3 py-2 text-xs rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF] placeholder:text-[#806E70] focus:outline-none focus:border-[#9A5C6B]"
+              className="w-full min-h-[40px] sm:min-h-0 pl-9 pr-3 py-2 text-xs rounded-lg bg-white dark:bg-[#382B32] border border-[#DCCBC8] dark:border-[#493740] text-[#35272D] dark:text-[#F4EDEF] placeholder:text-[#A39599] focus:outline-none focus:border-[#852C49]"
             />
           </div>
 
@@ -574,7 +574,7 @@ export function AppointmentsPage({
               setExactDateFilter('');
               setPage(1);
             }}
-            className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-2 text-xs rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF]"
+            className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#382B32] border border-[#DCCBC8] dark:border-[#493740] text-[#35272D] dark:text-[#F4EDEF]"
           >
             <option value="Upcoming">Upcoming</option>
             <option value="Today">Today (10 Dec)</option>
@@ -590,13 +590,13 @@ export function AppointmentsPage({
                 setExactDateFilter(e.target.value);
                 setPage(1);
               }}
-              className="flex-1 sm:flex-none min-h-[40px] sm:min-h-0 px-2.5 py-1.5 text-xs rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF] font-mono-tabular"
+              className="flex-1 sm:flex-none min-h-[40px] sm:min-h-0 px-2.5 py-1.5 text-xs rounded-lg bg-white dark:bg-[#382B32] border border-[#DCCBC8] dark:border-[#493740] text-[#35272D] dark:text-[#F4EDEF] font-mono-tabular"
             />
             {exactDateFilter && (
               <button
                 type="button"
                 onClick={() => setExactDateFilter('')}
-                className="p-2 sm:p-1.5 rounded-lg text-[#806E70] hover:text-[#403536] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
+                className="p-2 sm:p-1.5 rounded-lg text-[#786A70] hover:text-[#35272D] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32]"
                 aria-label="Clear exact date"
               >
                 <X className="h-3.5 w-3.5" />
@@ -611,7 +611,7 @@ export function AppointmentsPage({
               setStylistFilter(e.target.value);
               setPage(1);
             }}
-            className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-2 text-xs rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF]"
+            className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#382B32] border border-[#DCCBC8] dark:border-[#493740] text-[#35272D] dark:text-[#F4EDEF]"
           >
             <option value="All stylists">All stylists</option>
             {staff.map((st) => (
@@ -628,7 +628,7 @@ export function AppointmentsPage({
               setCategoryFilter(e.target.value);
               setPage(1);
             }}
-            className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-2 text-xs rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF]"
+            className="w-full sm:w-auto min-h-[40px] sm:min-h-0 px-3 py-2 text-xs rounded-lg bg-white dark:bg-[#382B32] border border-[#DCCBC8] dark:border-[#493740] text-[#35272D] dark:text-[#F4EDEF]"
           >
             <option value="All categories">All categories</option>
             {categories.map((cat) => (
@@ -642,11 +642,11 @@ export function AppointmentsPage({
 
       {/* Main Content: Scannable List Table OR Day Schedule Cards */}
       {viewMode === 'list' ? (
-        <div className="portal-card rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] overflow-hidden">
+        <div className="portal-card rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] overflow-hidden">
           <div className="max-h-[560px] overflow-y-auto overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#F4E9E7] dark:bg-[#382B32] border-b border-[#E8DCD8] dark:border-[#493740] text-[11px] font-semibold uppercase tracking-wider text-[#806E70] dark:text-[#C2AEB5]">
+                <tr className="bg-[#F8F0ED] dark:bg-[#382B32] border-b border-[#EADFDA] dark:border-[#493740] text-[11px] font-semibold uppercase tracking-wider text-[#786A70] dark:text-[#C2AEB5]">
                   <th className="py-3 px-4 w-12 whitespace-nowrap">Sl.</th>
                   <th className="py-3 px-4 whitespace-nowrap">Time Slot &amp; Code</th>
                   <th className="py-3 px-4 whitespace-nowrap">Client &amp; Phone</th>
@@ -669,7 +669,7 @@ export function AppointmentsPage({
                   <th className="py-3 px-4 text-right whitespace-nowrap">Quick Actions</th>
                 </tr>
                 {/* Column Inline Filter Row */}
-                <tr className="bg-[#FAF5F3] dark:bg-[#2D2429] border-b border-[#E8DCD8] dark:border-[#493740]">
+                <tr className="bg-[#FAF3F0] dark:bg-[#2D2429] border-b border-[#EADFDA] dark:border-[#493740]">
                   <th className="py-1.5 px-4" />
                   <th className="py-1.5 px-4">
                     <input
@@ -678,7 +678,7 @@ export function AppointmentsPage({
                       onChange={(e) => setCodeFilter(e.target.value)}
                       placeholder="Code..."
                       aria-label="Filter by booking code"
-                      className="w-28 px-2 py-1 text-xs font-normal rounded border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF]"
+                      className="w-28 px-2 py-1 text-xs font-normal rounded border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#35272D] dark:text-[#F4EDEF]"
                     />
                   </th>
                   <th className="py-1.5 px-4">
@@ -688,23 +688,23 @@ export function AppointmentsPage({
                       onChange={(e) => setClientFilter(e.target.value)}
                       placeholder="Client..."
                       aria-label="Filter by client name"
-                      className="w-36 px-2 py-1 text-xs font-normal rounded border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF]"
+                      className="w-36 px-2 py-1 text-xs font-normal rounded border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#35272D] dark:text-[#F4EDEF]"
                     />
                   </th>
                   <th colSpan={showFullAuditCols ? 13 : 6} />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
+              <tbody className="divide-y divide-[#EADFDA] dark:divide-[#493740]">
                 {paginatedRows.length === 0 ? (
                   <tr>
                     <td
                       colSpan={showFullAuditCols ? 16 : 9}
                       className="py-12 px-6 text-center"
                     >
-                      <p className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                      <p className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                         No appointments match these filters
                       </p>
-                      <p className="mt-1 text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                      <p className="mt-1 text-xs text-[#786A70] dark:text-[#C2AEB5]">
                         Reset filters to view all bookings or schedule a new appointment.
                       </p>
                       <div className="mt-3 flex items-center justify-center gap-2">
@@ -721,14 +721,14 @@ export function AppointmentsPage({
                             setCategoryFilter('All categories');
                             setPage(1);
                           }}
-                          className="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#382B32] text-[#403536] dark:text-[#F4EDEF]"
+                          className="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#382B32] text-[#35272D] dark:text-[#F4EDEF]"
                         >
                           Reset filters
                         </button>
                         <button
                           type="button"
                           onClick={openNewAppointmentModal}
-                          className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
+                          className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
                         >
                           + New Appointment
                         </button>
@@ -750,29 +750,29 @@ export function AppointmentsPage({
                       <tr
                         key={apt.id}
                         onClick={() => setSelectedApt(apt)}
-                        className="cursor-pointer hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] transition-colors"
+                        className="cursor-pointer hover:bg-[#FBF3F1] dark:hover:bg-[#382B32] transition-colors"
                       >
-                        <td className="py-3.5 px-4 font-mono-tabular text-xs text-[#806E70]">
+                        <td className="py-3.5 px-4 font-mono-tabular text-xs text-[#786A70]">
                           {(currentPage - 1) * pageSize + idx + 1}
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap">
-                          <div className="font-medium text-[#403536] dark:text-[#F4EDEF] tabular-nums text-xs">
+                          <div className="font-medium text-[#35272D] dark:text-[#F4EDEF] tabular-nums text-xs">
                             {apt.whenLabel}
                           </div>
-                          <div className="font-mono-tabular text-[11px] font-medium text-[#9A5C6B] dark:text-[#D49AA8] mt-0.5">
+                          <div className="font-mono-tabular text-[11px] font-medium text-[#852C49] dark:text-[#D49AA8] mt-0.5">
                             {apt.code}
                           </div>
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           <div className="flex items-center gap-3">
-                            <span className="h-8 w-8 rounded-full bg-[#E8D1D1] text-[#9A5C6B] dark:bg-[#49323C] dark:text-[#D49AA8] text-xs font-display font-semibold flex items-center justify-center shrink-0">
+                            <span className="h-8 w-8 rounded-full bg-[#EAD5D5] text-[#852C49] dark:bg-[#49323C] dark:text-[#D49AA8] text-xs font-display font-semibold flex items-center justify-center shrink-0">
                               {getInitials(apt.clientName)}
                             </span>
                             <div>
-                              <div className="font-medium text-[#403536] dark:text-[#F4EDEF]">
+                              <div className="font-medium text-[#35272D] dark:text-[#F4EDEF]">
                                 {apt.clientName}
                               </div>
-                              <div className="font-mono-tabular text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
+                              <div className="font-mono-tabular text-xs text-[#786A70] dark:text-[#C2AEB5] mt-0.5">
                                 {apt.phone}
                                 {apt.isFirstVisit ? ' · First visit' : ''}
                               </div>
@@ -784,23 +784,23 @@ export function AppointmentsPage({
                             {apt.services.map((srv) => (
                               <span
                                 key={srv}
-                                className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F4E9E7] text-[#403536] border border-[#E8DCD8] dark:bg-[#382B32] dark:text-[#F4EDEF] dark:border-[#493740]"
+                                className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F8F0ED] text-[#35272D] border border-[#EADFDA] dark:bg-[#382B32] dark:text-[#F4EDEF] dark:border-[#493740]"
                               >
                                 {srv}
                               </span>
                             ))}
                           </div>
-                          <div className="text-[11px] text-[#806E70] mt-1">
+                          <div className="text-[11px] text-[#786A70] mt-1">
                             {apt.category} · {apt.source}
                           </div>
                         </td>
-                        <td className="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-[#403536] dark:text-[#F4EDEF]">
+                        <td className="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-[#35272D] dark:text-[#F4EDEF]">
                           {apt.stylist}
                         </td>
-                        <td className="py-3.5 px-3 text-right whitespace-nowrap font-mono-tabular text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                        <td className="py-3.5 px-3 text-right whitespace-nowrap font-mono-tabular text-xs text-[#786A70] dark:text-[#C2AEB5]">
                           {apt.durationMin} min
                         </td>
-                        <td className="py-3.5 px-4 text-right whitespace-nowrap font-mono-tabular text-xs font-semibold text-[#403536] dark:text-[#F4EDEF]">
+                        <td className="py-3.5 px-4 text-right whitespace-nowrap font-mono-tabular text-xs font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                           ₹{apt.estimatedTotal.toLocaleString('en-IN')}
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap">
@@ -808,25 +808,25 @@ export function AppointmentsPage({
                         </td>
                         {showFullAuditCols && (
                           <>
-                            <td className="py-3.5 px-3 font-mono-tabular text-xs text-[#806E70]">
+                            <td className="py-3.5 px-3 font-mono-tabular text-xs text-[#786A70]">
                               {apt.age ?? '—'}
                             </td>
-                            <td className="py-3.5 px-3 whitespace-nowrap text-xs text-[#806E70]">
+                            <td className="py-3.5 px-3 whitespace-nowrap text-xs text-[#786A70]">
                               {apt.source}
                             </td>
-                            <td className="py-3.5 px-3 text-xs text-[#806E70] max-w-[160px] truncate">
+                            <td className="py-3.5 px-3 text-xs text-[#786A70] max-w-[160px] truncate">
                               {apt.notes || '—'}
                             </td>
-                            <td className="py-3.5 px-3 whitespace-nowrap font-mono-tabular text-xs text-[#806E70]">
+                            <td className="py-3.5 px-3 whitespace-nowrap font-mono-tabular text-xs text-[#786A70]">
                               {apt.createdAt}
                             </td>
-                            <td className="py-3.5 px-3 whitespace-nowrap text-xs text-[#806E70]">
+                            <td className="py-3.5 px-3 whitespace-nowrap text-xs text-[#786A70]">
                               {apt.createdBy}
                             </td>
-                            <td className="py-3.5 px-3 whitespace-nowrap font-mono-tabular text-xs text-[#806E70]">
+                            <td className="py-3.5 px-3 whitespace-nowrap font-mono-tabular text-xs text-[#786A70]">
                               {apt.updatedAt}
                             </td>
-                            <td className="py-3.5 px-3 whitespace-nowrap text-xs text-[#806E70]">
+                            <td className="py-3.5 px-3 whitespace-nowrap text-xs text-[#786A70]">
                               {apt.updatedBy}
                             </td>
                           </>
@@ -840,7 +840,7 @@ export function AppointmentsPage({
                               <button
                                 type="button"
                                 onClick={() => onUpdateStatus(apt.id, 'In Progress')}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F4E9E7] text-[#854C5B] border border-[#C99A9B]/45 hover:bg-[#E8D1D1] dark:hover:bg-[#573B47] dark:bg-[#49323C] dark:text-[#D49AA8] dark:border-[#5E4350] transition-colors"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F5E9E7] text-[#4B2635] border border-[#C5A16D]/50 hover:bg-[#EAD5D5] dark:hover:bg-[#573B47] dark:bg-[#49323C] dark:text-[#D49AA8] dark:border-[#5E4350] transition-colors"
                               >
                                 <Play className="h-3 w-3" />
                                 <span>Start</span>
@@ -850,7 +850,7 @@ export function AppointmentsPage({
                               <button
                                 type="button"
                                 onClick={() => onUpdateStatus(apt.id, 'Completed')}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#EDF4EF] text-[#527B60] border border-[#C6DCCD] hover:bg-[#DCEBE1] dark:hover:bg-[#2C4033] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F] transition-colors"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#E6EEE7] text-[#53765F] border border-[#C4D9C8] hover:bg-[#D7E5D9] dark:hover:bg-[#2C4033] dark:bg-[#223228] dark:text-[#91C49D] dark:border-[#36503F] transition-colors"
                               >
                                 <CheckCircle2 className="h-3 w-3" />
                                 <span>Complete</span>
@@ -860,7 +860,7 @@ export function AppointmentsPage({
                               <button
                                 type="button"
                                 onClick={() => onBillAppointment(apt)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] transition-colors"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] transition-colors"
                               >
                                 <Receipt className="h-3 w-3" />
                                 <span>Generate Bill</span>
@@ -869,7 +869,7 @@ export function AppointmentsPage({
                             <button
                               type="button"
                               onClick={() => openEditAppointmentModal(apt)}
-                              className="p-1.5 rounded-md text-[#806E70] hover:bg-[#F4E9E7] hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:bg-[#382B32]"
+                              className="p-1.5 rounded-md text-[#786A70] hover:bg-[#F5E9E7] hover:text-[#35272D] dark:text-[#C2AEB5] dark:hover:bg-[#382B32]"
                               aria-label={`Edit ${apt.code}`}
                               title="Edit appointment"
                             >
@@ -878,7 +878,7 @@ export function AppointmentsPage({
                             <button
                               type="button"
                               onClick={() => setSelectedApt(apt)}
-                              className="p-1.5 rounded-md text-[#806E70] hover:bg-[#F4E9E7] hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:bg-[#382B32]"
+                              className="p-1.5 rounded-md text-[#786A70] hover:bg-[#F5E9E7] hover:text-[#35272D] dark:text-[#C2AEB5] dark:hover:bg-[#382B32]"
                               aria-label={`Inspect ${apt.code}`}
                               title="Open details"
                             >
@@ -895,7 +895,7 @@ export function AppointmentsPage({
           </div>
 
           {/* Accurate Pagination Footer */}
-          <div className="px-4 py-3 border-t border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-3 text-xs text-[#806E70] dark:text-[#C2AEB5]">
+          <div className="px-4 py-3 border-t border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32] flex flex-wrap items-center justify-between gap-3 text-xs text-[#786A70] dark:text-[#C2AEB5]">
             <div className="tabular-nums">
               {filteredAppointments.length === 0
                 ? 'Showing 0 of 0'
@@ -914,7 +914,7 @@ export function AppointmentsPage({
                     setPageSize(Number(e.target.value));
                     setPage(1);
                   }}
-                  className="px-2 py-1 rounded border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF]"
+                  className="px-2 py-1 rounded border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#35272D] dark:text-[#F4EDEF]"
                 >
                   <option value={10}>10</option>
                   <option value={25}>25</option>
@@ -927,7 +927,7 @@ export function AppointmentsPage({
                   type="button"
                   disabled={currentPage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="px-2.5 py-1 rounded border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] disabled:opacity-45"
+                  className="px-2.5 py-1 rounded border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] disabled:opacity-45"
                 >
                   Prev
                 </button>
@@ -938,7 +938,7 @@ export function AppointmentsPage({
                   type="button"
                   disabled={currentPage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="px-2.5 py-1 rounded border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] disabled:opacity-45"
+                  className="px-2.5 py-1 rounded border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] disabled:opacity-45"
                 >
                   Next
                 </button>
@@ -948,21 +948,21 @@ export function AppointmentsPage({
         </div>
       ) : (
         /* Day Schedule Cards View */
-        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4">
+        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+              <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                 Stylist Schedule Board
               </h2>
-              <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+              <p className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                 Shift hours 10:00 – 20:00 · Start, complete, or bill directly from any stylist card.
               </p>
             </div>
           </div>
 
           {filteredAppointments.length === 0 && (
-            <div className="rounded-lg border border-dashed border-[#D9C6C2] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] p-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+            <div className="rounded-lg border border-dashed border-[#DCCBC8] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32] p-5 flex flex-wrap items-center justify-between gap-3">
+              <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                 No scheduled bookings match the current filters.
               </div>
               <div className="flex items-center gap-2">
@@ -976,14 +976,14 @@ export function AppointmentsPage({
                     setStylistFilter('All stylists');
                     setCategoryFilter('All categories');
                   }}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429]"
                 >
                   Reset filters
                 </button>
                 <button
                   type="button"
                   onClick={openNewAppointmentModal}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
+                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
                 >
                   + New Appointment
                 </button>
@@ -997,25 +997,25 @@ export function AppointmentsPage({
               return (
                 <div
                   key={st.id}
-                  className="rounded-xl border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] p-4 space-y-3"
+                  className="rounded-xl border border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32] p-4 space-y-3"
                 >
-                  <div className="pb-2.5 border-b border-[#E8DCD8] dark:border-[#493740] flex items-center justify-between">
+                  <div className="pb-2.5 border-b border-[#EADFDA] dark:border-[#493740] flex items-center justify-between">
                     <div>
-                      <div className="text-sm font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+                      <div className="text-sm font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                         {st.name}
                       </div>
-                      <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                      <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                         {st.roleTitle}
                       </div>
                     </div>
-                    <span className="font-mono-tabular text-xs font-medium text-[#806E70]">
+                    <span className="font-mono-tabular text-xs font-medium text-[#786A70]">
                       {stylistBookings.length}
                     </span>
                   </div>
 
                   {stylistBookings.length === 0 ? (
                     <div className="py-5 text-center space-y-2">
-                      <p className="text-xs text-[#806E70]">
+                      <p className="text-xs text-[#786A70]">
                         No scheduled bookings in current filter.
                       </p>
                       <button
@@ -1024,7 +1024,7 @@ export function AppointmentsPage({
                           resetModalForNew({ clientName: '', phone: '', stylist: st.name });
                           setCreateModalOpen(true);
                         }}
-                        className="text-xs font-medium text-[#9A5C6B] dark:text-[#D49AA8] hover:underline"
+                        className="text-xs font-medium text-[#852C49] dark:text-[#D49AA8] hover:underline"
                       >
                         + Book with {st.name.split(' ')[0]}
                       </button>
@@ -1044,19 +1044,19 @@ export function AppointmentsPage({
                           <div
                             key={apt.id}
                             onClick={() => setSelectedApt(apt)}
-                            className="cursor-pointer p-3.5 rounded-lg bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] hover:border-[#9A5C6B] transition-colors space-y-2.5"
+                            className="cursor-pointer p-3.5 rounded-lg bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] hover:border-[#852C49] transition-colors space-y-2.5"
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="font-mono-tabular text-xs font-semibold text-[#9A5C6B] dark:text-[#D49AA8]">
+                              <span className="font-mono-tabular text-xs font-semibold text-[#852C49] dark:text-[#D49AA8]">
                                 {apt.time24} · {apt.code}
                               </span>
                               <AppointmentStatusBadge status={apt.status} />
                             </div>
                             <div>
-                              <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                              <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                                 {apt.clientName}
                               </div>
-                              <div className="text-xs font-mono-tabular text-[#806E70] dark:text-[#C2AEB5]">
+                              <div className="text-xs font-mono-tabular text-[#786A70] dark:text-[#C2AEB5]">
                                 {apt.phone}
                               </div>
                             </div>
@@ -1064,18 +1064,18 @@ export function AppointmentsPage({
                               {apt.services.map((srv) => (
                                 <span
                                   key={srv}
-                                  className="px-2 py-0.5 rounded text-[11px] bg-[#F4E9E7] text-[#403536] dark:bg-[#382B32] dark:text-[#F4EDEF]"
+                                  className="px-2 py-0.5 rounded text-[11px] bg-[#F8F0ED] text-[#35272D] dark:bg-[#382B32] dark:text-[#F4EDEF]"
                                 >
                                   {srv}
                                 </span>
                               ))}
                             </div>
-                            <div className="flex items-center justify-between text-xs pt-1 border-t border-[#E8DCD8] dark:border-[#493740] tabular-nums">
-                              <span className="text-[#806E70] flex items-center gap-1">
+                            <div className="flex items-center justify-between text-xs pt-1 border-t border-[#EADFDA] dark:border-[#493740] tabular-nums">
+                              <span className="text-[#786A70] flex items-center gap-1">
                                 <Clock className="h-3 w-3" />
                                 {apt.durationMin} min
                               </span>
-                              <span className="font-mono-tabular font-semibold text-[#403536] dark:text-[#F4EDEF]">
+                              <span className="font-mono-tabular font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                                 ₹{apt.estimatedTotal.toLocaleString('en-IN')}
                               </span>
                             </div>
@@ -1087,7 +1087,7 @@ export function AppointmentsPage({
                                 <button
                                   type="button"
                                   onClick={() => onUpdateStatus(apt.id, 'In Progress')}
-                                  className="px-2 py-1 rounded text-[11px] font-medium bg-[#F4E9E7] text-[#854C5B] border border-[#C99A9B]/45 dark:bg-[#49323C] dark:text-[#D49AA8]"
+                                  className="px-2 py-1 rounded text-[11px] font-medium bg-[#F5E9E7] text-[#4B2635] border border-[#C5A16D]/50 dark:bg-[#49323C] dark:text-[#D49AA8]"
                                 >
                                   Start
                                 </button>
@@ -1096,7 +1096,7 @@ export function AppointmentsPage({
                                 <button
                                   type="button"
                                   onClick={() => onUpdateStatus(apt.id, 'Completed')}
-                                  className="px-2 py-1 rounded text-[11px] font-medium bg-[#EDF4EF] text-[#527B60] border border-[#C6DCCD] dark:bg-[#223228] dark:text-[#91C49D]"
+                                  className="px-2 py-1 rounded text-[11px] font-medium bg-[#E6EEE7] text-[#53765F] border border-[#C4D9C8] dark:bg-[#223228] dark:text-[#91C49D]"
                                 >
                                   Complete
                                 </button>
@@ -1105,7 +1105,7 @@ export function AppointmentsPage({
                                 <button
                                   type="button"
                                   onClick={() => onBillAppointment(apt)}
-                                  className="ml-auto px-2.5 py-1 rounded text-[11px] font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
+                                  className="ml-auto px-2.5 py-1 rounded text-[11px] font-medium bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
                                 >
                                   Generate Bill
                                 </button>
@@ -1126,13 +1126,13 @@ export function AppointmentsPage({
       {/* Appointment Detail & Workflow Drawer */}
       {selectedApt && (
         <div className="fixed inset-0 z-50 flex justify-end bg-[#211B1E]/55">
-          <div className="w-[95vw] sm:w-full max-w-md bg-white dark:bg-[#2D2429] h-full border-l border-[#E8DCD8] dark:border-[#493740] flex flex-col shadow-2xl">
-            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[#E8DCD8] dark:border-[#493740] flex items-center justify-between gap-2">
+          <div className="w-[95vw] sm:w-full max-w-md bg-white dark:bg-[#2D2429] h-full border-l border-[#EADFDA] dark:border-[#493740] flex flex-col shadow-2xl">
+            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[#EADFDA] dark:border-[#493740] flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <div className="text-xs font-mono-tabular font-semibold text-[#9A5C6B] dark:text-[#D49AA8]">
+                <div className="text-xs font-mono-tabular font-semibold text-[#852C49] dark:text-[#D49AA8]">
                   {selectedApt.code}
                 </div>
-                <h2 className="text-lg font-display font-semibold text-[#403536] dark:text-[#F4EDEF] truncate">
+                <h2 className="text-lg font-display font-semibold text-[#35272D] dark:text-[#F4EDEF] truncate">
                   {selectedApt.clientName}
                 </h2>
               </div>
@@ -1144,7 +1144,7 @@ export function AppointmentsPage({
                     setSelectedApt(null);
                     openEditAppointmentModal(aptToEdit);
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[38px] sm:min-h-0 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF] hover:bg-[#F4E9E7]"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[38px] sm:min-h-0 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] text-[#35272D] dark:text-[#F4EDEF] hover:bg-[#F5E9E7]"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                   <span>Edit</span>
@@ -1152,7 +1152,7 @@ export function AppointmentsPage({
                 <button
                   type="button"
                   onClick={() => setSelectedApt(null)}
-                  className="p-2 rounded-lg text-[#806E70] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
+                  className="p-2 rounded-lg text-[#786A70] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32]"
                   aria-label="Close drawer"
                 >
                   <X className="h-4 w-4" />
@@ -1163,52 +1163,52 @@ export function AppointmentsPage({
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 text-sm">
               <div className="flex items-center justify-between">
                 <AppointmentStatusBadge status={selectedApt.status} />
-                <span className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                <span className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                   {selectedApt.source}
                   {selectedApt.isFirstVisit ? ' · First visit' : ''}
                 </span>
               </div>
 
-              <div className="rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] p-4 space-y-2.5 text-xs">
+              <div className="rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740] p-4 space-y-2.5 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#806E70] dark:text-[#C2AEB5]">When</span>
-                  <span className="font-medium text-[#403536] dark:text-[#F4EDEF] tabular-nums">
+                  <span className="text-[#786A70] dark:text-[#C2AEB5]">When</span>
+                  <span className="font-medium text-[#35272D] dark:text-[#F4EDEF] tabular-nums">
                     {selectedApt.whenLabel}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#806E70] dark:text-[#C2AEB5]">Phone</span>
-                  <span className="font-mono-tabular text-[#403536] dark:text-[#F4EDEF]">
+                  <span className="text-[#786A70] dark:text-[#C2AEB5]">Phone</span>
+                  <span className="font-mono-tabular text-[#35272D] dark:text-[#F4EDEF]">
                     {selectedApt.phone}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#806E70] dark:text-[#C2AEB5]">Category</span>
-                  <span className="text-[#403536] dark:text-[#F4EDEF]">{selectedApt.category}</span>
+                  <span className="text-[#786A70] dark:text-[#C2AEB5]">Category</span>
+                  <span className="text-[#35272D] dark:text-[#F4EDEF]">{selectedApt.category}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#806E70] dark:text-[#C2AEB5]">Stylist</span>
-                  <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">
+                  <span className="text-[#786A70] dark:text-[#C2AEB5]">Stylist</span>
+                  <span className="font-medium text-[#35272D] dark:text-[#F4EDEF]">
                     {selectedApt.stylist}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#806E70] dark:text-[#C2AEB5]">Estimated total</span>
-                  <span className="font-mono-tabular font-semibold text-[#403536] dark:text-[#F4EDEF]">
+                  <span className="text-[#786A70] dark:text-[#C2AEB5]">Estimated total</span>
+                  <span className="font-mono-tabular font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                     ₹{selectedApt.estimatedTotal.toLocaleString('en-IN')} ({selectedApt.durationMin} min)
                   </span>
                 </div>
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold text-[#806E70] dark:text-[#C2AEB5] mb-2">
+                <h3 className="text-xs font-semibold text-[#786A70] dark:text-[#C2AEB5] mb-2">
                   Services booked
                 </h3>
                 <ul className="space-y-1.5">
                   {selectedApt.services.map((srv) => (
                     <li
                       key={srv}
-                      className="px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] text-xs font-medium text-[#403536] dark:text-[#F4EDEF]"
+                      className="px-3 py-2 rounded-lg border border-[#EADFDA] dark:border-[#493740] text-xs font-medium text-[#35272D] dark:text-[#F4EDEF]"
                     >
                       {srv}
                     </li>
@@ -1217,15 +1217,15 @@ export function AppointmentsPage({
               </div>
 
               <div>
-                <h3 className="text-xs font-semibold text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                <h3 className="text-xs font-semibold text-[#786A70] dark:text-[#C2AEB5] mb-1">
                   Booking notes
                 </h3>
-                <p className="text-xs text-[#403536] dark:text-[#F4EDEF] p-3 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740]">
+                <p className="text-xs text-[#35272D] dark:text-[#F4EDEF] p-3 rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740]">
                   {selectedApt.notes || 'No notes recorded.'}
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-[#E8DCD8] dark:border-[#493740] text-[11px] text-[#806E70] space-y-1">
+              <div className="pt-2 border-t border-[#EADFDA] dark:border-[#493740] text-[11px] text-[#786A70] space-y-1">
                 <div>
                   Created: {selectedApt.createdAt} · by {selectedApt.createdBy}
                 </div>
@@ -1235,7 +1235,7 @@ export function AppointmentsPage({
               </div>
             </div>
 
-            <div className="p-4 border-t border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] space-y-2">
+            <div className="p-4 border-t border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32] space-y-2">
               <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
@@ -1243,7 +1243,7 @@ export function AppointmentsPage({
                     onUpdateStatus(selectedApt.id, 'Confirmed');
                     setSelectedApt({ ...selectedApt, status: 'Confirmed' });
                   }}
-                  className="inline-flex items-center justify-center gap-1 px-2.5 py-2 min-h-[42px] sm:min-h-0 rounded-lg text-xs font-medium bg-[#54758C] hover:bg-[#446175] text-white dark:bg-[#94BBD4] dark:hover:bg-[#7FAAC6] dark:text-[#211B1E]"
+                  className="inline-flex items-center justify-center gap-1 px-2.5 py-2 min-h-[42px] sm:min-h-0 rounded-lg text-xs font-medium bg-[#4D6C82] hover:bg-[#3E596C] text-white dark:bg-[#94BBD4] dark:hover:bg-[#7FAAC6] dark:text-[#211B1E]"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>Confirm</span>
@@ -1254,7 +1254,7 @@ export function AppointmentsPage({
                     onUpdateStatus(selectedApt.id, 'In Progress');
                     setSelectedApt({ ...selectedApt, status: 'In Progress' });
                   }}
-                  className="inline-flex items-center justify-center gap-1 px-2.5 py-2 min-h-[42px] sm:min-h-0 rounded-lg text-xs font-medium bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
+                  className="inline-flex items-center justify-center gap-1 px-2.5 py-2 min-h-[42px] sm:min-h-0 rounded-lg text-xs font-medium bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
                 >
                   <Play className="h-3.5 w-3.5" />
                   <span>Start</span>
@@ -1270,7 +1270,7 @@ export function AppointmentsPage({
                       setSelectedApt(null);
                     }
                   }}
-                  className="inline-flex items-center justify-center gap-1 px-2.5 py-2 min-h-[42px] sm:min-h-0 rounded-lg text-xs font-medium bg-[#527B60] hover:bg-[#42664E] text-white dark:bg-[#91C49D] dark:hover:bg-[#7DB38A] dark:text-[#211B1E]"
+                  className="inline-flex items-center justify-center gap-1 px-2.5 py-2 min-h-[42px] sm:min-h-0 rounded-lg text-xs font-medium bg-[#53765F] hover:bg-[#44634F] text-white dark:bg-[#91C49D] dark:hover:bg-[#7DB38A] dark:text-[#211B1E]"
                 >
                   <Receipt className="h-3.5 w-3.5" />
                   <span>Complete</span>
@@ -1283,7 +1283,7 @@ export function AppointmentsPage({
                     onUpdateStatus(selectedApt.id, 'No-show');
                     setSelectedApt({ ...selectedApt, status: 'No-show' });
                   }}
-                  className="px-2.5 py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#A64F59] dark:text-[#E59AA2]"
+                  className="px-2.5 py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#A64F59] dark:text-[#E59AA2]"
                 >
                   No-show
                 </button>
@@ -1293,7 +1293,7 @@ export function AppointmentsPage({
                     onUpdateStatus(selectedApt.id, 'Cancelled');
                     setSelectedApt({ ...selectedApt, status: 'Cancelled' });
                   }}
-                  className="px-2.5 py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF]"
+                  className="px-2.5 py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#35272D] dark:text-[#F4EDEF]"
                 >
                   Cancel
                 </button>
@@ -1303,7 +1303,7 @@ export function AppointmentsPage({
                     onDeleteAppointment(selectedApt.id);
                     setSelectedApt(null);
                   }}
-                  className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium border border-[#E8C5C9] dark:border-[#5E3841] bg-[#FBF1F2] dark:bg-[#3B2329] text-[#A64F59] dark:text-[#E59AA2]"
+                  className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[40px] sm:min-h-0 rounded-lg text-xs font-medium border border-[#E5C1C6] dark:border-[#5E3841] bg-[#F9EAEC] dark:bg-[#3B2329] text-[#A64F59] dark:text-[#E59AA2]"
                 >
                   <Trash2 className="h-3 w-3" />
                   <span>Delete</span>
@@ -1324,24 +1324,24 @@ export function AppointmentsPage({
         >
           <form
             onSubmit={handleSubmitForm}
-            className="w-[95vw] sm:w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] shadow-2xl overflow-hidden"
+            className="w-[95vw] sm:w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] shadow-2xl overflow-hidden"
           >
-            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[#E8DCD8] dark:border-[#493740] flex items-center justify-between gap-2">
+            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[#EADFDA] dark:border-[#493740] flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <h2
                   id="new-apt-title"
-                  className="text-lg font-display font-semibold text-[#403536] dark:text-[#F4EDEF]"
+                  className="text-lg font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]"
                 >
                   {editingAptId ? 'Edit Appointment' : 'New Appointment'}
                 </h2>
-                <p className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                <p className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                   Complete client details, select services &amp; stylist, and confirm date/time.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setCreateModalOpen(false)}
-                className="p-2 sm:p-1.5 rounded-lg text-[#806E70] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32] shrink-0"
+                className="p-2 sm:p-1.5 rounded-lg text-[#786A70] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32] shrink-0"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -1350,7 +1350,7 @@ export function AppointmentsPage({
 
             <div className="p-4 sm:p-6 overflow-y-auto space-y-5 text-sm">
               {formError && (
-                <div className="p-3 rounded-lg bg-[#FBF1F2] dark:bg-[#3B2329] border border-[#E8C5C9] dark:border-[#5E3841] text-xs text-[#A64F59] dark:text-[#E59AA2]">
+                <div className="p-3 rounded-lg bg-[#F9EAEC] dark:bg-[#3B2329] border border-[#E5C1C6] dark:border-[#5E3841] text-xs text-[#A64F59] dark:text-[#E59AA2]">
                   {formError}
                 </div>
               )}
@@ -1360,11 +1360,11 @@ export function AppointmentsPage({
                 <div className="space-y-5">
                   {/* Group 1: Client Details */}
                   <div className="space-y-3">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#806E70]">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#786A70]">
                       1. Client Details
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                      <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                         Client name *
                       </label>
                       <input
@@ -1381,7 +1381,7 @@ export function AppointmentsPage({
                           if (match) setFormPhone(match.mobile);
                         }}
                         placeholder="Select or type client name"
-                        className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                        className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                       />
                       <datalist id="existing-clients-list">
                         {clients.map((c) => (
@@ -1392,7 +1392,7 @@ export function AppointmentsPage({
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       <div className="sm:col-span-2">
-                        <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                        <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                           Mobile number *
                         </label>
                         <input
@@ -1401,11 +1401,11 @@ export function AppointmentsPage({
                           value={formPhone}
                           onChange={(e) => setFormPhone(e.target.value)}
                           placeholder="90000 00000"
-                          className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular"
+                          className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] font-mono-tabular"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                        <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                           Age
                         </label>
                         <input
@@ -1415,19 +1415,19 @@ export function AppointmentsPage({
                           value={formAge}
                           onChange={(e) => setFormAge(e.target.value)}
                           placeholder="—"
-                          className="w-full px-2.5 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                          className="w-full px-2.5 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                      <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                         Booking source
                       </label>
                       <select
                         value={formSource}
                         onChange={(e) => setFormSource(e.target.value as AppointmentSource)}
-                        className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                        className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                       >
                         <option value="Walk-in">Walk-in</option>
                         <option value="Phone">Phone</option>
@@ -1438,37 +1438,37 @@ export function AppointmentsPage({
                   </div>
 
                   {/* Group 3: Date/Time & Notes */}
-                  <div className="space-y-3 pt-4 border-t border-[#E8DCD8] dark:border-[#493740]">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#806E70]">
+                  <div className="space-y-3 pt-4 border-t border-[#EADFDA] dark:border-[#493740]">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#786A70]">
                       3. Date/Time &amp; Notes
                     </div>
                     <div className="grid grid-cols-2 gap-2.5">
                       <div>
-                        <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                        <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                           Date
                         </label>
                         <input
                           type="date"
                           value={formDateISO}
                           onChange={(e) => setFormDateISO(e.target.value)}
-                          className="w-full px-2.5 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                          className="w-full px-2.5 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                        <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                           Time
                         </label>
                         <input
                           type="time"
                           value={formTime24}
                           onChange={(e) => setFormTime24(e.target.value)}
-                          className="w-full px-2.5 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                          className="w-full px-2.5 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                      <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                         Notes
                       </label>
                       <textarea
@@ -1476,7 +1476,7 @@ export function AppointmentsPage({
                         value={formNotes}
                         onChange={(e) => setFormNotes(e.target.value)}
                         placeholder="Preferences, patch test notes, or bridal trial details"
-                        className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                        className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                       />
                     </div>
                   </div>
@@ -1484,19 +1484,19 @@ export function AppointmentsPage({
 
                 {/* Group 2: Service & Stylist Selection */}
                 <div className="space-y-3">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#806E70]">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#786A70]">
                     2. Service &amp; Stylist Selection
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                      <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                         Category
                       </label>
                       <select
                         value={formCategory}
                         onChange={(e) => setFormCategory(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                        className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                       >
                         {categories.map((cat) => (
                           <option key={cat} value={cat}>
@@ -1506,13 +1506,13 @@ export function AppointmentsPage({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                      <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                         Status
                       </label>
                       <select
                         value={formStatus}
                         onChange={(e) => setFormStatus(e.target.value as AppointmentStatus)}
-                        className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                        className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                       >
                         <option value="Confirmed">Confirmed</option>
                         <option value="Requested">Pending</option>
@@ -1524,13 +1524,13 @@ export function AppointmentsPage({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1">
+                    <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1">
                       Assigned stylist
                     </label>
                     <select
                       value={formStylist}
                       onChange={(e) => setFormStylist(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                      className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                     >
                       {staff.map((st) => (
                         <option key={st.id} value={st.name}>
@@ -1542,15 +1542,15 @@ export function AppointmentsPage({
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-xs font-medium text-[#806E70] dark:text-[#C2AEB5]">
+                      <label className="text-xs font-medium text-[#786A70] dark:text-[#C2AEB5]">
                         Services *
                       </label>
-                      <span className="text-[11px] font-mono-tabular text-[#806E70]">
+                      <span className="text-[11px] font-mono-tabular text-[#786A70]">
                         {formSelectedServices.length} selected · {modalServiceSummary.duration} min · ₹
                         {modalServiceSummary.total.toLocaleString('en-IN')}
                       </span>
                     </div>
-                    <div className="grid grid-cols-1 gap-1.5 max-h-56 overflow-y-auto p-2.5 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]">
+                    <div className="grid grid-cols-1 gap-1.5 max-h-56 overflow-y-auto p-2.5 rounded-lg border border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32]">
                       {services.map((srv) => {
                         const checked = formSelectedServices.includes(srv.name);
                         return (
@@ -1558,7 +1558,7 @@ export function AppointmentsPage({
                             key={srv.id}
                             className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-md cursor-pointer text-xs transition-colors ${
                               checked
-                                ? 'bg-white dark:bg-[#382B32] border border-[#9A5C6B]/30 dark:border-[#D49AA8]/40'
+                                ? 'bg-white dark:bg-[#382B32] border border-[#852C49]/30 dark:border-[#D49AA8]/40'
                                 : 'hover:bg-white dark:hover:bg-[#382B32] border border-transparent'
                             }`}
                           >
@@ -1576,11 +1576,11 @@ export function AppointmentsPage({
                                   }
                                 }}
                               />
-                              <span className="truncate font-medium text-[#403536] dark:text-[#F4EDEF]">
+                              <span className="truncate font-medium text-[#35272D] dark:text-[#F4EDEF]">
                                 {srv.name}
                               </span>
                             </span>
-                            <span className="font-mono-tabular text-[#806E70] dark:text-[#C2AEB5] shrink-0">
+                            <span className="font-mono-tabular text-[#786A70] dark:text-[#C2AEB5] shrink-0">
                               {srv.durationMin}m · ₹{srv.price.toLocaleString('en-IN')}
                             </span>
                           </label>
@@ -1592,10 +1592,10 @@ export function AppointmentsPage({
               </div>
             </div>
 
-            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div className="text-xs font-mono-tabular text-[#806E70] dark:text-[#C2AEB5]">
+            <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-[#EADFDA] dark:border-[#493740] bg-[#F8F0ED] dark:bg-[#382B32] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="text-xs font-mono-tabular text-[#786A70] dark:text-[#C2AEB5]">
                 Est. Total:{' '}
-                <span className="font-semibold text-[#403536] dark:text-[#F4EDEF]">
+                <span className="font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                   ₹{modalServiceSummary.total.toLocaleString('en-IN')}
                 </span>{' '}
                 ({modalServiceSummary.duration} min)
@@ -1604,13 +1604,13 @@ export function AppointmentsPage({
                 <button
                   type="button"
                   onClick={() => setCreateModalOpen(false)}
-                  className="px-4 py-2 min-h-[42px] sm:min-h-0 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF]"
+                  className="px-4 py-2 min-h-[42px] sm:min-h-0 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] text-[#35272D] dark:text-[#F4EDEF]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 min-h-[42px] sm:min-h-0 rounded-lg text-xs font-semibold bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
+                  className="px-4 py-2 min-h-[42px] sm:min-h-0 rounded-lg text-xs font-semibold bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E]"
                 >
                   {editingAptId ? 'Save changes' : 'Save appointment'}
                 </button>

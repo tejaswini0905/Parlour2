@@ -9,49 +9,49 @@
     --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-    /* Dusty Rose Elegance — Light Mode */
-    --surface-canvas: #FAF5F3;
-    --surface-sidebar: #F0E5E2;
+    /* The Glam Room — Burgundy, Maroon, Blush Rose, Warm Ivory & Champagne Gold (Light Mode) */
+    --surface-canvas: #FAF3F0;
+    --surface-sidebar: #F5E9E7;
     --surface-card: #FFFFFF;
-    --surface-secondary: #F4E9E7;
-    --surface-subtle: #F4E9E7;
-    --surface-hover: #F4E9E7;
-    --surface-selected: #E8D1D1;
+    --surface-secondary: #F8F0ED;
+    --surface-subtle: #F8F0ED;
+    --surface-hover: #FBF3F1;
+    --surface-selected: #EAD5D5;
 
-    --border-subtle: #E8DCD8;
-    --border-strong: #D9C6C2;
+    --border-subtle: #EADFDA;
+    --border-strong: #DCCBC8;
     --shadow-card:
-      0 1px 2px rgba(64, 53, 54, 0.04),
-      0 8px 24px rgba(64, 53, 54, 0.055);
+      0 1px 2px rgba(53, 39, 45, 0.05),
+      0 8px 24px rgba(53, 39, 45, 0.06);
 
-    --text-primary: #403536;
-    --text-secondary: #806E70;
-    --text-muted: #806E70;
+    --text-primary: #35272D;
+    --text-secondary: #786A70;
+    --text-muted: #A39599;
 
-    --accent-primary: #C99A9B;
-    --accent-secondary: #B98291;
-    --btn-primary: #9A5C6B;
-    --btn-primary-hover: #854C5B;
+    --accent-primary: #852C49;
+    --accent-secondary: #C5A16D;
+    --btn-primary: #76263F;
+    --btn-primary-hover: #4B2635;
     --btn-primary-text: #FFFFFF;
-    --accent-soft: #E8D1D1;
-    --accent-ring: rgba(154, 92, 107, 0.28);
+    --accent-soft: #EAD5D5;
+    --accent-ring: rgba(133, 44, 73, 0.28);
 
     /* Semantic Status — Light Mode */
-    --status-success: #527B60;
-    --status-success-bg: #EDF4EF;
-    --status-success-border: #C6DCCD;
+    --status-success: #53765F;
+    --status-success-bg: #E6EEE7;
+    --status-success-border: #C4D9C8;
 
-    --status-warning: #A16B32;
-    --status-warning-bg: #FCF6EC;
-    --status-warning-border: #EAD4B8;
+    --status-warning: #A47739;
+    --status-warning-bg: #F8EBD9;
+    --status-warning-border: #E5CEAD;
 
     --status-error: #A64F59;
-    --status-error-bg: #FBF1F2;
-    --status-error-border: #E8C5C9;
+    --status-error-bg: #F9EAEC;
+    --status-error-border: #E5C1C6;
 
-    --status-info: #54758C;
-    --status-info-bg: #EFF5F8;
-    --status-info-border: #C8DAE6;
+    --status-info: #4D6C82;
+    --status-info-bg: #EAF1F5;
+    --status-info-border: #C5D5E0;
   }
 
   .dark {
@@ -291,3 +291,38 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #35272D !important;
+  }
+
+  body:has(#printable-invoice) aside,
+  body:has(#printable-invoice) header,
+  body:has(#printable-invoice) [role="status"],
+  body:has(#printable-invoice) nav {
+    display: none !important;
+  }
+
+  body:has(#printable-invoice) main {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  #printable-invoice {
+    background: #ffffff !important;
+    color: #35272D !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}
+

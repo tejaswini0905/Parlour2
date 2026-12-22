@@ -49,8 +49,8 @@ function ToggleSwitch({
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A5C6B] ${
-        checked ? 'bg-[#9A5C6B] dark:bg-[#D49AA8]' : 'bg-[#D9C6C2] dark:bg-[#493740]'
+      className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#852C49] ${
+        checked ? 'bg-[#852C49] dark:bg-[#D49AA8]' : 'bg-[#DCCBC8] dark:bg-[#493740]'
       }`}
     >
       <span
@@ -303,10 +303,10 @@ export function SettingsPage({
     <div className="space-y-6 max-w-4xl pb-24">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#403536] dark:text-[#F4EDEF]">
+          <h1 className="text-2xl sm:text-[26px] font-display font-semibold tracking-tight text-[#35272D] dark:text-[#F4EDEF]">
             Settings
           </h1>
-          <p className="mt-1 text-sm text-[#806E70] dark:text-[#C2AEB5]">
+          <p className="mt-1 text-sm text-[#786A70] dark:text-[#C2AEB5]">
             Salon profile, business hours, tax configuration, and workspace preferences
           </p>
         </div>
@@ -314,7 +314,7 @@ export function SettingsPage({
         <button
           type="button"
           onClick={() => onNavigate('salon-setup')}
-          className="text-xs font-medium text-[#9A5C6B] dark:text-[#D49AA8] hover:underline"
+          className="text-xs font-medium text-[#852C49] dark:text-[#D49AA8] hover:underline"
         >
           Open advanced Salon Setup →
         </button>
@@ -324,7 +324,7 @@ export function SettingsPage({
       <div
         role="tablist"
         aria-label="Settings sections"
-        className="flex sm:inline-flex sm:flex-wrap items-center p-1 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] overflow-x-auto max-w-full"
+        className="flex sm:inline-flex sm:flex-wrap items-center p-1 rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740] overflow-x-auto max-w-full"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -338,8 +338,8 @@ export function SettingsPage({
               onClick={() => setActiveTab(tab.id)}
               className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 isActive
-                  ? 'bg-white dark:bg-[#2D2429] text-[#403536] dark:text-[#F4EDEF] shadow-xs'
-                  : 'text-[#806E70] hover:text-[#403536] dark:text-[#C2AEB5] dark:hover:text-[#F4EDEF]'
+                  ? 'bg-white dark:bg-[#2D2429] text-[#35272D] dark:text-[#F4EDEF] shadow-xs'
+                  : 'text-[#786A70] hover:text-[#35272D] dark:text-[#C2AEB5] dark:hover:text-[#F4EDEF]'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -353,16 +353,16 @@ export function SettingsPage({
       {activeTab === 'Salon & Preferences' && (
         <div className="space-y-6">
           {/* 1. Salon Profile */}
-          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-5">
+          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-5">
             <div className="flex items-start gap-3">
-              <span className="h-9 w-9 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center text-[#9A5C6B] dark:text-[#D49AA8] shrink-0">
+              <span className="h-9 w-9 rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740] flex items-center justify-center text-[#852C49] dark:text-[#D49AA8] shrink-0">
                 <Building2 className="h-4.5 w-4.5" />
               </span>
               <div>
-                <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+                <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                   Salon Profile
                 </h2>
-                <p className="text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
+                <p className="text-xs text-[#786A70] dark:text-[#C2AEB5] mt-0.5">
                   Studio identity, invoice address, and online booking availability.
                 </p>
               </div>
@@ -370,18 +370,18 @@ export function SettingsPage({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Business Name
                 </label>
                 <input
                   type="text"
                   value={draftBusinessName}
                   onChange={(e) => setDraftBusinessName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Reporting Year
                 </label>
                 <select
@@ -391,7 +391,7 @@ export function SettingsPage({
                       e.target.value as SalonSetupConfig['reportingYear']
                     )
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] text-sm"
                 >
                   <option value="Financial year (April – March)">
                     Financial year (April – March)
@@ -402,24 +402,24 @@ export function SettingsPage({
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Invoice &amp; Studio Address
                 </label>
                 <input
                   type="text"
                   value={draftInvoiceAddress}
                   onChange={(e) => setDraftInvoiceAddress(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] text-sm"
                 />
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#E8DCD8] dark:border-[#493740] flex items-center justify-between gap-4">
+            <div className="pt-3 border-t border-[#EADFDA] dark:border-[#493740] flex items-center justify-between gap-4">
               <div>
-                <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                   Online booking requests
                 </div>
-                <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                   Allow clients to submit appointment requests from the public website
                 </div>
               </div>
@@ -432,16 +432,16 @@ export function SettingsPage({
           </section>
 
           {/* 2. Business Hours */}
-          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-5">
+          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-5">
             <div className="flex items-start gap-3">
-              <span className="h-9 w-9 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center text-[#9A5C6B] dark:text-[#D49AA8] shrink-0">
+              <span className="h-9 w-9 rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740] flex items-center justify-center text-[#852C49] dark:text-[#D49AA8] shrink-0">
                 <Clock className="h-4.5 w-4.5" />
               </span>
               <div>
-                <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+                <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                   Business Hours &amp; Scheduling Rules
                 </h2>
-                <p className="text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
+                <p className="text-xs text-[#786A70] dark:text-[#C2AEB5] mt-0.5">
                   Daily operating hours, weekly off day, and appointment slot cadence.
                 </p>
               </div>
@@ -449,35 +449,35 @@ export function SettingsPage({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Opening Time
                 </label>
                 <input
                   type="time"
                   value={draftOpenTime}
                   onChange={(e) => setDraftOpenTime(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] font-mono-tabular text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Closing Time
                 </label>
                 <input
                   type="time"
                   value={draftCloseTime}
                   onChange={(e) => setDraftCloseTime(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] font-mono-tabular text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Weekly Closed Day
                 </label>
                 <select
                   value={draftClosedDay}
                   onChange={(e) => setDraftClosedDay(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] text-sm"
                 >
                   <option value="None">Open all 7 days</option>
                   {WEEKDAYS.map((day) => (
@@ -489,22 +489,22 @@ export function SettingsPage({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-2 border-t border-[#E8DCD8] dark:border-[#493740] text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-2 border-t border-[#EADFDA] dark:border-[#493740] text-sm">
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Slot Step
                 </label>
                 <select
                   value={draftSlotStepMin}
                   onChange={(e) => setDraftSlotStepMin(Number(e.target.value) as 15 | 30)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] text-xs font-medium tabular-nums"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] text-xs font-medium tabular-nums"
                 >
                   <option value={15}>15 mins</option>
                   <option value={30}>30 mins</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Advance Window (days)
                 </label>
                 <input
@@ -513,11 +513,11 @@ export function SettingsPage({
                   max={365}
                   value={draftBookUpToDays}
                   onChange={(e) => setDraftBookUpToDays(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] text-xs font-mono-tabular"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] text-xs font-mono-tabular"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Min Notice (mins)
                 </label>
                 <input
@@ -526,11 +526,11 @@ export function SettingsPage({
                   step={15}
                   value={draftMinNoticeMin}
                   onChange={(e) => setDraftMinNoticeMin(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] text-xs font-mono-tabular"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] text-xs font-mono-tabular"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Hold Requests (mins)
                 </label>
                 <input
@@ -539,24 +539,24 @@ export function SettingsPage({
                   step={15}
                   value={draftHoldWebsiteRequestsMin}
                   onChange={(e) => setDraftHoldWebsiteRequestsMin(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] text-xs font-mono-tabular"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] text-xs font-mono-tabular"
                 />
               </div>
             </div>
           </section>
 
           {/* 3. Tax & GST Configuration */}
-          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-5">
+          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-5">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3">
-                <span className="h-9 w-9 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center text-[#9A5C6B] dark:text-[#D49AA8] shrink-0">
+                <span className="h-9 w-9 rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740] flex items-center justify-center text-[#852C49] dark:text-[#D49AA8] shrink-0">
                   <Percent className="h-4.5 w-4.5" />
                 </span>
                 <div>
-                  <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+                  <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                     Tax &amp; GST Configuration
                   </h2>
-                  <p className="text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
+                  <p className="text-xs text-[#786A70] dark:text-[#C2AEB5] mt-0.5">
                     GST billing toggles, tax registration ID, invoice numbering format, and discount cap.
                   </p>
                 </div>
@@ -570,7 +570,7 @@ export function SettingsPage({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   GSTIN
                 </label>
                 <input
@@ -578,11 +578,11 @@ export function SettingsPage({
                   placeholder="27AABCU9603R1ZM"
                   value={draftGstin}
                   onChange={(e) => setDraftGstin(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular text-xs uppercase"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] font-mono-tabular text-xs uppercase"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Bill Number Format
                 </label>
                 <input
@@ -590,14 +590,14 @@ export function SettingsPage({
                   placeholder="TGR/{FY}/{SEQ:4}"
                   value={draftBillFormat}
                   onChange={(e) => setDraftBillFormat(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] font-mono-tabular text-xs"
                 />
-                <div className="mt-1 text-[11px] text-[#806E70] font-mono-tabular">
+                <div className="mt-1 text-[11px] text-[#786A70] font-mono-tabular">
                   Preview: {billFormatPreview}
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#806E70] dark:text-[#C2AEB5] mb-1.5">
+                <label className="block text-xs font-medium text-[#786A70] dark:text-[#C2AEB5] mb-1.5">
                   Max Staff Discount (%)
                 </label>
                 <input
@@ -606,24 +606,24 @@ export function SettingsPage({
                   max={100}
                   value={draftMaxDiscountPct}
                   onChange={(e) => setDraftMaxDiscountPct(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] font-mono-tabular text-xs"
+                  className="w-full px-3 py-2 rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] font-mono-tabular text-xs"
                 />
               </div>
             </div>
           </section>
 
           {/* 4. Notification Preferences */}
-          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-5">
+          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-start gap-3">
-                <span className="h-9 w-9 rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] flex items-center justify-center text-[#9A5C6B] dark:text-[#D49AA8] shrink-0">
+                <span className="h-9 w-9 rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740] flex items-center justify-center text-[#852C49] dark:text-[#D49AA8] shrink-0">
                   <Bell className="h-4.5 w-4.5" />
                 </span>
                 <div>
-                  <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+                  <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                     Notification Preferences
                   </h2>
-                  <p className="text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
+                  <p className="text-xs text-[#786A70] dark:text-[#C2AEB5] mt-0.5">
                     Real-time alerts, chime playback, and operational event triggers.
                   </p>
                 </div>
@@ -632,20 +632,20 @@ export function SettingsPage({
               <button
                 type="button"
                 onClick={playChime}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] hover:bg-[#E8D1D1]/70 dark:hover:bg-[#49323C]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-[#F5E9E7] dark:bg-[#382B32] hover:bg-[#EAD5D5] dark:hover:bg-[#49323C]"
               >
                 <Volume2 className="h-3.5 w-3.5" />
                 <span>Play test sound</span>
               </button>
             </div>
 
-            <div className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
+            <div className="divide-y divide-[#EADFDA] dark:divide-[#493740]">
               <div className="py-3 flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                  <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                     Toast notifications
                   </div>
-                  <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                  <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                     Show pop-up alerts for saved bills, bookings, and stock changes
                   </div>
                 </div>
@@ -660,10 +660,10 @@ export function SettingsPage({
 
               <div className="py-3 flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                  <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                     Desktop notifications
                   </div>
-                  <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                  <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                     Native browser alerts for incoming booking requests
                   </div>
                 </div>
@@ -676,10 +676,10 @@ export function SettingsPage({
 
               <div className="py-3 flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                  <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                     Notification chime
                   </div>
-                  <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                  <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                     Play a subtle chime when website booking requests arrive
                   </div>
                 </div>
@@ -718,10 +718,10 @@ export function SettingsPage({
               ).map((ev) => (
                 <div key={ev.key} className="py-3 flex items-center justify-between gap-4">
                   <div>
-                    <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                    <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                       {ev.title}
                     </div>
-                    <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">{ev.desc}</div>
+                    <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">{ev.desc}</div>
                   </div>
                   <ToggleSwitch
                     label={ev.title}
@@ -740,12 +740,12 @@ export function SettingsPage({
       {/* TAB 1: APPEARANCE */}
       {activeTab === 'Appearance' && (
         <div className="space-y-5">
-          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4">
+          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-4">
             <div>
-              <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+              <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                 Theme
               </h2>
-              <p className="text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
+              <p className="text-xs text-[#786A70] dark:text-[#C2AEB5] mt-0.5">
                 Choose your preferred color scheme for this device.
               </p>
             </div>
@@ -769,8 +769,8 @@ export function SettingsPage({
                     }
                     className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-medium border transition-colors ${
                       active
-                        ? 'bg-[#9A5C6B] text-white border-[#9A5C6B] dark:bg-[#D49AA8] dark:text-[#211B1E] dark:border-[#D49AA8]'
-                        : 'bg-[#F4E9E7] dark:bg-[#382B32] border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF] hover:bg-[#E8D1D1]/70 dark:hover:bg-[#49323C]'
+                        ? 'bg-[#852C49] text-white border-[#852C49] dark:bg-[#D49AA8] dark:text-[#211B1E] dark:border-[#D49AA8]'
+                        : 'bg-[#F5E9E7] dark:bg-[#382B32] border-[#EADFDA] dark:border-[#493740] text-[#35272D] dark:text-[#F4EDEF] hover:bg-[#EAD5D5] dark:hover:bg-[#49323C]'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -781,23 +781,23 @@ export function SettingsPage({
             </div>
           </section>
 
-          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4">
+          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-4">
             <div>
-              <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+              <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                 Display
               </h2>
-              <p className="text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
+              <p className="text-xs text-[#786A70] dark:text-[#C2AEB5] mt-0.5">
                 Density and formatting preferences for this device.
               </p>
             </div>
 
-            <div className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
+            <div className="divide-y divide-[#EADFDA] dark:divide-[#493740]">
               <div className="py-3.5 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                  <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                     Date format
                   </div>
-                  <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                  <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                     {settings.dateFormat === 'relative'
                       ? 'Shows “2 hours ago”, “yesterday”'
                       : 'Shows “Dec 9, 2026, 08:17”'}
@@ -812,7 +812,7 @@ export function SettingsPage({
                       `Date format switched to ${e.target.value}.`
                     )
                   }
-                  className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                  className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
                 >
                   <option value="relative">Relative</option>
                   <option value="exact">Exact date &amp; time</option>
@@ -821,10 +821,10 @@ export function SettingsPage({
 
               <div className="py-3.5 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                  <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                     Default page size
                   </div>
-                  <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                  <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                     Number of items per page in lists on this device
                   </div>
                 </div>
@@ -837,7 +837,7 @@ export function SettingsPage({
                       `Default list size set to ${e.target.value} items.`
                     )
                   }
-                  className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] tabular-nums"
+                  className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32] tabular-nums"
                 >
                   <option value={10}>10 items</option>
                   <option value={25}>25 items</option>
@@ -847,17 +847,17 @@ export function SettingsPage({
             </div>
           </section>
 
-          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-4">
+          <section className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-4">
             <div>
-              <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+              <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                 Notification behaviour
               </h2>
-              <p className="text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
+              <p className="text-xs text-[#786A70] dark:text-[#C2AEB5] mt-0.5">
                 How alerts surface in this browser. These are device-local; what events you receive is set under{' '}
                 <button
                   type="button"
                   onClick={() => setActiveTab('Notifications')}
-                  className="text-[#9A5C6B] dark:text-[#D49AA8] font-medium hover:underline"
+                  className="text-[#852C49] dark:text-[#D49AA8] font-medium hover:underline"
                 >
                   Notifications
                 </button>
@@ -865,13 +865,13 @@ export function SettingsPage({
               </p>
             </div>
 
-            <div className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
+            <div className="divide-y divide-[#EADFDA] dark:divide-[#493740]">
               <div className="py-3.5 flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                  <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                     Toast notifications
                   </div>
-                  <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                  <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                     Show pop-up notifications for real-time events
                   </div>
                 </div>
@@ -889,10 +889,10 @@ export function SettingsPage({
 
               <div className="py-3.5 flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                  <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                     Desktop notifications
                   </div>
-                  <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                  <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                     Show native browser notifications (requires permission)
                   </div>
                 </div>
@@ -905,10 +905,10 @@ export function SettingsPage({
 
               <div className="py-3.5 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                  <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                     Notification sound
                   </div>
-                  <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                  <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                     Play a sound when a notification arrives (a chime for new booking requests)
                   </div>
                 </div>
@@ -916,7 +916,7 @@ export function SettingsPage({
                   <button
                     type="button"
                     onClick={playChime}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32] hover:bg-[#E8D1D1]/70 dark:hover:bg-[#49323C]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-[#F5E9E7] dark:bg-[#382B32] hover:bg-[#EAD5D5] dark:hover:bg-[#49323C]"
                   >
                     <Volume2 className="h-3.5 w-3.5" />
                     <span>Play test sound</span>
@@ -937,17 +937,17 @@ export function SettingsPage({
 
       {/* TAB 2: APPLICATION */}
       {activeTab === 'Application' && (
-        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-5">
+        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-5">
           <div>
-            <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+            <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
               Application defaults
             </h2>
-            <p className="text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
+            <p className="text-xs text-[#786A70] dark:text-[#C2AEB5] mt-0.5">
               Personal workflow startup route and device preference reset. Business-wide billing, GST, and booking rules live in{' '}
               <button
                 type="button"
                 onClick={() => onNavigate('salon-setup')}
-                className="text-[#9A5C6B] dark:text-[#D49AA8] font-medium hover:underline"
+                className="text-[#852C49] dark:text-[#D49AA8] font-medium hover:underline"
               >
                 Salon Setup
               </button>
@@ -955,13 +955,13 @@ export function SettingsPage({
             </p>
           </div>
 
-          <div className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
+          <div className="divide-y divide-[#EADFDA] dark:divide-[#493740]">
             <div className="py-3.5 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                   Default landing screen
                 </div>
-                <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                   Screen opened when you launch the portal
                 </div>
               </div>
@@ -973,7 +973,7 @@ export function SettingsPage({
                     'Startup screen preference saved.'
                   )
                 }
-                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+                className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
               >
                 <option value="dashboard">Dashboard</option>
                 <option value="appointments">Appointments</option>
@@ -984,17 +984,17 @@ export function SettingsPage({
 
             <div className="py-3.5 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                   Reset device settings
                 </div>
-                <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+                <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                   Restore System theme, relative dates, and 25 rows/page
                 </div>
               </div>
               <button
                 type="button"
                 onClick={onResetSettings}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Restore defaults</span>
@@ -1006,17 +1006,17 @@ export function SettingsPage({
 
       {/* TAB 3: NOTIFICATIONS */}
       {activeTab === 'Notifications' && (
-        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-5">
+        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-5">
           <div>
-            <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+            <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
               Event subscriptions
             </h2>
-            <p className="text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
+            <p className="text-xs text-[#786A70] dark:text-[#C2AEB5] mt-0.5">
               Choose which operational events trigger alerts in the header bell, toasts, and chimes.
             </p>
           </div>
 
-          <div className="divide-y divide-[#E8DCD8] dark:divide-[#493740]">
+          <div className="divide-y divide-[#EADFDA] dark:divide-[#493740]">
             {(
               [
                 {
@@ -1043,10 +1043,10 @@ export function SettingsPage({
             ).map((ev) => (
               <div key={ev.key} className="py-3.5 flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+                  <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                     {ev.title}
                   </div>
-                  <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">{ev.desc}</div>
+                  <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">{ev.desc}</div>
                 </div>
                 <ToggleSwitch
                   label={ev.title}
@@ -1063,22 +1063,22 @@ export function SettingsPage({
 
       {/* TAB 4: SECURITY */}
       {activeTab === 'Security' && (
-        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#E8DCD8] dark:border-[#493740] p-4 sm:p-6 space-y-5">
+        <div className="rounded-xl bg-white dark:bg-[#2D2429] border border-[#EADFDA] dark:border-[#493740] p-4 sm:p-6 space-y-5">
           <div>
-            <h2 className="text-base font-display font-semibold text-[#403536] dark:text-[#F4EDEF]">
+            <h2 className="text-base font-display font-semibold text-[#35272D] dark:text-[#F4EDEF]">
               Session &amp; security
             </h2>
-            <p className="text-xs text-[#806E70] dark:text-[#C2AEB5] mt-0.5">
+            <p className="text-xs text-[#786A70] dark:text-[#C2AEB5] mt-0.5">
               Device session controls and token refresh auditability.
             </p>
           </div>
 
-          <div className="rounded-lg bg-[#F4E9E7] dark:bg-[#382B32] border border-[#E8DCD8] dark:border-[#493740] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-lg bg-[#F8F0ED] dark:bg-[#382B32] border border-[#EADFDA] dark:border-[#493740] p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs space-y-0.5">
-              <div className="font-semibold text-[#403536] dark:text-[#F4EDEF]">
+              <div className="font-semibold text-[#35272D] dark:text-[#F4EDEF]">
                 Current browser session · Active
               </div>
-              <div className="text-[#806E70] dark:text-[#C2AEB5]">
+              <div className="text-[#786A70] dark:text-[#C2AEB5]">
                 Signed in as parasharam1604@gmail.com (Administrator) · Recorded in Audit Log
               </div>
             </div>
@@ -1088,10 +1088,10 @@ export function SettingsPage({
                 setSessionsCleared(true);
                 onTriggerTestToast('All other refresh tokens revoked.');
               }}
-              className="px-3.5 py-2 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] bg-white dark:bg-[#2D2429] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
+              className="px-3.5 py-2 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] bg-white dark:bg-[#2D2429] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32]"
             >
               {sessionsCleared ? (
-                <span className="inline-flex items-center gap-1 text-[#527B60] dark:text-[#91C49D]">
+                <span className="inline-flex items-center gap-1 text-[#53765F] dark:text-[#91C49D]">
                   <Check className="h-3.5 w-3.5" />
                   Other sessions signed out
                 </span>
@@ -1101,12 +1101,12 @@ export function SettingsPage({
             </button>
           </div>
 
-          <div className="py-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#E8DCD8] dark:border-[#493740] pt-4">
+          <div className="py-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#EADFDA] dark:border-[#493740] pt-4">
             <div>
-              <div className="text-sm font-medium text-[#403536] dark:text-[#F4EDEF]">
+              <div className="text-sm font-medium text-[#35272D] dark:text-[#F4EDEF]">
                 Idle session timeout
               </div>
-              <div className="text-xs text-[#806E70] dark:text-[#C2AEB5]">
+              <div className="text-xs text-[#786A70] dark:text-[#C2AEB5]">
                 Automatically lock front-desk terminals after inactivity
               </div>
             </div>
@@ -1118,7 +1118,7 @@ export function SettingsPage({
                   'Idle timeout preference updated.'
                 )
               }
-              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#E8DCD8] dark:border-[#493740] bg-[#F4E9E7] dark:bg-[#382B32]"
+              className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[#DCCBC8] dark:border-[#493740] bg-white dark:bg-[#382B32]"
             >
               <option value={15}>15 minutes</option>
               <option value={30}>30 minutes</option>
@@ -1130,14 +1130,14 @@ export function SettingsPage({
       )}
 
       {/* Sticky Save Changes Bar */}
-      <div className="sticky bottom-3 sm:bottom-4 z-20 rounded-xl bg-white/95 dark:bg-[#2D2429]/95 backdrop-blur-md border border-[#E8DCD8] dark:border-[#493740] px-4 py-3 sm:px-5 sm:py-3.5 shadow-lg flex flex-wrap items-center justify-between gap-3">
+      <div className="sticky bottom-3 sm:bottom-4 z-20 rounded-xl bg-white/95 dark:bg-[#2D2429]/95 backdrop-blur-md border border-[#EADFDA] dark:border-[#493740] px-4 py-3 sm:px-5 sm:py-3.5 shadow-lg flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 text-xs">
           <span
             className={`h-2 w-2 rounded-full shrink-0 ${
-              hasUnsavedChanges ? 'bg-[#FCF6EC]0' : 'bg-[#EDF4EF]0'
+              hasUnsavedChanges ? 'bg-[#C5A16D]' : 'bg-[#53765F]'
             }`}
           />
-          <span className="font-medium text-[#403536] dark:text-[#F4EDEF]">
+          <span className="font-medium text-[#35272D] dark:text-[#F4EDEF]">
             {hasUnsavedChanges
               ? 'You have unsaved configuration changes'
               : 'All salon & workspace settings are up to date'}
@@ -1149,7 +1149,7 @@ export function SettingsPage({
             <button
               type="button"
               onClick={handleDiscardChanges}
-              className="min-h-[40px] sm:min-h-0 px-3.5 py-2 rounded-lg text-xs font-medium border border-[#E8DCD8] dark:border-[#493740] text-[#403536] dark:text-[#F4EDEF] hover:bg-[#F4E9E7] dark:hover:bg-[#382B32]"
+              className="min-h-[40px] sm:min-h-0 px-3.5 py-2 rounded-lg text-xs font-medium border border-[#EADFDA] dark:border-[#493740] text-[#35272D] dark:text-[#F4EDEF] hover:bg-[#F5E9E7] dark:hover:bg-[#382B32]"
             >
               Discard
             </button>
@@ -1160,8 +1160,8 @@ export function SettingsPage({
             disabled={!hasUnsavedChanges}
             className={`min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium transition-colors ${
               hasUnsavedChanges
-                ? 'bg-[#9A5C6B] hover:bg-[#854C5B] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] shadow-xs'
-                : 'bg-[#F4E9E7] dark:bg-[#382B32] text-[#806E70] dark:text-[#C2AEB5] cursor-not-allowed'
+                ? 'bg-[#852C49] hover:bg-[#4B2635] text-white dark:bg-[#D49AA8] dark:hover:bg-[#C28695] dark:text-[#211B1E] shadow-xs'
+                : 'bg-[#F5E9E7] dark:bg-[#382B32] text-[#786A70] dark:text-[#C2AEB5] cursor-not-allowed'
             }`}
           >
             <Save className="h-3.5 w-3.5" />
